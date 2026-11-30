@@ -32,6 +32,9 @@ package specs.DepartureFEs
  * limitations under the License.
  */
 
+import specpage.CommonPages.AuthorityWizardPage
+import specpage.ManageTransitMovementsPage
+import uk.gov.hmrc.test.ui.utils.CacheHelper
 import specpage.Departures.Items.AddCUSCodePage
 import specpage.Departures.Items.AddDangerousGoodsPage
 import specpage.Departures.Items.AddNomenclatureCodePage
@@ -86,9 +89,6 @@ import specpage.CommonPages.CYAPage
 import specpage.CommonPages.CommonPage
 import specs.BaseSpec
 import org.scalatest.GivenWhenThen
-import specsteps.LoginStepDefSteps.*
-import specsteps.ManageStepDefSteps.*
-import specsteps.PreTaskListStepDefSteps.whenTheUserHasSubmittedFileForLRNAndEORINumber
 import specsteps.TaskListStepDefSteps.*
 
 class ItemDetailsSpec extends BaseSpec with GivenWhenThen {
@@ -98,39 +98,48 @@ class ItemDetailsSpec extends BaseSpec with GivenWhenThen {
     Scenario("01 Great Britain office of departure") {
 
       Given("I login with ID 1234567890")
-      andILoginWithIDX("1234567890")
+      AuthorityWizardPage.loginAs("1234567890")
+
       And("The user has submitted itemDetailsGB.json for LRN 1234567890TDGB and EORI Number 1234567890")
-      whenTheUserHasSubmittedFileForLRNAndEORINumber("itemDetailsGB.json", "1234567890TDGB", "1234567890")
+      CacheHelper.submitDepartureAnswers("itemDetailsGB.json", "1234567890TDGB", "1234567890")
+
       And("I refresh the page")
       CommonPage.refreshPage()
+
       And("I click on the View draft departure declarations link on the Manage your transit movements page")
-      givenIclickOnTheLinkOnTheManageYourTransitMovementsPage("View draft departure declarations")
-      And(
-        "I click on the link for LRN 1234567890TDGB on the Draft Departure declarations page"
-      )
+      ManageTransitMovementsPage.followLink("View draft departure declarations")
+
+      And("I click on the link for LRN 1234567890TDGB on the Draft Departure declarations page")
       ManagedFEDraftDepartureDelcarationsPage.followDraftLink("1234567890TDGB")
+
       And("I click on the Add items link on the Declaration summary page")
       thenIclickOnTheLinkOnTheDeclarationSummaryPage("Add items")
 
       // Item Details
       And("I enter This is a description, with a comma on the 'Enter a description of item 1' page")
       ItemDescriptionPage.enterDescription("This is a description, with a comma", "1")
-      And(
-        "I select (1) Transport equipment - GB123456789000 on the 'Which transport equipment are you using for this item?' page"
-      )
+
+      And("I select (1) Transport equipment - GB123456789000 on the 'Which transport equipment are you using for this item?' page")
       ItemTransportEquipmentPage.selectEquipment("(1) Transport equipment - GB123456789000")
+
       And("I choose radio option T2 on the 'Which type of declaration do you want to create for this item?' page")
       ItemDeclarationTypePage.selectDeclarationType("T2")
+
       And("I select United Kingdom on the 'What is the item’s country of dispatch?' page")
       ItemCountryOfDispatchPage.selectCountry("United Kingdom")
+
       And("I select Germany on the 'What is the item’s country of destination?' page")
       ItemCountryOfDestinationPage.selectCountry("Germany")
+
       And("I enter UCR12312 on the 'What is the Unique Consignment Reference?' page")
       ItemUCRNumberPage.enterAndContinue("UCR12312")
+
       And("I click radio option Yes on the 'Do you want to add a Customs Union and Statistics code?' page")
       AddCUSCodePage.selectAndContinue("Yes")
+
       And("I enter 0010001-6 on the 'What is the Customs Union and Statistics code?' page")
       CUSCodePage.enterAndContinue("0010001-6")
+
       And("And I enter 392690 on the 'What is the commodity code?' page")
       CommodityCodePage.enterAndContinue("392690")
 
@@ -324,65 +333,87 @@ class ItemDetailsSpec extends BaseSpec with GivenWhenThen {
     Scenario("02 Office Departure XI Declaration Type TIR") {
 
       Given("I login with ID 1234567890")
-      andILoginWithIDX("1234567890")
+      AuthorityWizardPage.loginAs("1234567890")
+
       And("The user has submitted itemDetailsXI.json for LRN 1234567890TDXI and EORI Number 1234567890")
-      whenTheUserHasSubmittedFileForLRNAndEORINumber("itemDetailsXI.json", "1234567890TDXI", "1234567890")
+      CacheHelper.submitDepartureAnswers("itemDetailsXI.json", "1234567890TDXI", "1234567890")
+
       And("I refresh the page")
       CommonPage.refreshPage()
+
       And("I click on the View draft departure declarations link on the Manage your transit movements page")
-      givenIclickOnTheLinkOnTheManageYourTransitMovementsPage("View draft departure declarations")
-      And(
-        "I click on the link for LRN 1234567890TDXI on the Draft Departure declarations page"
-      )
+      ManageTransitMovementsPage.followLink("View draft departure declarations")
+
+      And("I click on the link for LRN 1234567890TDXI on the Draft Departure declarations page")
       ManagedFEDraftDepartureDelcarationsPage.followDraftLink("1234567890TDXI")
+
       And("I click on the Add items link on the Declaration summary page")
       thenIclickOnTheLinkOnTheDeclarationSummaryPage("Add items")
 
       // Item Details
       And("I enter This is a description on the 'Enter a description of item 1' page")
       ItemDescriptionPage.enterDescription("This is a description", "1")
-      And(
-        "I select (1) Transport equipment - GB123456789000 on the 'Which transport equipment are you using for this item?' page"
-      )
+
+      And("I select (1) Transport equipment - GB123456789000 on the 'Which transport equipment are you using for this item?' page")
       ItemTransportEquipmentPage.selectEquipment("(1) Transport equipment - GB123456789000")
+
       And("I select United Kingdom on the 'What is the item’s country of dispatch?' page")
       ItemCountryOfDispatchPage.selectCountry("United Kingdom")
+
       And("I select Germany on the 'What is the item’s country of destination?' page")
       ItemCountryOfDestinationPage.selectCountry("Germany")
+
       And("I enter UCR12312 on the 'What is the Unique Consignment Reference?' page")
       ItemUCRNumberPage.enterAndContinue("UCR12312")
+
       And("I click radio option No on the 'Do you want to add a Customs Union and Statistics code?' page")
       AddCUSCodePage.selectAndContinue("No")
+
       And("And I enter 392690 on the 'What is the commodity code?' page")
       CommodityCodePage.enterAndContinue("392690")
+
       And("I click radio option Yes on the 'Do you want to add a combined nomenclature code?' page")
       AddNomenclatureCodePage.selectAndContinue("Yes")
+
       And("I enter A1 on the 'What is the combined nomenclature code?' page")
       NomenclatureCodePage.enterAndContinue("A1")
+
       And("I click radio option No on the 'Does the item contain any dangerous goods?' page")
       AddDangerousGoodsPage.selectAndContinue("No")
+
       And("I enter 0 on the 'What is the item’s gross weight?' page")
       MeasurementGrossWeightPage.enterGrossWeight("0")
+
       And("I click the continue button on the 'Before you continue' page")
       MeasurementGrossWeightWarningPage.continueToNextPage()
+
       And("I click radio option No on the 'Do you want to add the item’s net weight?' page")
       MeasurementAddNetWeightPage.selectAndContinue("No")
+
       And("I click radio option No on the 'Do you want to add supplementary units?' page")
       MeasurementAddSupplementaryUnitsPage.selectAndContinue("No")
+
       And("I select (AE) Aerosol on the 'What type of package are you using for the item?' page")
       PackageTypePage.selectAndContinue("(AE) Aerosol")
+
       And("I enter 20 on the 'How many of these are you using?' page")
       PackagesTypeQuantityPage.enterAndContinue("20")
+
       And("I enter This is a description on the 'What is the shipping mark?' page")
       PackagesShippingMarkPage.enterAndContinue("This is a description")
+
       And("I click radio option No on the 'You have added 1 types of package' page")
       PackagesAddAnotherPage.answerAddAnother("No", "1")
+
       And("I click radio option No on the 'Do you want to add a supply chain actor for this item?' page")
       SupplyChainActorItemAddPage.selectAndContinue("No")
+
       And("I click radio option No on the 'You have attached 1 document to this item' page")
       DocumentsAddAnotherPage.answerAddAnother("No", "1")
+
       And("I click radio option No on the 'Do you want to add an additional reference for this item?' page")
       AdditionalReferenceAddPage.selectAndContinue("No")
+
       And("I click radio option No on the 'Do you want to add any additional information for this item?' page")
       AdditionalInformationAddPage.selectAndContinue("No")
 
@@ -391,8 +422,10 @@ class ItemDetailsSpec extends BaseSpec with GivenWhenThen {
 
       And("I click radio option No on the 'You have added 1 item' page")
       ItemsAddAnotherPage.answerAddAnother("No", "1")
+
       Then("I should be on the Declaration summary page")
       thenIshouldbeOnTheDeclarationSummaryPage()
+
       And("I should see Completed status for items on the Declaration summary page")
       andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Completed", "items")
 

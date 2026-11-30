@@ -32,15 +32,16 @@ package specs
  * limitations under the License.
  */
 
+import specpage.CommonPages.AuthorityWizardPage
+import specpage.ManageTransitMovementsPage
+import uk.gov.hmrc.test.ui.utils.ApiHelper
+import uk.gov.hmrc.test.ui.utils.CacheHelper
 import specpage.Arrivals_MovementReferenceNumberPage
 import specpage.Arrivals_ConfirmationPage
 import specpage.CommonPages.CYAPage
 import specpage.CommonPages.CommonPage
 import specpage.ManagedFEArrivalNotificationsPage
 import specpage.ManagedFEReviewNotificationErrorsPage
-import specsteps.LoginStepDefSteps.andILoginWithIDX
-import specsteps.ManageStepDefSteps.{givenIclickOnTheLinkOnTheManageYourTransitMovementsPage, givenIsubmitAFile}
-import specsteps.PreTaskListStepDefSteps.whenTheUserHasSubmittedFileForMRNAndEORINumber
 import org.scalatest.GivenWhenThen
 
 class ArrivalsAmendNotificationP6Spec extends BaseSpec with GivenWhenThen {
@@ -49,15 +50,19 @@ class ArrivalsAmendNotificationP6Spec extends BaseSpec with GivenWhenThen {
 
     Scenario("01 - Arrival rejected. Resubmit.") {
       Given("I login with ID 1234567890")
-      andILoginWithIDX("1234567890")
+      AuthorityWizardPage.loginAs("1234567890")
+
       When("I submit an Phase6 IE007 Arrival Notification")
-      givenIsubmitAFile("Phase6 IE007 Arrival Notification")
+      ApiHelper.insertXML("Phase6 IE007 Arrival Notification")
+
       And("I submit an IE057 Arrival Notification Rejection")
-      givenIsubmitAFile("IE057 Arrival Notification Rejection")
+      ApiHelper.insertXML("IE057 Arrival Notification Rejection")
+
       And("the user has submitted arrivalNotification.json for MRN 25GB000246TK0E6WJ1 and EORI number 1234567890")
-      whenTheUserHasSubmittedFileForMRNAndEORINumber("arrivalNotification.json", "25GB000246TK0E6WJ1", "1234567890")
+      CacheHelper.submitArrivalAnswers("arrivalNotification.json", "25GB000246TK0E6WJ1", "1234567890")
+
       When("I click on the View arrival notifications link on the Manage your transit movements page")
-      givenIclickOnTheLinkOnTheManageYourTransitMovementsPage("View arrival notifications")
+      ManageTransitMovementsPage.followLink("View arrival notifications")
 
       Then("I should be on the Arrival notifications page")
       ManagedFEArrivalNotificationsPage.loadPage()

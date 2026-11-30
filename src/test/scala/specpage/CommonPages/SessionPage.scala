@@ -17,7 +17,7 @@
 package specpage.CommonPages
 
 import specpage.*
-import specsteps.*
+import uk.gov.hmrc.test.ui.utils.World
 
 object SessionPage extends Page {
 

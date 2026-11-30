@@ -21,4 +21,8 @@ object PresentationNotificationConfirmationNeededPage extends Page {
 
   override def title(args: String*): String = "Confirmation needed to complete pre-lodged declaration"
 
+  def continueToNextPage(): Unit =
+    loadPage()
+      .submitPage()
+
 }

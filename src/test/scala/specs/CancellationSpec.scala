@@ -32,13 +32,14 @@ package specs
  * limitations under the License.
  */
 
+import specpage.CommonPages.AuthorityWizardPage
+import specpage.ManageTransitMovementsPage
+import uk.gov.hmrc.test.ui.utils.ApiHelper
 import specpage.ManagedFEDepartureDeclarationsPage
 import specpage.CancellationReasonPage
 import specpage.CancellationRequestSentPage
 import specpage.CommonPages.CommonPage
 import specpage.ConfirmCancellationPage
-import specsteps.LoginStepDefSteps.andILoginWithIDX
-import specsteps.ManageStepDefSteps.*
 import org.scalatest.GivenWhenThen
 
 class CancellationSpec extends BaseSpec with GivenWhenThen {
@@ -46,23 +47,24 @@ class CancellationSpec extends BaseSpec with GivenWhenThen {
   Feature("Cancellation frontend journey test") {
 
     Scenario("01 Trader is able to cancel a standard departure declaration") {
+
       Given("I login with ID 1234567890")
-      andILoginWithIDX("1234567890")
+      AuthorityWizardPage.loginAs("1234567890")
 
       When("I submit an IE015 Departure Declaration")
-      givenIsubmitAFile("IE015 Departure Declaration")
+      ApiHelper.insertXML("IE015 Departure Declaration")
 
       Then("I submit an IE928 Positive Acknowledgment")
-      givenIsubmitAFile("IE928 Positive Acknowledgment")
+      ApiHelper.insertXML("IE928 Positive Acknowledgment")
 
       Then("I submit an IE028 MRN Allocated")
-      givenIsubmitAFile("IE028 MRN Allocated")
+      ApiHelper.insertXML("IE028 MRN Allocated")
 
       And("I refresh the page")
       CommonPage.refreshPage()
 
       And("I click on the View departure declarations link on the Manage your transit movements page")
-      givenIclickOnTheLinkOnTheManageYourTransitMovementsPage("View departure declarations")
+      ManageTransitMovementsPage.followLink("View departure declarations")
 
       And("I click on the Cancel declaration link for LRN 25GB000246TK0E6WJ1 on the Departure declarations page")
       ManagedFEDepartureDeclarationsPage.openDeparture("Cancel declaration", "25GB000246TK0E6WJ1")
@@ -83,19 +85,19 @@ class CancellationSpec extends BaseSpec with GivenWhenThen {
 
     Scenario("02 Trader is able to cancel a pre-lodged departure declaration") {
       Given("I login with ID 1234567890")
-      andILoginWithIDX("1234567890")
+      AuthorityWizardPage.loginAs("1234567890")
 
       When("I submit an IE015 Prelodged Departure Declaration")
-      givenIsubmitAFile("IE015 Prelodged Departure Declaration")
+      ApiHelper.insertXML("IE015 Prelodged Departure Declaration")
 
       Then("I submit an IE928 Positive Acknowledgment")
-      givenIsubmitAFile("IE928 Positive Acknowledgment")
+      ApiHelper.insertXML("IE928 Positive Acknowledgment")
 
       And("I refresh the page")
       CommonPage.refreshPage()
 
       And("I click on the View departure declarations link on the Manage your transit movements page")
-      givenIclickOnTheLinkOnTheManageYourTransitMovementsPage("View departure declarations")
+      ManageTransitMovementsPage.followLink("View departure declarations")
 
       And("I click on the Cancel declaration link for LRN 25GB000246TK0E6WJ1 on the Departure declarations page")
       ManagedFEDepartureDeclarationsPage.openDeparture("Cancel declaration", "25GB000246TK0E6WJ1")

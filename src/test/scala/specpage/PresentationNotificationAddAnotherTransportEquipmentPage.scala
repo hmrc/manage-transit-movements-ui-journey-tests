@@ -27,4 +27,9 @@ object PresentationNotificationAddAnotherTransportEquipmentPage extends YesNoPag
     case _                               =>
       throw InvalidTitleArgsException("Expected one argument")
   }
+
+  def followLink(sectionLink: String, numberOfTransportEquipment: String): Unit =
+    loadPage(numberOfTransportEquipment)
+      .clickByPartialLinkText(sectionLink)
+
 }

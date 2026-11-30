@@ -32,18 +32,55 @@ package specs
  * limitations under the License.
  */
 
+import specpage.CommonPages.AuthorityWizardPage
+import specpage.Departures.RouteDetails.LocationOfGoods.LocationOfGoodsAdditionalIdentifierPage
+import specpage.ManageTransitMovementsPage
+import specpage.PresentationNotificationActiveMeansOfBorderAddAnotherBorderMeansOfTransportPage
+import specpage.PresentationNotificationActiveMeansOfBorderAddConveyanceReferenceNumberPage
+import specpage.PresentationNotificationActiveMeansOfBorderRemoveBorderMeansOfTransportPage
+import specpage.PresentationNotificationActiveMeansOfBorderTransportCountryPage
+import specpage.PresentationNotificationActiveMeansOfBorderTransportIdentificationPage
+import specpage.PresentationNotificationActiveMenasOfBorderConveyanceReferenceNumberPage
+import specpage.PresentationNotificationAddAnotherSealPage
+import specpage.PresentationNotificationAddAnotherTransportEquipmentPage
+import specpage.PresentationNotificationAddContainerIdentificationNumberPage
+import specpage.PresentationNotificationAddSealPage
+import specpage.PresentationNotificationAddTransportEquipmentPage
+import specpage.PresentationNotificationBorderMeansOfTransportTransitCrossingAtBorderPage
+import specpage.PresentationNotificationContainerIdentificationNumberPage
+import specpage.PresentationNotificationContainersPage
+import specpage.PresentationNotificationInformationSentPage
+import specpage.PresentationNotificationLimitDatePage
+import specpage.PresentationNotificationLocationOfGoodsAddContactPage
+import specpage.PresentationNotificationLocationOfGoodsAddIdentificationPage
+import specpage.PresentationNotificationLocationOfGoodsAddressPage
+import specpage.PresentationNotificationLocationOfGoodsAuthorisationNumberPage
+import specpage.PresentationNotificationLocationOfGoodsContactPage
+import specpage.PresentationNotificationLocationOfGoodsContactTelephoneNumberPage
+import specpage.PresentationNotificationLocationOfGoodsCountryPage
+import specpage.PresentationNotificationLocationOfGoodsIdentificationPage
+import specpage.PresentationNotificationLocationOfGoodsTypePage
+import specpage.PresentationNotificationMoreInformationPage
+import specpage.PresentationNotificationPlaceOfLoadingAddExtraInformationPage
+import specpage.PresentationNotificationPlaceOfLoadingAddUnLocodePage
+import specpage.PresentationNotificationPlaceOfLoadingCountryPage
+import specpage.PresentationNotificationPlaceOfLoadingLocationPage
+import specpage.PresentationNotificationPlaceOfLoadingUnLocodePage
+import specpage.PresentationNotificationRemoveSealPage
+import specpage.PresentationNotificationRemoveTransportEquipmentItemPage
+import specpage.PresentationNotificationRemoveTransportEquipmentPage
+import specpage.PresentationNotificationSealIdentificationNumberPage
+import specpage.PresentationNotificationTransportEquipmentIncrementPage
+import specpage.PresentationNotificationTransportEquipmentPage
+import uk.gov.hmrc.test.ui.utils.ApiHelper
 import specpage.ManagedFEDepartureDeclarationsPage
-import specpage.ManagedFEPreLodgeCYA
+import specpage.ManagedFEPreLodgeCYAPage
 import specpage.CommonPages.CommonPage
 import specpage.Departures.PreTaskList.GenericCYAPage
 import specpage.Departures.Transport.BorderMeansOfTransport.BorderMeansOfTransportIdentificationNumberPage
 import specpage.Departures.Transport.BorderMeansOfTransport.BorderMeansOfTransportOfficeOfTransitPage
-import specsteps.ManageStepDefSteps.*
-import specsteps.PresentationNotificationStepDefSteps.*
-import specsteps.RouteDetailsLocationOfGoodsStepDefSteps.*
 import specsteps.UnloadingStepDefSteps.*
 import org.scalatest.GivenWhenThen
-import specsteps.LoginStepDefSteps.andILoginWithIDX
 
 class PresentationNotificationE2EP6Spec extends BaseSpec with GivenWhenThen {
 
@@ -53,19 +90,19 @@ class PresentationNotificationE2EP6Spec extends BaseSpec with GivenWhenThen {
       "01 Full Simplified e2e journey with security type 1 - answer 'YES' to all optional questions - Add and Remove"
     ) {
       Given("I login with ID 1234567890")
-      andILoginWithIDX("1234567890")
+      AuthorityWizardPage.loginAs("1234567890")
 
       When("I submit an IE015 Simplified Prelodged Departure Declaration")
-      givenIsubmitAFile("IE015 Simplified Prelodged Departure Declaration")
+      ApiHelper.insertXML("IE015 Simplified Prelodged Departure Declaration")
 
       Then("I submit an IE928 Positive Acknowledgment")
-      givenIsubmitAFile("IE928 Positive Acknowledgment")
+      ApiHelper.insertXML("IE928 Positive Acknowledgment")
 
       And("I refresh the page")
       CommonPage.refreshPage()
 
       And("I click on the View departure declarations link on the Manage your transit movements page")
-      givenIclickOnTheLinkOnTheManageYourTransitMovementsPage("View departure declarations")
+      ManageTransitMovementsPage.followLink("View departure declarations")
 
       And(
         "I click on the Complete pre lodged declaration link for LRN 25GB000246TK0E6WJ1 on the Departure declarations page"
@@ -75,64 +112,64 @@ class PresentationNotificationE2EP6Spec extends BaseSpec with GivenWhenThen {
       And(
         "I click the Continue button on the presentation More information needed to complete pre-lodged declaration page"
       )
-      andIclickTheContinueButtonOnThePresentationMoreInformationNeededToCompletePrelodgedDeclarationPage()
+      PresentationNotificationMoreInformationPage.continueToNextPage()
 
       And("I enter GBDEPE201HZ on the presentation What is the authorisation number for the location of goods? page")
-      andIenterOnThePresentationWhatIsTheAuthorisationNumberForTheLocationOfGoodsPage("GBDEPE201HZ")
+      PresentationNotificationLocationOfGoodsAuthorisationNumberPage.enterAndContinue("GBDEPE201HZ")
 
       And(
         "I choose radio option Yes on the presentation Do you want to add an additional identifier for the location of goods? page"
       )
-      andIchooseRadioOptionXOnThePresentationDoYouWantToAddAnAdditionalIdentifierForTheLocationOfGoodsPage("Yes")
+      PresentationNotificationLocationOfGoodsAddIdentificationPage.selectAndContinue("Yes")
 
       And("I enter x9x9 on the presentation What is the additional identifier for the location of goods? page")
-      andIenterOnTheWhatIsTheAdditionalIdentifierForTheLocationOfGoodsPage("x9x9")
+      LocationOfGoodsAdditionalIdentifierPage.enterAndContinue("x9x9")
 
       And("I choose radio option Yes on the presentation Do you want to add a contact for the location of goods? page")
-      andIchooseRadioOptionXOnThePresentationDoYouWantToAddAContactForTheLocationOfGoodsPage("Yes")
+      PresentationNotificationLocationOfGoodsAddContactPage.selectAndContinue("Yes")
 
       And("I enter Locator Joe on the presentation Who is the contact for the location of goods? page")
-      andIenterOnThePresentationWhoIsTheContactForTheLocationOfGoodsPage("Locator Joe")
+      PresentationNotificationLocationOfGoodsContactPage.enterAndContinue("Locator Joe")
 
       And(
         "I enter +432 1212 1212 on the presentation What is the phone number for the location of goods’ contact? page"
       )
-      andIenterOnThePresentationWhatIsThePhoneNumberForTheLocationOfGoodsContactPage("+432 1212 1212")
+      PresentationNotificationLocationOfGoodsContactTelephoneNumberPage.enterAndContinue("+432 1212 1212")
 
       And("I choose radio option Yes on the presentation Do you want to add a UN LOCODE for the place of loading? page")
-      andIchooseRadioOptionXOnThePresentationDoYouWantToAddAUNLOCODEForThePlaceOfLoadingPage("Yes")
+      PresentationNotificationPlaceOfLoadingAddUnLocodePage.selectAndContinue("Yes")
 
       And("I enter DEAAL on the presentation What is the UN LOCODE for the place of loading? page")
-      andIenterOnThePresentationWhatIsTheUNLOCODEForThePlaceOfLoadingPage("DEAAL")
+      PresentationNotificationPlaceOfLoadingUnLocodePage.enterAndContinue("DEAAL")
 
       And(
         "I choose radio option Yes on the presentation Do you want to add extra information for the place of loading? page"
       )
-      andIchooseRadioOptionXOnThePresentationDoYouWantToAddExtraInformationForThePlaceOfLoadingPage("Yes")
+      PresentationNotificationPlaceOfLoadingAddExtraInformationPage.selectAndContinue("Yes")
 
       And("I select United Kingdom on the presentation In which country is the place of loading? page")
-      andIselectOnThePresentationInWhichCountryIsThePlaceOfLoadingPage("United Kingdom")
+      PresentationNotificationPlaceOfLoadingCountryPage.selectAndContinue("United Kingdom")
 
       And("I enter London on the presentation Where in United Kingdom is the place of loading? page")
-      andIenterOnThePresentationWhereInXIsThePlaceOfLoadingPage("London", "United Kingdom")
+      PresentationNotificationPlaceOfLoadingLocationPage.enterAndContinue("London", "United Kingdom")
 
       And(
         "I enter the date on the presentation When do you expect the transit to arrive in Nancy bureau (FR003000)? page"
       )
-      andIenterTheDateOnThePresentationWhenDoYouExpectTheTransitToArriveInXPage("Nancy bureau (FR003000)")
+      PresentationNotificationLimitDatePage.enterDate("Nancy bureau (FR003000)")
 
       And(
         "I choose radio option Yes on the presentation Are you using any shipping containers to transport the goods? page"
       )
-      andIchooseRadioOptionXOnThePresentationAreYouUsingAnyShippingContainersToTransportTheGoodsPage("Yes")
+      PresentationNotificationContainersPage.selectAndContinue("Yes")
 
       And("I choose radio Maritime Transport on the presentation How is the transit crossing the border? page")
-      andIchooseRadioXOnThePresentationHowIsTheTransitCrossingTheBorderPage("Maritime Transport")
+      PresentationNotificationBorderMeansOfTransportTransitCrossingAtBorderPage.selectAndContinue("Maritime Transport")
 
       And(
         "I choose radio Name of the sea-going vessel on the presentation inland mode Which identification do you want to use for this vehicle? page"
       )
-      andIchooseRadioXOnThePresentationInlandModeWhichIdentificationDoYouWantToUseForThisVehiclePage(
+      PresentationNotificationActiveMeansOfBorderTransportIdentificationPage.selectAndContinue(
         "Name of the sea-going vessel"
       )
 
@@ -140,80 +177,78 @@ class PresentationNotificationE2EP6Spec extends BaseSpec with GivenWhenThen {
       BorderMeansOfTransportIdentificationNumberPage.enterIdentificationNumber("5h1p1nn")
 
       And("I select United Kingdom on the active border mode What country is this vehicle registered to? page")
-      andIselectOnTheActiveBorderModeWhatCountryIsThisVehicleRegisteredToPage("United Kingdom")
+      PresentationNotificationActiveMeansOfBorderTransportCountryPage.selectAndContinue("United Kingdom")
 
       And("I select Nancy bureau (FR003000) on Where is the customs office at the border? page")
       BorderMeansOfTransportOfficeOfTransitPage.selectCustomsOffice("Nancy bureau (FR003000)")
 
       And("I choose radio Yes on the presentation Do you want to add a conveyance reference number? page")
-      andIchooseRadioXOnThePresentationDoYouWantToAddAConveyanceReferenceNumberPage("Yes")
+      PresentationNotificationActiveMeansOfBorderAddConveyanceReferenceNumberPage.selectAndContinue("Yes")
 
       And("I enter conveyance reference number 123456123456 on the What is the conveyance reference number? page")
-      andIenterConveyanceReferenceNumberOnTheWhatIsTheConveyanceReferenceNumberPage("123456123456")
+      PresentationNotificationActiveMenasOfBorderConveyanceReferenceNumberPage.enterAndContinue("123456123456")
 
       And("I choose radio Yes on the presentation You have added 1 border means of transport page")
-      whenIchooseRadioXOnThePresentationYouHaveAddedXBorderMeansOfTransportPage("Yes", "1")
+      PresentationNotificationActiveMeansOfBorderAddAnotherBorderMeansOfTransportPage.selectAndContinue("Yes", "1")
 
       And(
         "I choose radio IATA flight number on the presentation inland mode Which identification do you want to use for this vehicle? page"
       )
-      andIchooseRadioXOnThePresentationInlandModeWhichIdentificationDoYouWantToUseForThisVehiclePage(
-        "IATA flight number"
-      )
+      PresentationNotificationActiveMeansOfBorderTransportIdentificationPage.selectAndContinue("IATA flight number")
 
       And("I enter identification number YATA010 on What is the identification number for this? page")
       BorderMeansOfTransportIdentificationNumberPage.enterIdentificationNumber("YATA010")
 
       And("I select United Kingdom on the active border mode What country is this vehicle registered to? page")
-      andIselectOnTheActiveBorderModeWhatCountryIsThisVehicleRegisteredToPage("United Kingdom")
+      PresentationNotificationActiveMeansOfBorderTransportCountryPage.selectAndContinue("United Kingdom")
 
       And("I select Nancy bureau (FR003000) on Where is the customs office at the border? page")
       BorderMeansOfTransportOfficeOfTransitPage.selectCustomsOffice("Nancy bureau (FR003000)")
 
       And("I choose radio No on the presentation Do you want to add a conveyance reference number? page")
-      andIchooseRadioXOnThePresentationDoYouWantToAddAConveyanceReferenceNumberPage("No")
+      PresentationNotificationActiveMeansOfBorderAddConveyanceReferenceNumberPage.selectAndContinue("No")
 
       And("I click the Remove link on the You have added 2 border means of transport page")
-      andIclickTheXLinkOnTheYouHaveAddedXBorderMeansOfTransportPage("Remove", "2")
+      PresentationNotificationActiveMeansOfBorderAddAnotherBorderMeansOfTransportPage.followLink("Remove", "2")
 
       And("I click radio Yes on the Are you sure you want to remove border means of transport 1? page")
-      andIclickRadioXOnTheAreYouSureYouWantToRemoveBorderMeansOfTransportXPage("Yes", "1")
+      PresentationNotificationActiveMeansOfBorderRemoveBorderMeansOfTransportPage.selectAndContinue("Yes", "1")
 
       And("I choose radio No on the presentation You have added 1 border means of transport page")
-      whenIchooseRadioXOnThePresentationYouHaveAddedXBorderMeansOfTransportPage("No", "1")
+      PresentationNotificationActiveMeansOfBorderAddAnotherBorderMeansOfTransportPage.selectAndContinue("No", "1")
 
       And("I enter C001 on the presentation What is the container identification number? page")
-      andIenterOnThePresentationWhatIsTheContainerIdentificationNumberPage("C001")
+      PresentationNotificationContainerIdentificationNumberPage.enterAndContinue("C001")
 
       And("I click radio Yes on the presentation Do you want to add a seal? page")
-      andIclickRadioXOnThePresentationDoYouWantToAddASealPage("Yes")
+      PresentationNotificationAddSealPage.selectAndContinue("Yes")
 
       And("I enter S001 on the presentation What is the seal identification number? page")
-      andIenterOnThePresentationWhatIsTheSealIdentificationNumberPage("S001")
+      PresentationNotificationSealIdentificationNumberPage.enterAndContinue("S001")
 
       And("I choose radio Yes on the presentation You have added 1 seal page")
-      whenIchooseRadioXOnThePresentationYouHaveAddedXSealPage("Yes", "1")
+      PresentationNotificationAddAnotherSealPage.selectAndContinue("Yes", "1")
 
       And("I enter S002 on the presentation What is the seal identification number? page")
-      andIenterOnThePresentationWhatIsTheSealIdentificationNumberPage("S002")
+      PresentationNotificationSealIdentificationNumberPage.enterAndContinue("S002")
 
       And("I click the Remove link on the presentation You have added 2 seals page")
-      andIclickTheXLinkOnThePresentationYouHaveAddedXSealsPage("Remove", "2")
+      PresentationNotificationAddAnotherSealPage.followLink("Remove", "2")
 
       And("I click radio option Yes on the presentation Are you sure you want to remove this seal? page")
-      andIclickRadioOptionXOnThePresentationAreYouSureYouWantToRemoveThisSealPage("Yes")
+      PresentationNotificationRemoveSealPage.selectAndContinue("Yes")
 
       And("I choose radio No on the presentation You have added 1 seal page")
-      whenIchooseRadioXOnThePresentationYouHaveAddedXSealPage("No", "1")
+      PresentationNotificationAddAnotherSealPage.selectAndContinue("No", "1")
 
       And("I select item1 on the presentation Which items does this transport equipment apply to? page")
-      andIselectOnThePresentationWhichItemsDoesThisTransportEquipmentApplyToPage("item1")
+      PresentationNotificationTransportEquipmentPage.selectAndContinue("item1")
 
       And("I choose radio Yes on the presentation You have applied 1 item to transport equipment 1 page")
-      andIchooseRadioXOnThePresentationYouHaveAppliedXItemsToTransportEquipmentXPage("Yes", "1", "1")
+      PresentationNotificationTransportEquipmentIncrementPage.selectAndContinue("Yes", "1", "1")
 
       And("I select item2 on the presentation Which items does this transport equipment apply to? page")
-      andIselectOnThePresentationWhichItemsDoesThisTransportEquipmentApplyToPage("item2")
+      PresentationNotificationTransportEquipmentPage.selectAndContinue("item2")
 
       And("I click the Remove link on the You have applied 2 item to transport equipment 1 page")
       andIclickXOnYouHaveAppliedXItemToTransportEquipmentXPage("Remove", "2", "1")
@@ -221,61 +256,61 @@ class PresentationNotificationE2EP6Spec extends BaseSpec with GivenWhenThen {
       And(
         "I choose radio option Yes for the Are you sure you want to remove this item from transport equipment 1? page"
       )
-      andIchooseRadioOptionXForTheAreYouSureYouWantToRemoveThisItemFromTransportEquipmentPage("Yes", "1")
+      PresentationNotificationRemoveTransportEquipmentItemPage.selectAndContinue("Yes", "1")
 
       And("I choose radio No on the presentation You have applied 1 item to transport equipment 1 page")
-      andIchooseRadioXOnThePresentationYouHaveAppliedXItemsToTransportEquipmentXPage("No", "1", "1")
+      PresentationNotificationTransportEquipmentIncrementPage.selectAndContinue("No", "1", "1")
 
       And("I choose radio option Yes on the presentation You have added 1 transport equipment page")
-      andIchooseRadioOptionXOnThePresentationYouHaveAddedXTransportEquipmentPage("Yes", "1")
+      PresentationNotificationAddAnotherTransportEquipmentPage.selectAndContinue("Yes", "1")
 
       And("I click radio No on the presentation Do you want to add a container identification number? page")
-      andIclickRadioXOnThePresentationDoYouWantToAddAContainerIdentificationNumberPage("No")
+      PresentationNotificationAddContainerIdentificationNumberPage.selectAndContinue("No")
 
       And("I click radio No on the presentation Do you want to add a seal? page")
-      andIclickRadioXOnThePresentationDoYouWantToAddASealPage("No")
+      PresentationNotificationAddSealPage.selectAndContinue("No")
 
       And("I select item3 on the presentation Which items does this transport equipment apply to? page")
-      andIselectOnThePresentationWhichItemsDoesThisTransportEquipmentApplyToPage("item3")
+      PresentationNotificationTransportEquipmentPage.selectAndContinue("item3")
 
       And("I choose radio No on the presentation You have applied 1 item to transport equipment 2 page")
-      andIchooseRadioXOnThePresentationYouHaveAppliedXItemsToTransportEquipmentXPage("No", "1", "2")
+      PresentationNotificationTransportEquipmentIncrementPage.selectAndContinue("No", "1", "2")
 
       And("I click the Remove link on the presentation You have added 2 transport equipment page")
-      andIclickTheXLinkOnThePresentationYouHaveAddedXTransportEquipmentPage("Remove", "2")
+      PresentationNotificationAddAnotherTransportEquipmentPage.followLink("Remove", "2")
 
       And("I click radio option Yes on the presentation Are you sure you want to remove transport equipment 1? page")
-      andIclickRadioOptionXOnThePresentationAreYouSureYouWantToRemoveTransportEquipmentXPage("Yes", "1")
+      PresentationNotificationRemoveTransportEquipmentPage.selectAndContinue("Yes", "1")
 
       And("I choose radio option No on the presentation You have added 1 transport equipment page")
-      andIchooseRadioOptionXOnThePresentationYouHaveAddedXTransportEquipmentPage("No", "1")
+      PresentationNotificationAddAnotherTransportEquipmentPage.selectAndContinue("No", "1")
 
       Then("I should be on the Presentation Notification Check your answers page")
-      ManagedFEPreLodgeCYA.loadPage()
+      ManagedFEPreLodgeCYAPage.loadPage()
 
       And("I submit the Check your answers page")
       GenericCYAPage.submitAnswers()
 
       Then("I should be on the Information sent page")
-      thenIshouldbeOnTheInformationSentPage()
+      PresentationNotificationInformationSentPage.loadPage()
 
     }
 
     Scenario("02 'Normal' short journey with security type 1;  answer 'No' to all optional questions") {
       Given("I login with ID 1234567890")
-      andILoginWithIDX("1234567890")
+      AuthorityWizardPage.loginAs("1234567890")
 
       When("I submit an IE015 Prelodged Departure Declaration")
-      givenIsubmitAFile("IE015 Prelodged Departure Declaration")
+      ApiHelper.insertXML("IE015 Prelodged Departure Declaration")
 
       Then("I submit an IE928 Positive Acknowledgment")
-      givenIsubmitAFile("IE928 Positive Acknowledgment")
+      ApiHelper.insertXML("IE928 Positive Acknowledgment")
 
       And("I refresh the page")
       CommonPage.refreshPage()
 
       And("I click on the View departure declarations link on the Manage your transit movements page")
-      givenIclickOnTheLinkOnTheManageYourTransitMovementsPage("View departure declarations")
+      ManageTransitMovementsPage.followLink("View departure declarations")
 
       And(
         "I click on the Complete pre lodged declaration link for LRN 25GB000246TK0E6WJ1 on the Departure declarations page"
@@ -285,44 +320,44 @@ class PresentationNotificationE2EP6Spec extends BaseSpec with GivenWhenThen {
       And(
         "I click the Continue button on the presentation More information needed to complete pre-lodged declaration page"
       )
-      andIclickTheContinueButtonOnThePresentationMoreInformationNeededToCompletePrelodgedDeclarationPage()
+      PresentationNotificationMoreInformationPage.continueToNextPage()
 
       And("I choose radio option Approved place on the presentation Which type of location are the goods in? page")
-      andIchooseRadioOptionXOnThePresentationWhichTypeOfLocationAreTheGoodsInPage("Approved place")
+      PresentationNotificationLocationOfGoodsTypePage.selectAndContinue("Approved place")
 
       And("I choose a radio option Address on the presentation How do you want to identify the location of goods? page")
-      andIchooseARadioOptionXOnThePresentationHowDoYouWantToIdentifyTheLocationOfGoodsPage("Address")
+      PresentationNotificationLocationOfGoodsIdentificationPage.selectAndContinue("Address")
 
       And("I select United Kingdom on the presentation In which country is the location of goods? page")
-      andIselectOnThePresentationInWhichCountryIsTheLocationOfGoodsPage("United Kingdom")
+      PresentationNotificationLocationOfGoodsCountryPage.selectAndContinue("United Kingdom")
 
       And("I fill in the address on the presentation What is the address for the location of goods? page")
-      andIfillInTheAddressOnThePresentationWhatIsTheAddressForTheLocationOfGoodsPage()
+      PresentationNotificationLocationOfGoodsAddressPage.enterAddress()
 
       And("I choose radio option No on the presentation Do you want to add a contact for the location of goods? page")
-      andIchooseRadioOptionXOnThePresentationDoYouWantToAddAContactForTheLocationOfGoodsPage("No")
+      PresentationNotificationLocationOfGoodsAddContactPage.selectAndContinue("No")
 
       And("I choose radio option No on the presentation Do you want to add a UN LOCODE for the place of loading? page")
-      andIchooseRadioOptionXOnThePresentationDoYouWantToAddAUNLOCODEForThePlaceOfLoadingPage("No")
+      PresentationNotificationPlaceOfLoadingAddUnLocodePage.selectAndContinue("No")
 
       And("I select United Kingdom on the presentation In which country is the place of loading? page")
-      andIselectOnThePresentationInWhichCountryIsThePlaceOfLoadingPage("United Kingdom")
+      PresentationNotificationPlaceOfLoadingCountryPage.selectAndContinue("United Kingdom")
 
       And("I enter London on the presentation Where in United Kingdom is the place of loading? page")
-      andIenterOnThePresentationWhereInXIsThePlaceOfLoadingPage("London", "United Kingdom")
+      PresentationNotificationPlaceOfLoadingLocationPage.enterAndContinue("London", "United Kingdom")
 
       And(
         "I choose radio option No on the presentation Are you using any shipping containers to transport the goods? page"
       )
-      andIchooseRadioOptionXOnThePresentationAreYouUsingAnyShippingContainersToTransportTheGoodsPage("No")
+      PresentationNotificationContainersPage.selectAndContinue("No")
 
       And("I choose radio Air transport on the presentation How is the transit crossing the border? page")
-      andIchooseRadioXOnThePresentationHowIsTheTransitCrossingTheBorderPage("Air transport")
+      PresentationNotificationBorderMeansOfTransportTransitCrossingAtBorderPage.selectAndContinue("Air transport")
 
       And(
         "I choose radio Registration Number of the Aircraft on the presentation inland mode Which identification do you want to use for this vehicle? page"
       )
-      andIchooseRadioXOnThePresentationInlandModeWhichIdentificationDoYouWantToUseForThisVehiclePage(
+      PresentationNotificationActiveMeansOfBorderTransportIdentificationPage.selectAndContinue(
         "Registration Number of the Aircraft"
       )
 
@@ -330,25 +365,25 @@ class PresentationNotificationE2EP6Spec extends BaseSpec with GivenWhenThen {
       BorderMeansOfTransportIdentificationNumberPage.enterIdentificationNumber("GB1234567")
 
       And("I select United Kingdom on the active border mode What country is this vehicle registered to? page")
-      andIselectOnTheActiveBorderModeWhatCountryIsThisVehicleRegisteredToPage("United Kingdom")
+      PresentationNotificationActiveMeansOfBorderTransportCountryPage.selectAndContinue("United Kingdom")
 
       And("I select Belfast Docks,Unit 2 Block C (XI000142) on Where is the customs office at the border? page")
       BorderMeansOfTransportOfficeOfTransitPage.selectCustomsOffice("Belfast Docks,Unit 2 Block C (XI000142)")
 
       And("I enter conveyance reference number GB123456123456 on the What is the conveyance reference number? page")
-      andIenterConveyanceReferenceNumberOnTheWhatIsTheConveyanceReferenceNumberPage("GB123456123456")
+      PresentationNotificationActiveMenasOfBorderConveyanceReferenceNumberPage.enterAndContinue("GB123456123456")
 
       And("I choose radio option No on the presentation Do you want to add any transport equipment? page")
-      andIchooseRadioOptionXOnThePresentationDoYouWantToAddAnyTransportEquipmentPage("No")
+      PresentationNotificationAddTransportEquipmentPage.selectAndContinue("No")
 
       Then("I should be on the Presentation Notification Check your answers page")
-      ManagedFEPreLodgeCYA.loadPage()
+      ManagedFEPreLodgeCYAPage.loadPage()
 
       And("I submit the Check your answers page")
       GenericCYAPage.submitAnswers()
 
       Then("I should be on the Information sent page")
-      thenIshouldbeOnTheInformationSentPage()
+      PresentationNotificationInformationSentPage.loadPage()
 
     }
 
@@ -356,19 +391,19 @@ class PresentationNotificationE2EP6Spec extends BaseSpec with GivenWhenThen {
       "03 'Normal' short journey with security type 0 and location of goods in IE015;  answer 'No' to all optional questions"
     ) {
       Given("I login with ID 1234567890")
-      andILoginWithIDX("1234567890")
+      AuthorityWizardPage.loginAs("1234567890")
 
       When("I submit an IE015 Prelodged Departure Declaration With Location Of Goods")
-      givenIsubmitAFile("IE015 Prelodged Departure Declaration With Location Of Goods")
+      ApiHelper.insertXML("IE015 Prelodged Departure Declaration With Location Of Goods")
 
       Then("I submit an IE928 Positive Acknowledgment")
-      givenIsubmitAFile("IE928 Positive Acknowledgment")
+      ApiHelper.insertXML("IE928 Positive Acknowledgment")
 
       And("I refresh the page")
       CommonPage.refreshPage()
 
       And("I click on the View departure declarations link on the Manage your transit movements page")
-      givenIclickOnTheLinkOnTheManageYourTransitMovementsPage("View departure declarations")
+      ManageTransitMovementsPage.followLink("View departure declarations")
 
       And(
         "I click on the Complete pre lodged declaration link for LRN 25GB000246TK0E6WJ1 on the Departure declarations page"
@@ -378,33 +413,33 @@ class PresentationNotificationE2EP6Spec extends BaseSpec with GivenWhenThen {
       And(
         "I click the Continue button on the presentation More information needed to complete pre-lodged declaration page"
       )
-      andIclickTheContinueButtonOnThePresentationMoreInformationNeededToCompletePrelodgedDeclarationPage()
+      PresentationNotificationMoreInformationPage.continueToNextPage()
 
       And("I choose radio option No on the presentation Do you want to add a UN LOCODE for the place of loading? page")
-      andIchooseRadioOptionXOnThePresentationDoYouWantToAddAUNLOCODEForThePlaceOfLoadingPage("No")
+      PresentationNotificationPlaceOfLoadingAddUnLocodePage.selectAndContinue("No")
 
       And("I select United Kingdom on the presentation In which country is the place of loading? page")
-      andIselectOnThePresentationInWhichCountryIsThePlaceOfLoadingPage("United Kingdom")
+      PresentationNotificationPlaceOfLoadingCountryPage.selectAndContinue("United Kingdom")
 
       And("I enter London on the presentation Where in United Kingdom is the place of loading? page")
-      andIenterOnThePresentationWhereInXIsThePlaceOfLoadingPage("London", "United Kingdom")
+      PresentationNotificationPlaceOfLoadingLocationPage.enterAndContinue("London", "United Kingdom")
 
       And(
         "I choose radio option No on the presentation Are you using any shipping containers to transport the goods? page"
       )
-      andIchooseRadioOptionXOnThePresentationAreYouUsingAnyShippingContainersToTransportTheGoodsPage("No")
+      PresentationNotificationContainersPage.selectAndContinue("No")
 
       And("I choose radio option No on the presentation Do you want to add any transport equipment? page")
-      andIchooseRadioOptionXOnThePresentationDoYouWantToAddAnyTransportEquipmentPage("No")
+      PresentationNotificationAddTransportEquipmentPage.selectAndContinue("No")
 
       Then("I should be on the Presentation Notification Check your answers page")
-      ManagedFEPreLodgeCYA.loadPage()
+      ManagedFEPreLodgeCYAPage.loadPage()
 
       And("I submit the Check your answers page")
       GenericCYAPage.submitAnswers()
 
       Then("I should be on the Information sent page")
-      thenIshouldbeOnTheInformationSentPage()
+      PresentationNotificationInformationSentPage.loadPage()
 
     }
   }

@@ -32,17 +32,28 @@ package specs
  * limitations under the License.
  */
 
+import specpage.CommonPages.AuthorityWizardPage
+import specpage.ManageTransitMovementsPage
+import specpage.PresentationNotificationActingAsRepresentative
+import specpage.PresentationNotificationAddAnotherDepartureMeansPage
+import specpage.PresentationNotificationAddContactDetailsRepresentativePage
+import specpage.PresentationNotificationAddContactNameRepresentativePage
+import specpage.PresentationNotificationAddContactPhoneNumberRepresentativePage
+import specpage.PresentationNotificationAddEORINumberOrTraderIdentificationNumber
+import specpage.PresentationNotificationConfirmationNeededPage
+import specpage.PresentationNotificationDepartureMeansOfTransportIdentificationNumberPage
+import specpage.PresentationNotificationDepartureMeansOfTransportTransportCountryPage
+import specpage.PresentationNotificationDepartureMeansOfTransportWhichIdentificationPage
+import specpage.PresentationNotificationInformationSentPage
+import specpage.PresentationNotificationRemoveDepartureMeansPage
+import uk.gov.hmrc.test.ui.utils.ApiHelper
 import specpage.Departures.Transport.InlandModeOfTransport.InlandModeOfTransportPage
 import specpage.ManagedFEDepartureDeclarationsPage
-import specpage.ManagedFEPreLodgeCYA
+import specpage.ManagedFEPreLodgeCYAPage
 import specpage.CommonPages.CYAPage
 import specpage.CommonPages.CommonPage
 import specpage.Departures.PreTaskList.GenericCYAPage
-import specsteps.PresentationNotificationStepDefSteps.*
 import org.scalatest.GivenWhenThen
-import specsteps.LoginStepDefSteps
-import specsteps.ManageStepDefSteps.*
-import specsteps.LoginStepDefSteps.*
 
 class PresentationNotificationCYAP6Spec extends BaseSpec with GivenWhenThen {
 
@@ -50,26 +61,26 @@ class PresentationNotificationCYAP6Spec extends BaseSpec with GivenWhenThen {
     dropCollections()
     deleteCookies()
     Given("I login with ID 1234567890")
-    andILoginWithIDX("1234567890")
+    AuthorityWizardPage.loginAs("1234567890")
 
     When("I submit an IE015 Normal Prelodged Departure Declaration Complete")
-    givenIsubmitAFile("IE015 Normal Prelodged Departure Declaration Complete")
+    ApiHelper.insertXML("IE015 Normal Prelodged Departure Declaration Complete")
 
     Then("I submit an IE928 Positive Acknowledgment")
-    givenIsubmitAFile("IE928 Positive Acknowledgment")
+    ApiHelper.insertXML("IE928 Positive Acknowledgment")
 
     And("I refresh the page")
     CommonPage.refreshPage()
 
     And("I click on the View departure declarations link on the Manage your transit movements page")
-    givenIclickOnTheLinkOnTheManageYourTransitMovementsPage("View departure declarations")
+    ManageTransitMovementsPage.followLink("View departure declarations")
 
     And(
       "I click on the Complete pre lodged declaration link for LRN 25GB000246TK0E6WJ1 on the Departure declarations page"
     )
     ManagedFEDepartureDeclarationsPage.openDeparture("Complete pre lodged declaration", "25GB000246TK0E6WJ1")
     And("I click the Continue button on the presentation 'Confirmation needed to complete pre-lodged declaration' page")
-    andIclickTheContinueButtonOnThePresentationConfirmationNeededToCompletePrelodgedDeclarationPage()
+    PresentationNotificationConfirmationNeededPage.continueToNextPage()
 
   }
 
@@ -80,34 +91,34 @@ class PresentationNotificationCYAP6Spec extends BaseSpec with GivenWhenThen {
 
     Scenario("01 Representative section for a complete Normal pre-lodge departure declaration") {
       Given("I should be on the Presentation Notification Check your answers page")
-      ManagedFEPreLodgeCYA.loadPage()
+      ManagedFEPreLodgeCYAPage.loadPage()
 
       And("I click the Change link for acting as representative on the Check your answers page")
       CYAPage.clickChangeLink("Are you acting as a representative?")
 
       And("I choose radio option Yes on the presentation Are you acting as a representative? page")
-      andIchooseRadioOptionXOnThePresentationAreYouActingAsARepresentativePage("Yes")
+      PresentationNotificationActingAsRepresentative.selectAndContinue("Yes")
 
       And("I enter FR123123132 on the presentation representative What is your EORI number or TIN? page")
-      andIenterOnThePresentationRepresentativeWhatIsYourEORINumberOrTINPage("FR123123132")
+      PresentationNotificationAddEORINumberOrTraderIdentificationNumber.enterAndContinue("FR123123132")
 
       And("I choose radio option Yes on the presentation representative Do you want to add your details? page")
-      andIchooseRadioOptionXOnThePresentationRepresentativeDoYouWantToAddYourDetailsPage("Yes")
+      PresentationNotificationAddContactDetailsRepresentativePage.selectAndContinue("Yes")
 
       And("I enter Marie Rep on the presentation representative What is your name? page")
-      andIenterOnThePresentationRepresentativeWhatIsYourNamePage("Marie Rep")
+      PresentationNotificationAddContactNameRepresentativePage.enterAndContinue("Marie Rep")
 
       And("I enter +11 1111 1111 on the presentation representative What is your phone number? page")
-      andIenterOnThePresentationRepresentativeWhatIsYourPhoneNumberPage("+11 1111 1111")
+      PresentationNotificationAddContactPhoneNumberRepresentativePage.enterAndContinue("+11 1111 1111")
 
       Then("I should be on the Presentation Notification Check your answers page")
-      ManagedFEPreLodgeCYA.loadPage()
+      ManagedFEPreLodgeCYAPage.loadPage()
 
       And("I submit the Check your answers page")
       GenericCYAPage.submitAnswers()
 
       Then("I should be on the Information sent page")
-      thenIshouldbeOnTheInformationSentPage()
+      PresentationNotificationInformationSentPage.loadPage()
 
     }
 
@@ -115,7 +126,7 @@ class PresentationNotificationCYAP6Spec extends BaseSpec with GivenWhenThen {
       "02 Departure means of transport section with Mode as other than Mail for a complete Normal pre-lodge departure declaration"
     ) {
       Given("I should be on the Presentation Notification Check your answers page")
-      ManagedFEPreLodgeCYA.loadPage()
+      ManagedFEPreLodgeCYAPage.loadPage()
 
       And("I click the Change link for transport inland Mode on the Check your answers page")
       CYAPage.clickChangeLink("Do you want to add an inland mode of transport?")
@@ -126,30 +137,28 @@ class PresentationNotificationCYAP6Spec extends BaseSpec with GivenWhenThen {
       And(
         "I choose radio option Name of a sea-going vessel on the presentation departure means of transport Which identification do you want to use for the departure means of transport? page"
       )
-      andIchooseRadioOptionXOnThePresentationDepartureMeansOfTransportWhichIdentificationDoYouWantToUseForTheDepartureMeansOfTransportPage(
+      PresentationNotificationDepartureMeansOfTransportWhichIdentificationPage.selectAndContinue(
         "Name of a sea-going vessel"
       )
 
       And(
         "I enter registration number GB1234567 on the presentation What is the identification number for the departure means of transport? page"
       )
-      andIenterRegistrationNumberOnThePresentationWhatIsTheIdentificationNumberForTheDepartureMeansOfTransportPage(
-        "GB1234567"
-      )
+      PresentationNotificationDepartureMeansOfTransportIdentificationNumberPage.enterAndContinue("GB1234567")
 
       And(
         "I select United Kingdom on the presentation What country is the departure means of transport registered to? page"
       )
-      andIselectOnThePresentationWhatCountryIsTheDepartureMeansOfTransportRegisteredToPage("United Kingdom")
+      PresentationNotificationDepartureMeansOfTransportTransportCountryPage.selectAndContinue("United Kingdom")
 
       Then("I should be on the Presentation Notification Check your answers page")
-      ManagedFEPreLodgeCYA.loadPage()
+      ManagedFEPreLodgeCYAPage.loadPage()
 
       And("I submit the Check your answers page")
       GenericCYAPage.submitAnswers()
 
       Then("I should be on the Information sent page")
-      thenIshouldbeOnTheInformationSentPage()
+      PresentationNotificationInformationSentPage.loadPage()
 
     }
 
@@ -157,7 +166,7 @@ class PresentationNotificationCYAP6Spec extends BaseSpec with GivenWhenThen {
       "03 Inland mode of transport section with mode as Mail for a complete Normal pre-lodge departure declaration"
     ) {
       Given("I should be on the Presentation Notification Check your answers page")
-      ManagedFEPreLodgeCYA.loadPage()
+      ManagedFEPreLodgeCYAPage.loadPage()
 
       And("I click the Change link for transport inland mode on the Check your answers page")
       CYAPage.clickChangeLink("Do you want to add an inland mode of transport?")
@@ -166,59 +175,57 @@ class PresentationNotificationCYAP6Spec extends BaseSpec with GivenWhenThen {
       InlandModeOfTransportPage.selectInlandMode("Mail")
 
       Then("I should be on the Presentation Notification Check your answers page")
-      ManagedFEPreLodgeCYA.loadPage()
+      ManagedFEPreLodgeCYAPage.loadPage()
 
       And("I submit the Check your answers page")
       GenericCYAPage.submitAnswers()
 
       Then("I should be on the Information sent page")
-      thenIshouldbeOnTheInformationSentPage()
+      PresentationNotificationInformationSentPage.loadPage()
 
     }
 
     Scenario("04 Add and Remove a departure transport Means for a complete Normal pre-lodge departure declaration") {
       Given("I should be on the Presentation Notification Check your answers page")
-      ManagedFEPreLodgeCYA.loadPage()
+      ManagedFEPreLodgeCYAPage.loadPage()
 
       And("I click the Add or remove departure means of transport link on the Prelodge Check your answers page")
-      andIclickTheLinkOnThePrelodgeCheckYourAnswersPage("Add or remove departure means of transport")
+      ManagedFEPreLodgeCYAPage.followLink("Add or remove departure means of transport")
 
       And("I choose radio option Yes on the presentation You have added 1 departure means of transport page")
-      andIchooseRadioOptionXOnThePresentationYouHaveAddedXDepartureMeansOfTransportPage("Yes", "1")
+      PresentationNotificationAddAnotherDepartureMeansPage.selectAndContinue("Yes", "1")
 
       And(
         "I choose radio option Registration number of a road vehicle on the presentation departure means of transport Which identification do you want to use for the departure means of transport? page"
       )
-      andIchooseRadioOptionXOnThePresentationDepartureMeansOfTransportWhichIdentificationDoYouWantToUseForTheDepartureMeansOfTransportPage(
+      PresentationNotificationDepartureMeansOfTransportWhichIdentificationPage.selectAndContinue(
         "Registration number of a road vehicle"
       )
 
       And(
         "I enter registration number NC15REG on the presentation What is the identification number for the departure means of transport? page"
       )
-      andIenterRegistrationNumberOnThePresentationWhatIsTheIdentificationNumberForTheDepartureMeansOfTransportPage(
-        "NC15REG"
-      )
+      PresentationNotificationDepartureMeansOfTransportIdentificationNumberPage.enterAndContinue("NC15REG")
 
       And(
         "I select United Kingdom on the presentation What country is the departure means of transport registered to? page"
       )
-      andIselectOnThePresentationWhatCountryIsTheDepartureMeansOfTransportRegisteredToPage("United Kingdom")
+      PresentationNotificationDepartureMeansOfTransportTransportCountryPage.selectAndContinue("United Kingdom")
 
       And("I click the Remove link on the presentation You have added 2 departure means of transport page")
-      andIclickTheXLinkOnThePresentationYouHaveAddedXDepartureMeansOfTransportPage("Remove", "2")
+      PresentationNotificationAddAnotherDepartureMeansPage.followLink("Remove", "2")
 
       And("I choose radio option Yes on the Are you sure you want to remove departure means of transport 1? page")
-      andIchooseRadioOptionXOnTheAreYouSureYouWantToRemoveDepartureMeansOfTransportXPage("Yes", "1")
+      PresentationNotificationRemoveDepartureMeansPage.selectAndContinue("Yes", "1")
 
       And("I choose radio option No on the presentation You have added 1 departure means of transport page")
-      andIchooseRadioOptionXOnThePresentationYouHaveAddedXDepartureMeansOfTransportPage("No", "1")
+      PresentationNotificationAddAnotherDepartureMeansPage.selectAndContinue("No", "1")
 
       And("I submit the Check your answers page")
       GenericCYAPage.submitAnswers()
 
       Then("I should be on the Information sent page")
-      thenIshouldbeOnTheInformationSentPage()
+      PresentationNotificationInformationSentPage.loadPage()
 
     }
   }

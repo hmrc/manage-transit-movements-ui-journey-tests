@@ -16,7 +16,6 @@
 
 package uk.gov.hmrc.test.ui.utils
 
-import specsteps.World
 import uk.gov.hmrc.test.ui.conf.TestConfiguration
 
 object ApiHelper extends HttpClient with FileHelper with DriverHelper {
@@ -46,4 +45,11 @@ object ApiHelper extends HttpClient with FileHelper with DriverHelper {
       throw new RuntimeException(s"$descriptor did not contain a message type")
     }
   }
+}
+
+object World {
+  var bearerToken: String = ""
+  var sessionId: String   = ""
+  var arrivalId: String   = ""
+  var departureId: String = ""
 }

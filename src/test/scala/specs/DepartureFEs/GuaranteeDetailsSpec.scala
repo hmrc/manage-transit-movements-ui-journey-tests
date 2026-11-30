@@ -48,6 +48,9 @@ package specs.DepartureFEs
  * limitations under the License.
  */
 
+import specpage.CommonPages.AuthorityWizardPage
+import specpage.ManageTransitMovementsPage
+import uk.gov.hmrc.test.ui.utils.CacheHelper
 import specpage.ManagedFEDraftDepartureDelcarationsPage
 import specpage.CommonPages.CYAPage
 import specpage.CommonPages.CommonPage
@@ -65,9 +68,6 @@ import specpage.Departures.Guarantee.OtherGuarantee8ReferencePage
 import specpage.Departures.Guarantee.WantToAddReferenceForGuaranteePage
 import specs.BaseSpec
 import org.scalatest.GivenWhenThen
-import specsteps.LoginStepDefSteps.*
-import specsteps.PreTaskListStepDefSteps.*
-import specsteps.ManageStepDefSteps.*
 import specsteps.TaskListStepDefSteps.*
 
 class GuaranteeDetailsSpec extends BaseSpec with GivenWhenThen {
@@ -76,20 +76,20 @@ class GuaranteeDetailsSpec extends BaseSpec with GivenWhenThen {
     dropCollections()
     deleteCookies()
     Given("I login with ID 1234567890")
-    andILoginWithIDX("1234567890")
+    AuthorityWizardPage.loginAs("1234567890")
   }
 
   Feature("Guarantee details journey") {
 
     Scenario("01 Great Britain office of departure Guarantee types A/1/8/3/5 and 4 with remove guarantee") {
       And("the user has submitted guaranteeDetailsGB.json for LRN 1234567890GDGB and EORI number 1234567890")
-      whenTheUserHasSubmittedFileForLRNAndEORINumber("guaranteeDetailsGB.json", "1234567890GDGB", "1234567890")
+      CacheHelper.submitDepartureAnswers("guaranteeDetailsGB.json", "1234567890GDGB", "1234567890")
 
       And("I refresh the page")
       CommonPage.refreshPage()
 
       And("I click on the View draft departure declarations link on the Manage your transit movements page")
-      givenIclickOnTheLinkOnTheManageYourTransitMovementsPage("View draft departure declarations")
+      ManageTransitMovementsPage.followLink("View draft departure declarations")
 
       And("I click on the link for LRN 1234567890GDGB on the 'Draft departure declarations' page")
       ManagedFEDraftDepartureDelcarationsPage.followDraftLink("1234567890GDGB")
@@ -170,13 +170,13 @@ class GuaranteeDetailsSpec extends BaseSpec with GivenWhenThen {
     Scenario("02 Northern Ireland office of departure") {
 
       And("the user has submitted guaranteeDetailsXI.json for LRN 1234567890GDXI and EORI number 1234567890")
-      whenTheUserHasSubmittedFileForLRNAndEORINumber("guaranteeDetailsXI.json", "1234567890GDXI", "1234567890")
+      CacheHelper.submitDepartureAnswers("guaranteeDetailsXI.json", "1234567890GDXI", "1234567890")
 
       And("I refresh the page")
       CommonPage.refreshPage()
 
       And("I click on the View draft departure declarations link on the Manage your transit movements page")
-      givenIclickOnTheLinkOnTheManageYourTransitMovementsPage("View draft departure declarations")
+      ManageTransitMovementsPage.followLink("View draft departure declarations")
 
       And("I click on the link for LRN 1234567890GDXI on the 'Draft departure declarations' page")
       ManagedFEDraftDepartureDelcarationsPage.followDraftLink("1234567890GDXI")

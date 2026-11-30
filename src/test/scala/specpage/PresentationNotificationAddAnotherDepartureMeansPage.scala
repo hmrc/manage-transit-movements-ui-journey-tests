@@ -27,4 +27,9 @@ object PresentationNotificationAddAnotherDepartureMeansPage extends YesNoPage {
     case _                               =>
       throw InvalidTitleArgsException("Expected one argument")
   }
+
+  def followLink(answer: String, numberOfDepartureMeans: String): Unit =
+    loadPage(numberOfDepartureMeans)
+      .clickByPartialLinkText(answer)
+
 }

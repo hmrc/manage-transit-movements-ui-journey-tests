@@ -18,7 +18,6 @@ package uk.gov.hmrc.test.ui.utils
 
 import play.api.libs.json.__
 import play.api.libs.ws.StandaloneWSResponse
-import specsteps.World
 
 sealed trait Message {
   val endpoint: String
