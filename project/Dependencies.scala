@@ -9,7 +9,7 @@ object Dependencies {
     "junit"                % "junit"                  % "4.13.2",
     "com.novocode"         % "junit-interface"        % "0.11",
     "com.typesafe"         % "config"                 % "1.4.10",
-    "org.mongodb.scala"   %% "mongo-scala-driver"     % "5.1.1" cross CrossVersion.for3Use2_13,
+    "org.mongodb.scala"   %% "mongo-scala-driver"     % "5.15.0" cross CrossVersion.for3Use2_13,
     "com.typesafe.play"   %% "play-ahc-ws-standalone" % "2.2.18",
     "com.typesafe.play"   %% "play-json"              % "2.10.8"
   ).map(_ % Test)
