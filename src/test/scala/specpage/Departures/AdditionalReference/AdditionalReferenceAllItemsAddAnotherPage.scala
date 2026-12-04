@@ -24,8 +24,4 @@ object AdditionalReferenceAllItemsAddAnotherPage extends YesNoPage {
     case _        => String.format("You have added %s additional references for all items", args: _*)
   }
 
-  def followLink(sectionLink: String, numberOfReferences: String): Unit =
-    loadPage(numberOfReferences)
-      .clickByPartialLinkText(sectionLink)
-
 }

@@ -29,8 +29,4 @@ object AddAnotherGuaranteePage extends YesNoPage {
       .select(answer)
       .submitPage()
 
-  def followLink(linkText: String, numberOfGuaranteeTitle: String): Unit =
-    loadPage(numberOfGuaranteeTitle)
-      .clickByPartialLinkText(linkText)
-
 }

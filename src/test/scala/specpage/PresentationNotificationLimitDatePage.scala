@@ -33,4 +33,9 @@ object PresentationNotificationLimitDatePage extends DatePage {
     this
   }
 
+  def enterDate(officeOfDestination: String): Unit =
+    loadPage(officeOfDestination)
+      .fillInputs()
+      .submitPage()
+
 }

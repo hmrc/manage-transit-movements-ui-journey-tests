@@ -32,18 +32,41 @@ package specs.DepartureFEs
  * limitations under the License.
  */
 
+import specpage.CommonPages.AuthorityWizardPage
+import specpage.Departures.RouteDetails.Exit.AddAnotherOfficeOfExitPage
+import specpage.Departures.RouteDetails.Exit.AddCustomsOfficeOfExitPage
+import specpage.Departures.RouteDetails.Exit.ConfirmRemoveOfficeOfExitPage
+import specpage.Departures.RouteDetails.Exit.OfficeOfExitCountryPage
+import specpage.Departures.RouteDetails.Exit.OfficeOfExitPage
+import specpage.Departures.RouteDetails.LocationOfGoods.AddLocationOfGoodsPage
+import specpage.Departures.RouteDetails.LocationOfGoods.LocationOfGoodsAddContactPage
+import specpage.Departures.RouteDetails.LocationOfGoods.LocationOfGoodsAddIdentificationPage
+import specpage.Departures.RouteDetails.LocationOfGoods.LocationOfGoodsAdditionalIdentifierPage
+import specpage.Departures.RouteDetails.LocationOfGoods.LocationOfGoodsAuthorisationNumberPage
+import specpage.Departures.RouteDetails.LocationOfGoods.LocationOfGoodsContactPage
+import specpage.Departures.RouteDetails.LocationOfGoods.LocationOfGoodsContactTelephoneNumberPage
+import specpage.Departures.RouteDetails.LocationOfGoods.LocationOfGoodsCustomsOfficeIdentificationPage
+import specpage.Departures.RouteDetails.LocationOfGoods.LocationOfGoodsIdentificationPage
+import specpage.Departures.RouteDetails.LocationOfGoods.LocationOfGoodsTypePage
+import specpage.Departures.RouteDetails.PlaceOfLoading.AddPlaceOfLoading
+import specpage.Departures.RouteDetails.PlaceOfLoading.PlaceOfLoadingAddExtraInformationPage
+import specpage.Departures.RouteDetails.PlaceOfLoading.PlaceOfLoadingAddUnLocodePage
+import specpage.Departures.RouteDetails.PlaceOfLoading.PlaceOfLoadingCountryPage
+import specpage.Departures.RouteDetails.PlaceOfLoading.PlaceOfLoadingLocationPage
+import specpage.Departures.RouteDetails.PlaceOfLoading.PlaceOfLoadingUnLocodePage
+import specpage.Departures.RouteDetails.PlaceOfUnloading.AddPlaceOfUnloadingPage
+import specpage.Departures.RouteDetails.PlaceOfUnloading.PlaceOfUnloadingAddExtraInformationPage
+import specpage.Departures.RouteDetails.PlaceOfUnloading.PlaceOfUnloadingAddUnLocodePage
+import specpage.Departures.RouteDetails.PlaceOfUnloading.PlaceOfUnloadingCountryPage
+import specpage.Departures.RouteDetails.PlaceOfUnloading.PlaceOfUnloadingLocationPage
+import specpage.Departures.RouteDetails.PlaceOfUnloading.PlaceOfUnloadingUnLocodePage
+import specpage.ManageTransitMovementsPage
+import uk.gov.hmrc.test.ui.utils.CacheHelper
 import specpage.ManagedFEDraftDepartureDelcarationsPage
 import specpage.CommonPages.CYAPage
 import specpage.CommonPages.CommonPage
 import specs.BaseSpec
 import org.scalatest.GivenWhenThen
-import specsteps.LoginStepDefSteps.*
-import specsteps.ManageStepDefSteps.*
-import specsteps.PreTaskListStepDefSteps.whenTheUserHasSubmittedFileForLRNAndEORINumber
-import specsteps.RouteDetailsLocationOfGoodsStepDefSteps.*
-import specsteps.RouteDetailsOfficeOfExitStepDefSteps.*
-import specsteps.RouteDetailsPlaceOfLoadingStepDefSteps.*
-import specsteps.RouteDetailsPlaceOfUnloadingStepDefSteps.*
 import specsteps.TaskListStepDefSteps.*
 import specsteps.RouteDetailsStepDefSteps.*
 import specsteps.RouteDetailsTransitStepDefSteps.*
@@ -55,16 +78,16 @@ class RouteDetailsSpec extends BaseSpec with GivenWhenThen {
     Scenario("01 Great Britain office of departure") {
 
       Given("I login with ID 1234567890")
-      andILoginWithIDX("1234567890")
+      AuthorityWizardPage.loginAs("1234567890")
 
       And("The user has submitted RouteDetailsGB.json for LRN 1234567890RDGB and EORI Number 1234567890")
-      whenTheUserHasSubmittedFileForLRNAndEORINumber("routeDetailsGB.json", "1234567890RDGB", "1234567890")
+      CacheHelper.submitDepartureAnswers("routeDetailsGB.json", "1234567890RDGB", "1234567890")
 
       And("I refresh the page")
       CommonPage.refreshPage()
 
       And("I click on the View draft departure declarations link on the Manage your transit movements page")
-      givenIclickOnTheLinkOnTheManageYourTransitMovementsPage("View draft departure declarations")
+      ManageTransitMovementsPage.followLink("View draft departure declarations")
 
       And(
         "I click on the link for LRN 1234567890RDGB on the Draft Departure declarations page"
@@ -200,82 +223,107 @@ class RouteDetailsSpec extends BaseSpec with GivenWhenThen {
       // Office of Exit
 
       And("I choose radio option Yes on the 'Do you want to add a customs office of exit?' page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddACustomsOfficeOfExitPage("Yes")
+      AddCustomsOfficeOfExitPage.selectAndContinue("Yes")
+
       And("I select France on the 'In which country is the office of exit for transit?' page")
-      andIselectOnTheInWhichCountryIsTheOfficeOfExitForTransitPage("France")
+      OfficeOfExitCountryPage.selectAndContinue("France")
+
       And("I select Dijon bureau (FR001170) on the 'Where in France is the office of exit for transit?' page")
-      andIselectOnTheWhereInXIsTheOfficeOfExitForTransitPage("Dijon bureau (FR001170)", "France")
+      OfficeOfExitPage.selectAndContinue("Dijon bureau (FR001170)", "France")
+
       And("I submit on the Check your answers section Office of exit for transit page")
       CYAPage.submitAnswers("Office of exit for transit")
+
       And("I choose radio option Yes on the 'You have added 1 office of exit for transit' page")
-      andIchooseRadioOptionXOnTheYouHaveAddedOfficesOfExitForTransitPage("Yes", "1")
+      AddAnotherOfficeOfExitPage.selectAndContinue("Yes", "1")
+
       And("I select France on the 'In which country is the office of exit for transit?' page")
-      andIselectOnTheInWhichCountryIsTheOfficeOfExitForTransitPage("France")
+      OfficeOfExitCountryPage.selectAndContinue("France")
+
       And("I select Brest bureau (FR000690) on the 'Where in France is the office of exit for transit?' page")
-      andIselectOnTheWhereInXIsTheOfficeOfExitForTransitPage("Brest bureau (FR000690)", "France")
+      OfficeOfExitPage.selectAndContinue("Brest bureau (FR000690)", "France")
+
       And("I submit on the Check your answers section Office of exit for transit page")
       CYAPage.submitAnswers("Office of exit for transit")
+
       And("I choose to click on the Remove link on the 'You have added 2 offices of exit for transit' page")
-      andIchooseToClickOnTheXLinkOnTheYouHaveAddedXOfficesOfExitForTransitPage("Remove", "2")
-      And(
-        "I choose radio option Yes on the 'Are you sure you want to remove this office of exit for transit?' page"
-      )
-      andIchooseRadioOptionXOnTheAreYouSureYouWantToRemoveThisOfficeOfExitForTransitPage("Yes")
+      AddAnotherOfficeOfExitPage.followLink("Remove", "2")
+
+      And("I choose radio option Yes on the 'Are you sure you want to remove this office of exit for transit?' page")
+      ConfirmRemoveOfficeOfExitPage.selectAndContinue("Yes")
+
       And("I choose radio option No on the 'You have added 1 office of exit for transit' page")
-      andIchooseRadioOptionXOnTheYouHaveAddedOfficesOfExitForTransitPage("No", "1")
+      AddAnotherOfficeOfExitPage.selectAndContinue("No", "1")
 
       // Location of Goods
 
       And("I enter 1234567890 on the 'What is the authorisation number for the location of goods?' page")
-      andIenterOnTheWhatIsTheAuthorisationNumberForTheLocationOfGoodsPage("1234567890")
+      LocationOfGoodsAuthorisationNumberPage.enterAndContinue("1234567890")
+
       And(
         "I choose radio option Yes on the 'Do you want to add an additional identifier for the location of goods?' page"
       )
-      andIchooseRadioOptionXOnTheDoYouWantToAddAnAdditionalIdentifierForTheLocationOfGoodsPage("Yes")
+      LocationOfGoodsAddIdentificationPage.selectAndContinue("Yes")
+
       And("I enter x9x9 on the 'What is the additional identifier for the location of goods?' page")
-      andIenterOnTheWhatIsTheAdditionalIdentifierForTheLocationOfGoodsPage("x9x9")
+      LocationOfGoodsAdditionalIdentifierPage.enterAndContinue("x9x9")
+
       And("I choose radio option Yes on the 'Do you want to add a contact for the location of goods?' page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddAContactForTheLocationOfGoodsPage("Yes")
+      LocationOfGoodsAddContactPage.selectAndContinue("Yes")
+
       And("I enter Locator Joe on the 'Who is the contact for the location of goods?' page")
-      andIenterOnTheWhoIsTheContactForTheLocationOfGoodsPage("Locator Joe")
+      LocationOfGoodsContactPage.enterAndContinue("Locator Joe")
+
       And("I enter +432 1212 1212 on the 'What is the phone number for the location of goods’ contact?' page")
-      andIenterOnTheWhatIsThePhoneNumberForTheLocationOfGoodsContactPage("+432 1212 1212")
+      LocationOfGoodsContactTelephoneNumberPage.enterAndContinue("+432 1212 1212")
+
       And("I submit on the Check your answers section Location of goods page")
       CYAPage.submitAnswers("Location of goods")
 
       // PLace of Loading/Unloading UNLOCODE
 
       And("I choose radio option Yes on the 'Do you want to add a UN LOCODE for the place of loading?' page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddAUNLOCODEForThePlaceOfLoadingPage("Yes")
+      PlaceOfLoadingAddUnLocodePage.selectAndContinue("Yes")
+
       And("I enter AEFAT on the 'What is the UN LOCODE for the place of loading?' page")
-      andIenterOnTheWhatIsTheUNLOCODEForThePlaceOfLoadingPage("AEFAT")
+      PlaceOfLoadingUnLocodePage.enterAndContinue("AEFAT")
+
       And("I choose radio option Yes on the 'Do you want to add extra information for the place of loading?' page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddExtraInformationForThePlaceOfLoadingPage("Yes")
+      PlaceOfLoadingAddExtraInformationPage.selectAndContinue("Yes")
+
       And("I select United Kingdom on the 'In which country is the place of loading?' page")
-      andIselectOnTheInWhichCountryIsThePlaceOfLoadingPage("United Kingdom")
+      PlaceOfLoadingCountryPage.selectAndContinue("United Kingdom")
+
       And("I enter London on the 'Where in United Kingdom is the place of loading?' page")
-      andIenterOnTheWhereInXIsThePlaceOfLoadingPage("London", "United Kingdom")
+      PlaceOfLoadingLocationPage.enterAndContinue("London", "United Kingdom")
+
       And("I choose radio option Yes on the 'Do you want to add a place of unloading?' page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddAPlaceOfUnloadingPage("Yes")
+      AddPlaceOfUnloadingPage.selectAndContinue("Yes")
+
       And("I choose radio option Yes on the 'Do you want to add a UN LOCODE for the place of unloading?' page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddAUNLOCODEForThePlaceOfUnloadingPage("Yes")
+      PlaceOfUnloadingAddUnLocodePage.selectAndContinue("Yes")
+
       And("I enter DEAAL on the 'What is the UN LOCODE for the place of unloading?' page")
-      andIenterOnTheWhatIsTheUNLOCODEForThePlaceOfUnloadingPage("DEAAL")
-      And(
-        "I choose radio option Yes on the 'Do you want to add extra information for the place of unloading?' page"
-      )
-      andIchooseRadioOptionXOnTheDoYouWantToAddExtraInformationForThePlaceOfUnloadingPage("Yes")
+      PlaceOfUnloadingUnLocodePage.enterAndContinue("DEAAL")
+
+      And("I choose radio option Yes on the 'Do you want to add extra information for the place of unloading?' page")
+      PlaceOfUnloadingAddExtraInformationPage.selectAndContinue("Yes")
+
       And("I select Italy on the 'Which country is the place of unloading in?' page")
-      andIselectOnTheWhichCountryIsThePlaceOfUnloadingInPage("Italy")
+      PlaceOfUnloadingCountryPage.selectAndContinue("Italy")
+
       And("I enter Milano on the 'Where in Italy is the place of unloading?' page")
-      andIenterOnTheWhereInXIsThePlaceOfUnloadingPage("Milano", "Italy")
+      PlaceOfUnloadingLocationPage.enterAndContinue("Milano", "Italy")
+
       And("I submit on the Check your answers section Places of loading and unloading page")
       CYAPage.submitAnswers("Places of loading and unloading")
+
       And("I submit on the Check your answers section Route details page")
       CYAPage.submitAnswers("Route details")
 
       Then("I should be on the Declaration summary page")
       thenIshouldbeOnTheDeclarationSummaryPage()
+
       And("I should see Completed status for route details on the Declaration summary page")
       andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Completed", "route details")
 
@@ -287,21 +335,20 @@ class RouteDetailsSpec extends BaseSpec with GivenWhenThen {
     Scenario("02 Northern Ireland office of departure") {
 
       Given("I login with ID 1234567890")
-      andILoginWithIDX("1234567890")
+      AuthorityWizardPage.loginAs("1234567890")
 
       And("The user has submitted RouteDetailsXI.json for LRN 1234567890RDXI and EORI Number 1234567890")
-      whenTheUserHasSubmittedFileForLRNAndEORINumber("routeDetailsXI.json", "1234567890RDXI", "1234567890")
+      CacheHelper.submitDepartureAnswers("routeDetailsXI.json", "1234567890RDXI", "1234567890")
 
       And("I refresh the page")
       CommonPage.refreshPage()
 
       And("I click on the View draft departure declarations link on the Manage your transit movements page")
-      givenIclickOnTheLinkOnTheManageYourTransitMovementsPage("View draft departure declarations")
+      ManageTransitMovementsPage.followLink("View draft departure declarations")
 
-      And(
-        "I click on the link for LRN 1234567890RDXI on the Draft Departure declarations page"
-      )
+      And("I click on the link for LRN 1234567890RDXI on the Draft Departure declarations page")
       ManagedFEDraftDepartureDelcarationsPage.followDraftLink("1234567890RDXI")
+
       And("I click on the Add route details link on the Declaration summary page")
       thenIclickOnTheLinkOnTheDeclarationSummaryPage("Add route details")
 
@@ -331,27 +378,30 @@ class RouteDetailsSpec extends BaseSpec with GivenWhenThen {
 
       // Location of Goods
       And("I choose radio option Yes on the 'Do you want to add a location of goods?' page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddALocationOfGoodsPage("Yes")
+      AddLocationOfGoodsPage.selectAndContinue("Yes")
       And("I choose radio option Designated location on the 'Which type of location is it?' page")
-      andIchooseRadioOptionXOnTheWhichTypeOfLocationIsItPage("Designated location")
+      LocationOfGoodsTypePage.selectAndContinue("Designated location")
       And(
         "I choose radio option Customs office identifier on the 'How do you want to identify the location of goods?' page"
       )
-      andIchooseRadioOptionXOnTheHowDoYouWantToIdentifyTheLocationOfGoodsPage("Customs office identifier")
+      LocationOfGoodsIdentificationPage.selectAndContinue("Customs office identifier")
       And("I select XI on the departure location of goods customs office identification page")
-      andIselectOnTheDepartureLocationOfGoodsCustomsOfficeIdentificationPage("XI")
+      LocationOfGoodsCustomsOfficeIdentificationPage.selectAndContinue("XI")
       And("I submit on the Check your answers section Location of goods page")
       CYAPage.submitAnswers("Location of goods")
 
       // Place of loading
       And("I choose radio option Yes on the 'Do you want to add a place of loading?' page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddAPlaceOfLoadingPage("Yes")
+      AddPlaceOfLoading.selectAndContinue("Yes")
+
       And("I choose radio option No on the 'Do you want to add a UN LOCODE for the place of loading?' page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddAUNLOCODEForThePlaceOfLoadingPage("No")
+      PlaceOfLoadingAddUnLocodePage.selectAndContinue("No")
+
       And("I select United Kingdom on the 'In which country is the place of loading?' page")
-      andIselectOnTheInWhichCountryIsThePlaceOfLoadingPage("United Kingdom")
+      PlaceOfLoadingCountryPage.selectAndContinue("United Kingdom")
+
       And("I enter London on the 'Where in United Kingdom is the place of loading?' page")
-      andIenterOnTheWhereInXIsThePlaceOfLoadingPage("London", "United Kingdom")
+      PlaceOfLoadingLocationPage.enterAndContinue("London", "United Kingdom")
 
       And("I submit on the Check your answers section Places of loading and unloading page")
       CYAPage.submitAnswers("Places of loading and unloading")

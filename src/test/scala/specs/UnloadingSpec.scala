@@ -32,13 +32,14 @@ package specs
  * limitations under the License.
  */
 
+import specpage.CommonPages.AuthorityWizardPage
+import specpage.ManageTransitMovementsPage
+import uk.gov.hmrc.test.ui.utils.ApiHelper
 import specpage.CommonPages.CYAPage
 import specpage.CommonPages.CommonPage
 import specpage.Departures.PreTaskList.GenericCYAPage
 import specpage.ManagedFEArrivalNotificationsPage
 import specpage.ManagedFEReviewUnloadingRemarksErrorsPage
-import specsteps.LoginStepDefSteps.*
-import specsteps.ManageStepDefSteps.*
 import specsteps.UnloadingStepDefSteps.*
 import org.scalatest.GivenWhenThen
 
@@ -48,16 +49,16 @@ class UnloadingSpec extends BaseSpec with GivenWhenThen {
 
     Scenario("01 - Unloading remarks with revised procedure and seals replaced by customs") {
       Given("I login with ID 1234567890")
-      andILoginWithIDX("1234567890")
+      AuthorityWizardPage.loginAs("1234567890")
 
       When("I submit an Phase6 IE007 Arrival Notification")
-      givenIsubmitAFile("Phase6 IE007 Arrival Notification")
+      ApiHelper.insertXML("Phase6 IE007 Arrival Notification")
 
       And("I submit an IE043 Unloading Permission With Seals")
-      givenIsubmitAFile("IE043 Unloading Permission With Seals")
+      ApiHelper.insertXML("IE043 Unloading Permission With Seals")
 
       When("I click on the View arrival notifications link on the Manage your transit movements page")
-      givenIclickOnTheLinkOnTheManageYourTransitMovementsPage("View arrival notifications")
+      ManageTransitMovementsPage.followLink("View arrival notifications")
 
       And("I click on the Make unloading remarks link for MRN 25GB000246TK0E6WJ1 on the Arrival notifications page")
       ManagedFEArrivalNotificationsPage.openArrival("Make unloading remarks", "25GB000246TK0E6WJ1")
@@ -104,16 +105,16 @@ class UnloadingSpec extends BaseSpec with GivenWhenThen {
 
     Scenario("02 - Unloading remarks with new agreement to old procedure and no discrepancies") {
       Given("I login with ID 1234567890")
-      andILoginWithIDX("1234567890")
+      AuthorityWizardPage.loginAs("1234567890")
 
       When("I submit an Phase6 IE007 Arrival Notification")
-      givenIsubmitAFile("Phase6 IE007 Arrival Notification")
+      ApiHelper.insertXML("Phase6 IE007 Arrival Notification")
 
       And("I submit an IE043 Unloading Permission With Seals")
-      givenIsubmitAFile("IE043 Unloading Permission With Seals")
+      ApiHelper.insertXML("IE043 Unloading Permission With Seals")
 
       When("I click on the View arrival notifications link on the Manage your transit movements page")
-      givenIclickOnTheLinkOnTheManageYourTransitMovementsPage("View arrival notifications")
+      ManageTransitMovementsPage.followLink("View arrival notifications")
 
       And("I click on the Make unloading remarks link for MRN 25GB000246TK0E6WJ1 on the Arrival notifications page")
       ManagedFEArrivalNotificationsPage.openArrival("Make unloading remarks", "25GB000246TK0E6WJ1")
@@ -167,16 +168,16 @@ class UnloadingSpec extends BaseSpec with GivenWhenThen {
       "03 - Unloading remarks attempt to use revised procedure, with changes to summary answers & add/remove comment & adds new seals and changes the check seals section from CYA page"
     ) {
       Given("I login with ID 1234567890")
-      andILoginWithIDX("1234567890")
+      AuthorityWizardPage.loginAs("1234567890")
 
       When("I submit an Phase6 IE007 Arrival Notification")
-      givenIsubmitAFile("Phase6 IE007 Arrival Notification")
+      ApiHelper.insertXML("Phase6 IE007 Arrival Notification")
 
       And("I submit an IE043 Unloading Permission With Seals")
-      givenIsubmitAFile("IE043 Unloading Permission With Seals")
+      ApiHelper.insertXML("IE043 Unloading Permission With Seals")
 
       When("I click on the View arrival notifications link on the Manage your transit movements page")
-      givenIclickOnTheLinkOnTheManageYourTransitMovementsPage("View arrival notifications")
+      ManageTransitMovementsPage.followLink("View arrival notifications")
 
       And("I click on the Make unloading remarks link for MRN 25GB000246TK0E6WJ1 on the Arrival notifications page")
       ManagedFEArrivalNotificationsPage.openArrival("Make unloading remarks", "25GB000246TK0E6WJ1")
@@ -244,22 +245,22 @@ class UnloadingSpec extends BaseSpec with GivenWhenThen {
 
     Scenario("05 - Trader is able to view unloading remarks with rejections and resubmit") {
       Given("I login with ID 1234567890")
-      andILoginWithIDX("1234567890")
+      AuthorityWizardPage.loginAs("1234567890")
 
       When("I submit an Phase6 IE007 Arrival Notification")
-      givenIsubmitAFile("Phase6 IE007 Arrival Notification")
+      ApiHelper.insertXML("Phase6 IE007 Arrival Notification")
 
       And("I submit an IE043 Unloading Permission With Seals")
-      givenIsubmitAFile("IE043 Unloading Permission With Seals")
+      ApiHelper.insertXML("IE043 Unloading Permission With Seals")
 
       And("I submit an IE044 Unloading Remarks Notification With Seals")
-      givenIsubmitAFile("IE044 Unloading Remarks Notification With Seals")
+      ApiHelper.insertXML("IE044 Unloading Remarks Notification With Seals")
 
       And("I submit an IE057 Unloading Remarks Rejection")
-      givenIsubmitAFile("IE057 Unloading Remarks Rejection")
+      ApiHelper.insertXML("IE057 Unloading Remarks Rejection")
 
       When("I click on the View arrival notifications link on the Manage your transit movements page")
-      givenIclickOnTheLinkOnTheManageYourTransitMovementsPage("View arrival notifications")
+      ManageTransitMovementsPage.followLink("View arrival notifications")
 
       Then("I should be on the Arrival notifications page")
       ManagedFEArrivalNotificationsPage.loadPage()
@@ -333,16 +334,16 @@ class UnloadingSpec extends BaseSpec with GivenWhenThen {
 
     Scenario("06 - E2E Navigation (Longest journey - Seals state 1)") {
       Given("I login with ID 1234567890")
-      andILoginWithIDX("1234567890")
+      AuthorityWizardPage.loginAs("1234567890")
 
       When("I submit an Phase6 IE007 Arrival Notification")
-      givenIsubmitAFile("Phase6 IE007 Arrival Notification")
+      ApiHelper.insertXML("Phase6 IE007 Arrival Notification")
 
       And("I submit an IE043 Unloading Permission With Seals")
-      givenIsubmitAFile("IE043 Unloading Permission With Seals")
+      ApiHelper.insertXML("IE043 Unloading Permission With Seals")
 
       When("I click on the View arrival notifications link on the Manage your transit movements page")
-      givenIclickOnTheLinkOnTheManageYourTransitMovementsPage("View arrival notifications")
+      ManageTransitMovementsPage.followLink("View arrival notifications")
 
       And("I click on the Make unloading remarks link for MRN 25GB000246TK0E6WJ1 on the Arrival notifications page")
       ManagedFEArrivalNotificationsPage.openArrival("Make unloading remarks", "25GB000246TK0E6WJ1")
@@ -389,16 +390,16 @@ class UnloadingSpec extends BaseSpec with GivenWhenThen {
 
     Scenario("07 - E2E Navigation (Seals - State 0)") {
       Given("I login with ID 1234567890")
-      andILoginWithIDX("1234567890")
+      AuthorityWizardPage.loginAs("1234567890")
 
       When("I submit an Phase6 IE007 Arrival Notification")
-      givenIsubmitAFile("Phase6 IE007 Arrival Notification")
+      ApiHelper.insertXML("Phase6 IE007 Arrival Notification")
 
       And("I submit an IE043 Unloading Permission With Seals")
-      givenIsubmitAFile("IE043 Unloading Permission With Seals")
+      ApiHelper.insertXML("IE043 Unloading Permission With Seals")
 
       When("I click on the View arrival notifications link on the Manage your transit movements page")
-      givenIclickOnTheLinkOnTheManageYourTransitMovementsPage("View arrival notifications")
+      ManageTransitMovementsPage.followLink("View arrival notifications")
 
       And("I click on the Make unloading remarks link for MRN 25GB000246TK0E6WJ1 on the Arrival notifications page")
       ManagedFEArrivalNotificationsPage.openArrival("Make unloading remarks", "25GB000246TK0E6WJ1")
@@ -445,16 +446,16 @@ class UnloadingSpec extends BaseSpec with GivenWhenThen {
 
     Scenario("08 - E2E Navigation (Shortest journey)") {
       Given("I login with ID 1234567890")
-      andILoginWithIDX("1234567890")
+      AuthorityWizardPage.loginAs("1234567890")
 
       When("I submit an Phase6 IE007 Arrival Notification")
-      givenIsubmitAFile("Phase6 IE007 Arrival Notification")
+      ApiHelper.insertXML("Phase6 IE007 Arrival Notification")
 
       And("I submit an Phase6 IE043 Unloading Permission With No Seals")
-      givenIsubmitAFile("Phase6 IE043 Unloading Permission With No Seals")
+      ApiHelper.insertXML("Phase6 IE043 Unloading Permission With No Seals")
 
       When("I click on the View arrival notifications link on the Manage your transit movements page")
-      givenIclickOnTheLinkOnTheManageYourTransitMovementsPage("View arrival notifications")
+      ManageTransitMovementsPage.followLink("View arrival notifications")
 
       And("I click on the Make unloading remarks link for MRN 25GB000246TK0E6WJ1 on the Arrival notifications page")
       ManagedFEArrivalNotificationsPage.openArrival("Make unloading remarks", "25GB000246TK0E6WJ1")

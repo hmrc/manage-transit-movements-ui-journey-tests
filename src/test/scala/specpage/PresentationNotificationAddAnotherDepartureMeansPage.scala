@@ -27,4 +27,5 @@ object PresentationNotificationAddAnotherDepartureMeansPage extends YesNoPage {
     case _                               =>
       throw InvalidTitleArgsException("Expected one argument")
   }
+
 }

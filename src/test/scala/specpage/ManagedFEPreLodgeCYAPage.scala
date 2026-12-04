@@ -17,11 +17,8 @@
 package specpage
 import specpage.CommonPages.*
 
-object ManagedFEPreLodgeCYA extends Page {
+object ManagedFEPreLodgeCYAPage extends Page {
 
   override def title(args: String*): String = "Check your answers"
-
-  def selectLink(link: String): Unit =
-    clickByPartialLinkText(link)
 
 }

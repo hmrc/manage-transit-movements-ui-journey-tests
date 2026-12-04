@@ -48,14 +48,14 @@ package specs.DepartureFEs
  * limitations under the License.
  */
 
+import specpage.CommonPages.AuthorityWizardPage
+import specpage.ManageTransitMovementsPage
+import uk.gov.hmrc.test.ui.utils.CacheHelper
 import specpage.ManagedFEDraftDepartureDelcarationsPage
 import specpage.CommonPages.CYAPage
 import specpage.CommonPages.CommonPage
 import specs.BaseSpec
 import org.scalatest.GivenWhenThen
-import specsteps.LoginStepDefSteps.*
-import specsteps.ManageStepDefSteps.*
-import specsteps.PreTaskListStepDefSteps.*
 import specsteps.TaskListStepDefSteps.*
 import specsteps.TraderDetailsStepDefSteps.*
 
@@ -65,7 +65,7 @@ class TraderDetailsSpec extends BaseSpec with GivenWhenThen {
     dropCollections()
     deleteCookies()
     Given("I login with ID 1234567890")
-    andILoginWithIDX("1234567890")
+    AuthorityWizardPage.loginAs("1234567890")
   }
 
   Feature("Trader details journey") {
@@ -74,13 +74,13 @@ class TraderDetailsSpec extends BaseSpec with GivenWhenThen {
       "01 Great Britain office of departure, T2 declaration type, exitSummaryDeclaration with EORI numbers, Contacts, Representatives"
     ) {
       And("the user has submitted traderDetailsGB.json for LRN 1234567890TDGB and EORI number 1234567890")
-      whenTheUserHasSubmittedFileForLRNAndEORINumber("traderDetailsGB.json", "1234567890TDGB", "1234567890")
+      CacheHelper.submitDepartureAnswers("traderDetailsGB.json", "1234567890TDGB", "1234567890")
 
       And("I refresh the page")
       CommonPage.refreshPage()
 
       And("I click on the View draft departure declarations link on the Manage your transit movements page")
-      givenIclickOnTheLinkOnTheManageYourTransitMovementsPage("View draft departure declarations")
+      ManageTransitMovementsPage.followLink("View draft departure declarations")
 
       And("I click on the link for LRN 1234567890TDGB on the 'Draft departure declarations' page")
       ManagedFEDraftDepartureDelcarationsPage.followDraftLink("1234567890TDGB")
@@ -170,13 +170,13 @@ class TraderDetailsSpec extends BaseSpec with GivenWhenThen {
     ) {
 
       And("the user has submitted traderDetailsGB.json for LRN 1234567890TDGB and EORI number 1234567890")
-      whenTheUserHasSubmittedFileForLRNAndEORINumber("traderDetailsGB.json", "1234567890TDGB", "1234567890")
+      CacheHelper.submitDepartureAnswers("traderDetailsGB.json", "1234567890TDGB", "1234567890")
 
       And("I refresh the page")
       CommonPage.refreshPage()
 
       And("I click on the View draft departure declarations link on the Manage your transit movements page")
-      givenIclickOnTheLinkOnTheManageYourTransitMovementsPage("View draft departure declarations")
+      ManageTransitMovementsPage.followLink("View draft departure declarations")
 
       And("I click on the link for LRN 1234567890TDGB on the 'Draft departure declarations' page")
       ManagedFEDraftDepartureDelcarationsPage.followDraftLink("1234567890TDGB")
@@ -262,13 +262,13 @@ class TraderDetailsSpec extends BaseSpec with GivenWhenThen {
     ) {
 
       And("the user has submitted traderDetailsXI.json for LRN 1234567890TDXI and EORI number 1234567890")
-      whenTheUserHasSubmittedFileForLRNAndEORINumber("traderDetailsXI.json", "1234567890TDXI", "1234567890")
+      CacheHelper.submitDepartureAnswers("traderDetailsXI.json", "1234567890TDXI", "1234567890")
 
       And("I refresh the page")
       CommonPage.refreshPage()
 
       And("I click on the View draft departure declarations link on the Manage your transit movements page")
-      givenIclickOnTheLinkOnTheManageYourTransitMovementsPage("View draft departure declarations")
+      ManageTransitMovementsPage.followLink("View draft departure declarations")
 
       And("I click on the link for LRN 1234567890TDXI on the 'Draft departure declarations' page")
       ManagedFEDraftDepartureDelcarationsPage.followDraftLink("1234567890TDXI")

@@ -29,8 +29,4 @@ object SupplyChainActorItemAddAnotherPage extends YesNoPage {
       .select(answer)
       .submitPage()
 
-  def followLink(sectionLink: String, numberOfSCAs: String): Unit =
-    loadPage(numberOfSCAs)
-      .clickByPartialLinkText(sectionLink)
-
 }

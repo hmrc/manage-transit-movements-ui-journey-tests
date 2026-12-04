@@ -24,4 +24,5 @@ object PresentationNotificationAddAnotherSealPage extends YesNoPage {
     case Seq(numberOfSeals) => String.format("You have added %s seals", numberOfSeals)
     case _                  => throw InvalidTitleArgsException("Expected one argument")
   }
+
 }

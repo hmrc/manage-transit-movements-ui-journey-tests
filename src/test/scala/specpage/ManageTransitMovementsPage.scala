@@ -38,4 +38,9 @@ object ManageTransitMovementsPage extends Page {
     }
     this
   }
+
+  def followLink(link: String): Unit =
+    loadPage()
+      .selectAction(link)
+
 }

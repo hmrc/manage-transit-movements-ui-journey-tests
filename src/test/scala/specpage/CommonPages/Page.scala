@@ -25,6 +25,14 @@ trait Page extends BasePage {
     this
   }
 
+  def followLink(link: String, titleArgs: String*): Unit =
+    loadPage(titleArgs*)
+      .clickByPartialLinkText(link)
+
+  def continueToNextPage(titleArgs: String*): Unit =
+    loadPage(titleArgs*)
+      .submitPage()
+
   private def onPage(expectedTitle: String): Unit =
     fluentWait.until(_.getTitle.contains(expectedTitle))
 }

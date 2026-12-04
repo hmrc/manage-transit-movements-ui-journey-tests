@@ -32,6 +32,9 @@ package specs.DepartureFEs
  * limitations under the License.
  */
 
+import specpage.CommonPages.AuthorityWizardPage
+import specpage.ManageTransitMovementsPage
+import uk.gov.hmrc.test.ui.utils.CacheHelper
 import specpage.Departures.Documents.Documents.AddAdditionalInformationPage
 import specpage.Departures.Documents.Documents.DocumentAddAnotherPage
 import specpage.Departures.Documents.Documents.DocumentEnterAdditionalInfoPage
@@ -48,9 +51,6 @@ import specpage.CommonPages.CYAPage
 import specpage.CommonPages.CommonPage
 import specs.BaseSpec
 import org.scalatest.GivenWhenThen
-import specsteps.LoginStepDefSteps.*
-import specsteps.ManageStepDefSteps.*
-import specsteps.PreTaskListStepDefSteps.whenTheUserHasSubmittedFileForLRNAndEORINumber
 import specsteps.TaskListStepDefSteps.*
 
 class DocumentsSpec extends BaseSpec with GivenWhenThen {
@@ -60,20 +60,18 @@ class DocumentsSpec extends BaseSpec with GivenWhenThen {
     Scenario("01 Departure Office 'GB' - Declaration 'T2' - Documents - 'Previous'") {
 
       Given("I login with ID 1234567890")
-      andILoginWithIDX("1234567890")
+      AuthorityWizardPage.loginAs("1234567890")
 
       And("The user has submitted documentsGB1.json for LRN 1234567890DGB1 and EORI Number 1234567890")
-      whenTheUserHasSubmittedFileForLRNAndEORINumber("documentsGB1.json", "1234567890DGB1", "1234567890")
+      CacheHelper.submitDepartureAnswers("documentsGB1.json", "1234567890DGB1", "1234567890")
 
       And("I refresh the page")
       CommonPage.refreshPage()
 
       And("I click on the View draft departure declarations link on the Manage your transit movements page")
-      givenIclickOnTheLinkOnTheManageYourTransitMovementsPage("View draft departure declarations")
+      ManageTransitMovementsPage.followLink("View draft departure declarations")
 
-      And(
-        "I click on the link for LRN 1234567890DGB1 on the Draft Departure declarations page"
-      )
+      And("I click on the link for LRN 1234567890DGB1 on the Draft Departure declarations page")
       ManagedFEDraftDepartureDelcarationsPage.followDraftLink("1234567890DGB1")
       And("I click on the Add documents link on the Declaration summary page")
       thenIclickOnTheLinkOnTheDeclarationSummaryPage("Add documents")
@@ -122,18 +120,20 @@ class DocumentsSpec extends BaseSpec with GivenWhenThen {
     Scenario("02 Departure Office 'GB' - Declaration 'T' - Documents - 'Transport") {
 
       Given("I login with ID 1234567890")
-      andILoginWithIDX("1234567890")
+      AuthorityWizardPage.loginAs("1234567890")
 
       And("The user has submitted documentsGB2.json for LRN 1234567890DGB2 and EORI Number 1234567890")
-      whenTheUserHasSubmittedFileForLRNAndEORINumber("documentsGB2.json", "1234567890DGB2", "1234567890")
+      CacheHelper.submitDepartureAnswers("documentsGB2.json", "1234567890DGB2", "1234567890")
+
       And("I refresh the page")
       CommonPage.refreshPage()
+
       And("I click on the View draft departure declarations link on the Manage your transit movements page")
-      givenIclickOnTheLinkOnTheManageYourTransitMovementsPage("View draft departure declarations")
-      And(
-        "I click on the link for LRN 1234567890DGB2 on the Draft Departure declarations page"
-      )
+      ManageTransitMovementsPage.followLink("View draft departure declarations")
+
+      And("I click on the link for LRN 1234567890DGB2 on the Draft Departure declarations page")
       ManagedFEDraftDepartureDelcarationsPage.followDraftLink("1234567890DGB")
+
       And("I click on the Add documents link on the Declaration summary page")
       thenIclickOnTheLinkOnTheDeclarationSummaryPage("Add documents")
 
@@ -162,18 +162,20 @@ class DocumentsSpec extends BaseSpec with GivenWhenThen {
     Scenario("03 Departure Office 'XI' - Declaration 'TIR' - Documents - 'Supporting'") {
 
       Given("I login with ID 1234567890")
-      andILoginWithIDX("1234567890")
+      AuthorityWizardPage.loginAs("1234567890")
 
       And("The user has submitted documentsXI.json for LRN 1234567890DXI and EORI Number 1234567890")
-      whenTheUserHasSubmittedFileForLRNAndEORINumber("documentsXI.json", "1234567890DXI", "1234567890")
+      CacheHelper.submitDepartureAnswers("documentsXI.json", "1234567890DXI", "1234567890")
+
       And("I refresh the page")
       CommonPage.refreshPage()
+
       And("I click on the View draft departure declarations link on the Manage your transit movements page")
-      givenIclickOnTheLinkOnTheManageYourTransitMovementsPage("View draft departure declarations")
-      And(
-        "I click on the link for LRN 1234567890DGB2 on the Draft Departure declarations page"
-      )
+      ManageTransitMovementsPage.followLink("View draft departure declarations")
+
+      And("I click on the link for LRN 1234567890DGB2 on the Draft Departure declarations page")
       ManagedFEDraftDepartureDelcarationsPage.followDraftLink("1234567890DXI")
+
       And("I click on the Add documents link on the Declaration summary page")
       thenIclickOnTheLinkOnTheDeclarationSummaryPage("Add documents")
 

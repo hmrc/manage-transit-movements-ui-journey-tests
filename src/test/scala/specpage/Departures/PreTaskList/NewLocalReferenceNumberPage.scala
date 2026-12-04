@@ -34,4 +34,10 @@ object NewLocalReferenceNumberPage extends StringPage {
     println("LRN:::::::::::::::::::::::::::::::" + randomLRN)
     this
   }
+
+  def enterRandomReference(): Unit =
+    loadPage()
+      .fillInput()
+      .submitPage()
+
 }

@@ -32,13 +32,14 @@ package specs
  * limitations under the License.
  */
 
+import specpage.CommonPages.AuthorityWizardPage
+import specpage.ManageTransitMovementsPage
+import uk.gov.hmrc.test.ui.utils.ApiHelper
 import specpage.CommonPages.CommonPage
 import specpage.ManagedFEArrivalNotificationsPage
 import specpage.ManagedFEReviewNotificationErrorsPage
 import specpage.ManagedFEReviewUnloadingRemarksErrorsPage
-import specsteps.ManageStepDefSteps.*
 import specsteps.UnloadingStepDefSteps.*
-import specsteps.LoginStepDefSteps.andILoginWithIDX
 import org.scalatest.GivenWhenThen
 
 class ManageTransitMovementsArrivalsP6Spec extends BaseSpec with GivenWhenThen {
@@ -47,16 +48,16 @@ class ManageTransitMovementsArrivalsP6Spec extends BaseSpec with GivenWhenThen {
 
     Scenario("01 - Trader is able to view and make unloading remarks") {
       Given("I login with ID 1234567890")
-      andILoginWithIDX("1234567890")
+      AuthorityWizardPage.loginAs("1234567890")
 
       When("I submit an Phase6 IE007 Arrival Notification")
-      givenIsubmitAFile("Phase6 IE007 Arrival Notification")
+      ApiHelper.insertXML("Phase6 IE007 Arrival Notification")
 
       And("I submit an IE043 Unloading Permission With Seals")
-      givenIsubmitAFile("IE043 Unloading Permission With Seals")
+      ApiHelper.insertXML("IE043 Unloading Permission With Seals")
 
       When("I click on the View arrival notifications link on the Manage your transit movements page")
-      givenIclickOnTheLinkOnTheManageYourTransitMovementsPage("View arrival notifications")
+      ManageTransitMovementsPage.followLink("View arrival notifications")
 
       And("I click on the Make unloading remarks link for MRN 25GB000246TK0E6WJ1 on the Arrival notifications page")
       ManagedFEArrivalNotificationsPage.openArrival("Make unloading remarks", "25GB000246TK0E6WJ1")
@@ -71,22 +72,22 @@ class ManageTransitMovementsArrivalsP6Spec extends BaseSpec with GivenWhenThen {
 
     Scenario("02 - Trader is able to view unloading remarks for all errors") {
       Given("I login with ID 1234567890")
-      andILoginWithIDX("1234567890")
+      AuthorityWizardPage.loginAs("1234567890")
 
       When("I submit an Phase6 IE007 Arrival Notification")
-      givenIsubmitAFile("Phase6 IE007 Arrival Notification")
+      ApiHelper.insertXML("Phase6 IE007 Arrival Notification")
 
       And("I submit an IE043 Unloading Permission With Seals")
-      givenIsubmitAFile("IE043 Unloading Permission With Seals")
+      ApiHelper.insertXML("IE043 Unloading Permission With Seals")
 
       And("I submit an IE044 Unloading Remarks Notification With Seals")
-      givenIsubmitAFile("IE044 Unloading Remarks Notification With Seals")
+      ApiHelper.insertXML("IE044 Unloading Remarks Notification With Seals")
 
       And("I submit an IE057 Unloading Remarks Rejection")
-      givenIsubmitAFile("IE057 Unloading Remarks Rejection")
+      ApiHelper.insertXML("IE057 Unloading Remarks Rejection")
 
       When("I click on the View arrival notifications link on the Manage your transit movements page")
-      givenIclickOnTheLinkOnTheManageYourTransitMovementsPage("View arrival notifications")
+      ManageTransitMovementsPage.followLink("View arrival notifications")
 
       Then("I should be on the Arrival notifications page")
       ManagedFEArrivalNotificationsPage.loadPage()
@@ -104,16 +105,16 @@ class ManageTransitMovementsArrivalsP6Spec extends BaseSpec with GivenWhenThen {
 
     Scenario("03 - Trader is able to view arrival notification rejections for all errors") {
       Given("I login with ID 1234567890")
-      andILoginWithIDX("1234567890")
+      AuthorityWizardPage.loginAs("1234567890")
 
       When("I submit an Phase6 IE007 Arrival Notification")
-      givenIsubmitAFile("Phase6 IE007 Arrival Notification")
+      ApiHelper.insertXML("Phase6 IE007 Arrival Notification")
 
       And("I submit an IE057 Arrival Notification Rejection")
-      givenIsubmitAFile("IE057 Arrival Notification Rejection")
+      ApiHelper.insertXML("IE057 Arrival Notification Rejection")
 
       When("I click on the View arrival notifications link on the Manage your transit movements page")
-      givenIclickOnTheLinkOnTheManageYourTransitMovementsPage("View arrival notifications")
+      ManageTransitMovementsPage.followLink("View arrival notifications")
 
       Then("I should be on the Arrival notifications page")
       ManagedFEArrivalNotificationsPage.loadPage()

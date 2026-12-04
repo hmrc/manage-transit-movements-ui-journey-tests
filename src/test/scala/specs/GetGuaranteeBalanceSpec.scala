@@ -32,6 +32,8 @@ package specs
  * limitations under the License.
  */
 
+import specpage.CommonPages.AuthorityWizardPage
+import specpage.ManageTransitMovementsPage
 import specpage.GetBalanceAvailableBalanceConfirmationPage
 import specpage.GetBalanceCYAPage
 import specpage.GetBalanceCantCheckBalancePage
@@ -40,8 +42,6 @@ import specpage.GetBalanceGuaranteeAccessCodePage
 import specpage.GetBalanceGuaranteeRefNumberPage
 import specpage.GetBalanceInvalidGuaranteePage
 import specpage.CommonPages.CommonPage
-import specsteps.LoginStepDefSteps.*
-import specsteps.ManageStepDefSteps.*
 import org.scalatest.GivenWhenThen
 
 class GetGuaranteeBalanceSpec extends BaseSpec with GivenWhenThen {
@@ -50,10 +50,10 @@ class GetGuaranteeBalanceSpec extends BaseSpec with GivenWhenThen {
 
     Scenario("01 Trader is able to see their balance") {
       Given("I login with ID 1234567890")
-      andILoginWithIDX("1234567890")
+      AuthorityWizardPage.loginAs("1234567890")
 
       And("I click on the Check your guarantee balance link on the Manage your transit movements page")
-      givenIclickOnTheLinkOnTheManageYourTransitMovementsPage("Check your guarantee balance")
+      ManageTransitMovementsPage.followLink("Check your guarantee balance")
 
       And("I enter 22GB1111111111113 on the Get Balance What is the Guarantee Reference Number? page")
       GetBalanceGuaranteeRefNumberPage.enterGuaranteeReference("22GB1111111111113")
@@ -105,10 +105,10 @@ class GetGuaranteeBalanceSpec extends BaseSpec with GivenWhenThen {
 
     Scenario("02 Invalid guarantee type") {
       Given("I login with ID 1234567890")
-      andILoginWithIDX("1234567890")
+      AuthorityWizardPage.loginAs("1234567890")
 
       And("I click on the Check your guarantee balance link on the Manage your transit movements page")
-      givenIclickOnTheLinkOnTheManageYourTransitMovementsPage("Check your guarantee balance")
+      ManageTransitMovementsPage.followLink("Check your guarantee balance")
 
       And("I enter 02GB1234567890120 on the Get Balance What is the Guarantee Reference Number? page")
       GetBalanceGuaranteeRefNumberPage.enterGuaranteeReference("02GB1234567890120")

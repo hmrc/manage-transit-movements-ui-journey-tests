@@ -27,4 +27,5 @@ object PresentationNotificationAddAnotherTransportEquipmentPage extends YesNoPag
     case _                               =>
       throw InvalidTitleArgsException("Expected one argument")
   }
+
 }

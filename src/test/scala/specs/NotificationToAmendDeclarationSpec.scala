@@ -32,6 +32,11 @@ package specs
  * limitations under the License.
  */
 
+import specpage.CommonPages.AuthorityWizardPage
+import specpage.Departures.Documents.Documents.AddAdditionalInformationPage
+import specpage.ManageTransitMovementsPage
+import uk.gov.hmrc.test.ui.utils.ApiHelper
+import uk.gov.hmrc.test.ui.utils.CacheHelper
 import specpage.Departures.Confirmation.DepartureConfirmationPage
 import specpage.Departures.Documents.Documents.DocumentAddAnotherPage
 import specpage.ManagedFEAmendDeclarationErrorsPage
@@ -39,10 +44,6 @@ import specpage.ManagedFEDepartureDeclarationsPage
 import specpage.CommonPages.CYAPage
 import specpage.CommonPages.CommonPage
 import org.scalatest.GivenWhenThen
-import specsteps.LoginStepDefSteps.*
-import specsteps.ManageStepDefSteps.*
-import specsteps.PreTaskListStepDefSteps.*
-import specsteps.PreviousStepDefSteps.*
 import specsteps.TaskListStepDefSteps.*
 
 class NotificationToAmendDeclarationSpec extends BaseSpec with GivenWhenThen {
@@ -51,28 +52,28 @@ class NotificationToAmendDeclarationSpec extends BaseSpec with GivenWhenThen {
 
     Scenario("01 End to end journey for amending a rejected declaration amendment after MRN allocation") {
       Given("I login with ID 1234567890")
-      andILoginWithIDX("1234567890")
+      AuthorityWizardPage.loginAs("1234567890")
 
       When("I submit an IE015 Departure Declaration")
-      givenIsubmitAFile("IE015 Departure Declaration")
+      ApiHelper.insertXML("IE015 Departure Declaration")
 
       Then("I submit an IE028 MRN Allocated")
-      givenIsubmitAFile("IE028 MRN Allocated")
+      ApiHelper.insertXML("IE028 MRN Allocated")
 
       Then("I submit an IE013 Declaration Amendment")
-      givenIsubmitAFile("IE013 Declaration Amendment")
+      ApiHelper.insertXML("IE013 Declaration Amendment")
 
       And("I submit an IE022 Notification To Amend Declaration")
-      givenIsubmitAFile("IE022 Notification To Amend Declaration")
+      ApiHelper.insertXML("IE022 Notification To Amend Declaration")
 
       And("the user has submitted departureDeclaration.json for LRN 25GB000246TK0E6WJ1 and EORI number 1234567890")
-      whenTheUserHasSubmittedFileForLRNAndEORINumber("departureDeclaration.json", "25GB000246TK0E6WJ1", "1234567890")
+      CacheHelper.submitDepartureAnswers("departureDeclaration.json", "25GB000246TK0E6WJ1", "1234567890")
 
       And("I refresh the page")
       CommonPage.refreshPage()
 
       And("I click on the View departure declarations link on the Manage your transit movements page")
-      givenIclickOnTheLinkOnTheManageYourTransitMovementsPage("View departure declarations")
+      ManageTransitMovementsPage.followLink("View departure declarations")
 
       And("I click on the Amend declaration link for LRN 25GB000246TK0E6WJ1 on the Departure declarations page")
       ManagedFEDepartureDeclarationsPage.openDeparture("Amend declaration", "25GB000246TK0E6WJ1")
@@ -110,7 +111,7 @@ class NotificationToAmendDeclarationSpec extends BaseSpec with GivenWhenThen {
       CYAPage.clickChangeLink("Do you want to add any additional information for this document?")
 
       And("I click radio option No on the Do you want to add any additional information for this document? page")
-      andIclickRadioOptionXOnTheDoYouWantToAddAnyAdditionalInformationForThisDocumentPage("No")
+      AddAdditionalInformationPage.selectAndContinue("No")
 
       And("I submit on the Check your answers section Documents page")
       CYAPage.submitAnswers("Documents")
@@ -133,25 +134,25 @@ class NotificationToAmendDeclarationSpec extends BaseSpec with GivenWhenThen {
 
 //    Scenario("02 End to end journey for viewing errors from a rejected declaration amendment after MRN allocation - No data in the cache") {
 //      Given("I login with ID 1234567890")
-//      andILoginWithIDX("1234567890")
+//      AuthorityWizardPage.loginAs("1234567890")
 //
 //      When("I submit an IE015 Departure Declaration")
-//      givenIsubmitAFile("IE015 Departure Declaration")
+//      ApiHelper.insertXML("IE015 Departure Declaration")
 //
 //      Then("I submit an IE028 MRN Allocated")
-//      givenIsubmitAFile("IE028 MRN Allocated")
+//      ApiHelper.insertXML("IE028 MRN Allocated")
 //
 //      Then("I submit an IE013 Declaration Amendment")
-//      givenIsubmitAFile("IE013 Declaration Amendment")
+//      ApiHelper.insertXML("IE013 Declaration Amendment")
 //
 //      And("I submit an IE022 Notification To Amend Declaration")
-//      givenIsubmitAFile("IE022 Notification To Amend Declaration")
+//      ApiHelper.insertXML("IE022 Notification To Amend Declaration")
 //
 //      And("I refresh the page")
 //      CommonPage.refreshPage()
 //
 //      And("I click on the View departure declarations link on the Manage your transit movements page")
-//      givenIclickOnTheLinkOnTheManageYourTransitMovementsPage("View departure declarations")
+//      ManageTransitMovementsPage.followLink("View departure declarations")
 //
 //      And("I click on the View error link for LRN 25GB000246TK0E6WJ1 on the Departure declarations page")
 //      ManagedFEDepartureDeclarationsPage.openDeparture("View error", "25GB000246TK0E6WJ1")
@@ -165,28 +166,28 @@ class NotificationToAmendDeclarationSpec extends BaseSpec with GivenWhenThen {
 //
 //    Scenario("03 End to end journey for when no function errors exist from a rejected declaration amendment after MRN allocation") {
 //      Given("I login with ID 1234567890")
-//      andILoginWithIDX("1234567890")
+//      AuthorityWizardPage.loginAs("1234567890")
 //
 //      When("I submit an IE015 Departure Declaration")
-//      givenIsubmitAFile("IE015 Departure Declaration")
+//      ApiHelper.insertXML("IE015 Departure Declaration")
 //
 //      Then("I submit an IE028 MRN Allocated")
-//      givenIsubmitAFile("IE028 MRN Allocated")
+//      ApiHelper.insertXML("IE028 MRN Allocated")
 //
 //      Then("I submit an IE013 Declaration Amendment")
-//      givenIsubmitAFile("IE013 Declaration Amendment")
+//      ApiHelper.insertXML("IE013 Declaration Amendment")
 //
 //      And("I submit an IE022 Notification To Amend Declaration No Errors")
-//      givenIsubmitAFile("IE022 Notification To Amend Declaration No Errors")
+//      ApiHelper.insertXML("IE022 Notification To Amend Declaration No Errors")
 //
 //      And("the user has submitted departureDeclaration.json for LRN 25GB000246TK0E6WJ1 and EORI number 1234567890")
-//      whenTheUserHasSubmittedFileForLRNAndEORINumber("departureDeclaration.json", "25GB000246TK0E6WJ1", "1234567890")
+//      CacheHelper.submitDepartureAnswers("departureDeclaration.json", "25GB000246TK0E6WJ1", "1234567890")
 //
 //      And("I refresh the page")
 //      CommonPage.refreshPage()
 //
 //      And("I click on the View departure declarations link on the Manage your transit movements page")
-//      givenIclickOnTheLinkOnTheManageYourTransitMovementsPage("View departure declarations")
+//      ManageTransitMovementsPage.followLink("View departure declarations")
 //
 //      And("I click on the Amend declaration link for LRN 25GB000246TK0E6WJ1 on the Departure declarations page")
 //      ManagedFEDepartureDeclarationsPage.openDeparture("View errors", "25GB000246TK0E6WJ1")
@@ -200,31 +201,31 @@ class NotificationToAmendDeclarationSpec extends BaseSpec with GivenWhenThen {
 //
     Scenario("04 End to end journey for amending a rejected Prelodged declaration amendment after MRN allocation") {
       Given("I login with ID 1234567890")
-      andILoginWithIDX("1234567890")
+      AuthorityWizardPage.loginAs("1234567890")
 
       When("I submit an IE015 PreLodged Departure Declaration")
-      givenIsubmitAFile("IE015 Simplified Prelodged Departure Declaration")
+      ApiHelper.insertXML("IE015 Simplified Prelodged Departure Declaration")
 
       Then("I submit an IE928 Positive Acknowledgment")
-      givenIsubmitAFile("IE928 Positive Acknowledgment")
+      ApiHelper.insertXML("IE928 Positive Acknowledgment")
 
       Then("I submit an IE028 MRN Allocated")
-      givenIsubmitAFile("IE028 MRN Allocated")
+      ApiHelper.insertXML("IE028 MRN Allocated")
 
       Then("I submit an IE013 Declaration Amendment")
-      givenIsubmitAFile("IE013 Declaration Amendment")
+      ApiHelper.insertXML("IE013 Declaration Amendment")
 
       And("I submit an IE022 Notification To Amend Declaration")
-      givenIsubmitAFile("IE022 Notification To Amend Declaration")
+      ApiHelper.insertXML("IE022 Notification To Amend Declaration")
 
       And("the user has submitted departureDeclaration.json for LRN 25GB000246TK0E6WJ1 and EORI number 1234567890")
-      whenTheUserHasSubmittedFileForLRNAndEORINumber("departureDeclaration.json", "25GB000246TK0E6WJ1", "1234567890")
+      CacheHelper.submitDepartureAnswers("departureDeclaration.json", "25GB000246TK0E6WJ1", "1234567890")
 
       And("I refresh the page")
       CommonPage.refreshPage()
 
       And("I click on the View departure declarations link on the Manage your transit movements page")
-      givenIclickOnTheLinkOnTheManageYourTransitMovementsPage("View departure declarations")
+      ManageTransitMovementsPage.followLink("View departure declarations")
 
       And("I click on the Amend declaration link for LRN 25GB000246TK0E6WJ1 on the Departure declarations page")
       ManagedFEDepartureDeclarationsPage.openDeparture("Amend declaration", "25GB000246TK0E6WJ1")
@@ -262,7 +263,7 @@ class NotificationToAmendDeclarationSpec extends BaseSpec with GivenWhenThen {
       CYAPage.clickChangeLink("Do you want to add any additional information for this document?")
 
       And("I click radio option No on the Do you want to add any additional information for this document? page")
-      andIclickRadioOptionXOnTheDoYouWantToAddAnyAdditionalInformationForThisDocumentPage("No")
+      AddAdditionalInformationPage.selectAndContinue("No")
 
       And("I submit on the Check your answers section Documents page")
       CYAPage.submitAnswers("Documents")

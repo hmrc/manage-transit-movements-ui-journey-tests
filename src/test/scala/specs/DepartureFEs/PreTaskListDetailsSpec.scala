@@ -32,12 +32,18 @@ package specs.DepartureFEs
  * limitations under the License.
  */
 
+import specpage.CommonPages.AuthorityWizardPage
+import specpage.Departures.PreTaskList.AdditionalDeclarationTypePage
+import specpage.Departures.PreTaskList.DeclarationTypePage
+import specpage.Departures.PreTaskList.LocalReferenceNumberPage
+import specpage.Departures.PreTaskList.OfficeOfDeparturePage
+import specpage.Departures.PreTaskList.ProcedureTypePage
+import specpage.Departures.PreTaskList.SecurityDetailsPage
+import specpage.Departures.PreTaskList.TIRCarnetPage
+import specpage.ManageTransitMovementsPage
 import specpage.CommonPages.CommonPage
 import specpage.Departures.PreTaskList.GenericCYAPage
 import org.scalatest.GivenWhenThen
-import specsteps.LoginStepDefSteps.*
-import specsteps.ManageStepDefSteps.*
-import specsteps.PreTaskListStepDefSteps.*
 import specsteps.TaskListStepDefSteps.*
 import specs.BaseSpec
 
@@ -46,33 +52,37 @@ class PreTaskListDetailsSpec extends BaseSpec with GivenWhenThen {
   override def beforeEach(): Unit = {
     dropCollections()
     deleteCookies()
+
     Given("I login with ID 1234567890")
-    andILoginWithIDX("1234567890")
+    AuthorityWizardPage.loginAs("1234567890")
+
     When("I click on the Make a departure declaration link on the Manage your transit movements page")
-    givenIclickOnTheLinkOnTheManageYourTransitMovementsPage("Make a departure declaration")
+    ManageTransitMovementsPage.followLink("Make a departure declaration")
+
     And("I input a random LRN on the What is the Local Reference Number page")
-    whenIInputARandomLRNOnTheWhatIsTheLocalReferenceNumberPage()
+    LocalReferenceNumberPage.enterRandomReference()
   }
 
   Feature("Pre task list journey") {
 
     Scenario("01 Great Britain office of departure (simplified)") {
+
       And("I choose radio option A on the Is this a standard or pre-lodged declaration page")
-      andIchooseRadioOptionXOnTheIsThisAStandardOrPrelodgedDeclarationPage("A")
+      AdditionalDeclarationTypePage.selectAndContinue("A")
 
       And("I select GB on the Where is the office of departure page")
-      andIselectOnTheWhereIsTheOfficeOfDeparturePage("GB")
+      OfficeOfDeparturePage.selectAndContinue("GB")
 
       And("I choose radio option Simplified on the Which type of procedure are you using? page")
-      andIchooseRadioOptionXOnTheWhichTypeOfProcedureAreYouUsingPage("Simplified")
+      ProcedureTypePage.selectAndContinue("Simplified")
 
       And("I choose radio option T2 on the Which type of declaration do you want to create? page")
-      andIchooseRadioOptionXOnTheWhichTypeOfDeclarationDoYouWantToCreatePage("T2")
+      DeclarationTypePage.selectAndContinue("T2")
 
       And(
         "I choose radio option Exit summary declaration (EXS) on the Which type of safety and security details do you want to add? page"
       )
-      andIchooseRadioOptionXOnTheWhichTypeOfSafetyAndSecurityDetailsDoYouWantToAddPage("Exit summary declaration (EXS)")
+      SecurityDetailsPage.selectAndContinue("Exit summary declaration (EXS)")
 
       And("I submit the Check your answers page")
       GenericCYAPage.submitAnswers()
@@ -87,21 +97,19 @@ class PreTaskListDetailsSpec extends BaseSpec with GivenWhenThen {
 
     Scenario("02 Great Britain office of departure (normal)") {
       And("I choose radio option A on the Is this a standard or pre-lodged declaration page")
-      andIchooseRadioOptionXOnTheIsThisAStandardOrPrelodgedDeclarationPage("A")
+      AdditionalDeclarationTypePage.selectAndContinue("A")
 
       And("I select GB on the Where is the office of departure page")
-      andIselectOnTheWhereIsTheOfficeOfDeparturePage("GB")
+      OfficeOfDeparturePage.selectAndContinue("GB")
 
       And("I choose radio option Normal on the Which type of procedure are you using? page")
-      andIchooseRadioOptionXOnTheWhichTypeOfProcedureAreYouUsingPage("Normal")
+      ProcedureTypePage.selectAndContinue("Normal")
 
       And("I choose radio option T1 on the Which type of declaration do you want to create? page")
-      andIchooseRadioOptionXOnTheWhichTypeOfDeclarationDoYouWantToCreatePage("T1")
+      DeclarationTypePage.selectAndContinue("T1")
 
-      And(
-        "I choose radio option No security on the Which type of safety and security details do you want to add? page"
-      )
-      andIchooseRadioOptionXOnTheWhichTypeOfSafetyAndSecurityDetailsDoYouWantToAddPage("No security")
+      And("I choose radio option No security on the Which type of safety and security details do you want to add? page")
+      SecurityDetailsPage.selectAndContinue("No security")
 
       And("I submit the Check your answers page")
       GenericCYAPage.submitAnswers()
@@ -116,24 +124,24 @@ class PreTaskListDetailsSpec extends BaseSpec with GivenWhenThen {
 
     Scenario("03 Northern Ireland office of departure") {
       And("I choose radio option D on the Is this a standard or pre-lodged declaration page")
-      andIchooseRadioOptionXOnTheIsThisAStandardOrPrelodgedDeclarationPage("D")
+      AdditionalDeclarationTypePage.selectAndContinue("D")
 
       And("I select XI on the Where is the office of departure page")
-      andIselectOnTheWhereIsTheOfficeOfDeparturePage("XI")
+      OfficeOfDeparturePage.selectAndContinue("XI")
 
       And("I choose radio option Normal on the Which type of procedure are you using? page")
-      andIchooseRadioOptionXOnTheWhichTypeOfProcedureAreYouUsingPage("Normal")
+      ProcedureTypePage.selectAndContinue("Normal")
 
       And("I choose radio option TIR on the Which type of declaration do you want to create? page")
-      andIchooseRadioOptionXOnTheWhichTypeOfDeclarationDoYouWantToCreatePage("TIR")
+      DeclarationTypePage.selectAndContinue("TIR")
 
       And("I enter 1234567 on the What is the TIR carnet reference? page")
-      andIenterOnTheWhatIsTheTIRCarnetReferencePage("1234567")
+      TIRCarnetPage.enterAndContinue("1234567")
 
       And(
         "I choose radio option Exit summary declaration (EXS) on the Which type of safety and security details do you want to add? page"
       )
-      andIchooseRadioOptionXOnTheWhichTypeOfSafetyAndSecurityDetailsDoYouWantToAddPage("Exit summary declaration (EXS)")
+      SecurityDetailsPage.selectAndContinue("Exit summary declaration (EXS)")
 
       And("I submit the Check your answers page")
       GenericCYAPage.submitAnswers()

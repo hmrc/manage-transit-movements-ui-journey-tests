@@ -48,6 +48,12 @@ package specs.DepartureFEs
  * limitations under the License.
  */
 
+import specpage.CommonPages.AuthorityWizardPage
+import specpage.ManageTransitMovementsPage
+import specpage.PresentationNotificationActiveMeansOfBorderRemoveBorderMeansOfTransportPage
+import specpage.PresentationNotificationAddAnotherSealPage
+import specpage.PresentationNotificationRemoveSealPage
+import uk.gov.hmrc.test.ui.utils.CacheHelper
 import specpage.Departures.AdditionalInformation.AddAnotherPageAdditionalInformationPage
 import specpage.Departures.AdditionalInformation.AddCommentAdditionalInformationPage
 import specpage.Departures.AdditionalInformation.AddPageAdditionalInformationPage
@@ -88,11 +94,7 @@ import specpage.Departures.Transport.Carrier.CarrierContactPhoneNumberPage
 import specpage.Departures.Transport.Carrier.CarrierEoriNumberOrTinPage
 import specs.BaseSpec
 import org.scalatest.GivenWhenThen
-import specsteps.LoginStepDefSteps.*
-import specsteps.ManageStepDefSteps.*
-import specsteps.PreTaskListStepDefSteps.*
 import specsteps.TaskListStepDefSteps.*
-import specsteps.PresentationNotificationStepDefSteps.*
 import specsteps.TransportDetailsStepDefSteps.*
 import specsteps.SupplyChainActorStepDefSteps.*
 import specsteps.TransportAuthorisationsStepDefSteps.*
@@ -104,7 +106,7 @@ class TransportDetailsSpec extends BaseSpec with GivenWhenThen {
     dropCollections()
     deleteCookies()
     Given("I login with ID 1234567890")
-    andILoginWithIDX("1234567890")
+    AuthorityWizardPage.loginAs("1234567890")
   }
 
   Feature("Transport details journey") {
@@ -113,13 +115,13 @@ class TransportDetailsSpec extends BaseSpec with GivenWhenThen {
       "01 Great Britain office of departure"
     ) {
       And("the user has submitted transportDetailsGB.json for LRN 1234567890TDGB and EORI number 1234567890")
-      whenTheUserHasSubmittedFileForLRNAndEORINumber("transportDetailsGB.json", "1234567890TDGB", "1234567890")
+      CacheHelper.submitDepartureAnswers("transportDetailsGB.json", "1234567890TDGB", "1234567890")
 
       And("I refresh the page")
       CommonPage.refreshPage()
 
       And("I click on the View draft departure declarations link on the Manage your transit movements page")
-      givenIclickOnTheLinkOnTheManageYourTransitMovementsPage("View draft departure declarations")
+      ManageTransitMovementsPage.followLink("View draft departure declarations")
 
       And("I click on the link for LRN 1234567890TDGB on the 'Draft departure declarations' page")
       ManagedFEDraftDepartureDelcarationsPage.followDraftLink("1234567890TDGB")
@@ -266,7 +268,7 @@ class TransportDetailsSpec extends BaseSpec with GivenWhenThen {
       AddAnotherBorderMeansOfTransportPage.followLink("Remove")
 
       And("I select radio option Yes on the 'Are you sure you want to remove border means of transport 1?' page")
-      andIclickRadioXOnTheAreYouSureYouWantToRemoveBorderMeansOfTransportXPage("Yes", "1")
+      PresentationNotificationActiveMeansOfBorderRemoveBorderMeansOfTransportPage.selectAndContinue("Yes", "1")
 
       And("I choose radio option No on the You have added 1 border means of transport page")
       AddAnotherBorderMeansOfTransportPage.answerAddAnother("No", "1")
@@ -363,10 +365,10 @@ class TransportDetailsSpec extends BaseSpec with GivenWhenThen {
       andIenterOnTheWhatIsTheSealIdentificationNumberPage("S002")
 
       And("I click the Remove link on the presentation You have added 2 seals page")
-      andIclickTheXLinkOnThePresentationYouHaveAddedXSealsPage("Remove", "2")
+      PresentationNotificationAddAnotherSealPage.followLink("Remove", "2")
 
       And("I click radio option Yes on the presentation Are you sure you want to remove this seal? page")
-      andIclickRadioOptionXOnThePresentationAreYouSureYouWantToRemoveThisSealPage("Yes")
+      PresentationNotificationRemoveSealPage.selectAndContinue("Yes")
 
       And("I choose radio option No on the 'You have added 1 seal' page")
       andIchooseRadioOptionXOnTheYouHaveAddedXSealsPage("No", "1")
@@ -480,13 +482,13 @@ class TransportDetailsSpec extends BaseSpec with GivenWhenThen {
     Scenario("02 Great Britain office of departure - No to optional") {
 
       And("the user has submitted transportDetailsGB.json for LRN 1234567890TDGB and EORI number 1234567890")
-      whenTheUserHasSubmittedFileForLRNAndEORINumber("transportDetailsGB.json", "1234567890TDGB", "1234567890")
+      CacheHelper.submitDepartureAnswers("transportDetailsGB.json", "1234567890TDGB", "1234567890")
 
       And("I refresh the page")
       CommonPage.refreshPage()
 
       And("I click on the View draft departure declarations link on the Manage your transit movements page")
-      givenIclickOnTheLinkOnTheManageYourTransitMovementsPage("View draft departure declarations")
+      ManageTransitMovementsPage.followLink("View draft departure declarations")
 
       And("I click on the link for LRN 1234567890TDGB on the 'Draft departure declarations' page")
       ManagedFEDraftDepartureDelcarationsPage.followDraftLink("1234567890TDGB")
@@ -616,13 +618,13 @@ class TransportDetailsSpec extends BaseSpec with GivenWhenThen {
     Scenario("03 Northern Ireland office of departure with declaration type TIR and additional declaration type D") {
 
       And("the user has submitted transportDetailsXI.json for LRN 1234567890TDXI and EORI number 1234567890")
-      whenTheUserHasSubmittedFileForLRNAndEORINumber("transportDetailsXI.json", "1234567890TDXI", "1234567890")
+      CacheHelper.submitDepartureAnswers("transportDetailsXI.json", "1234567890TDXI", "1234567890")
 
       And("I refresh the page")
       CommonPage.refreshPage()
 
       And("I click on the View draft departure declarations link on the Manage your transit movements page")
-      givenIclickOnTheLinkOnTheManageYourTransitMovementsPage("View draft departure declarations")
+      ManageTransitMovementsPage.followLink("View draft departure declarations")
 
       And("I click on the link for LRN 1234567890TDXI on the 'Draft departure declarations' page")
       ManagedFEDraftDepartureDelcarationsPage.followDraftLink("1234567890TDXI")

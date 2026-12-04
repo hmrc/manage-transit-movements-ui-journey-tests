@@ -32,6 +32,9 @@ package specs
  * limitations under the License.
  */
 
+import specpage.CommonPages.AuthorityWizardPage
+import specpage.ManageTransitMovementsPage
+import uk.gov.hmrc.test.ui.utils.ApiHelper
 import specpage.Departures.Items.AdditionalReferenceAddAnotherPage
 import specpage.Departures.Items.AdditionalReferenceAddNumberPage
 import specpage.Departures.Items.AdditionalReferenceRemovePage
@@ -43,8 +46,6 @@ import specpage.CommonPages.CommonPage
 import specpage.ManagedFEArrivalNotificationsPage
 import specsteps.UnloadingStepDefSteps.*
 import org.scalatest.{BeforeAndAfterEach, GivenWhenThen}
-import specsteps.LoginStepDefSteps.andILoginWithIDX
-import specsteps.ManageStepDefSteps.*
 
 class UnloadingCrossAddRemoveModeSpec extends BaseSpec with GivenWhenThen with BeforeAndAfterEach {
 
@@ -52,13 +53,13 @@ class UnloadingCrossAddRemoveModeSpec extends BaseSpec with GivenWhenThen with B
     dropCollections()
     deleteCookies()
     Given("I login with ID 1234567890")
-    andILoginWithIDX("1234567890")
+    AuthorityWizardPage.loginAs("1234567890")
     When("I submit an Phase6 IE007 Arrival Notification")
-    givenIsubmitAFile("Phase6 IE007 Arrival Notification")
+    ApiHelper.insertXML("Phase6 IE007 Arrival Notification")
     And("I submit an IE043 Unloading Permission With Seals")
-    givenIsubmitAFile("IE043 Unloading Permission With Seals")
+    ApiHelper.insertXML("IE043 Unloading Permission With Seals")
     When("I click on the View arrival notifications link on the Manage your transit movements page")
-    givenIclickOnTheLinkOnTheManageYourTransitMovementsPage("View arrival notifications")
+    ManageTransitMovementsPage.followLink("View arrival notifications")
 
     And("I click on the Make unloading remarks link for MRN 25GB000246TK0E6WJ1 on the Arrival notifications page")
     ManagedFEArrivalNotificationsPage.openArrival("Make unloading remarks", "25GB000246TK0E6WJ1")

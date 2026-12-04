@@ -32,6 +32,25 @@ package specs
  * limitations under the License.
  */
 
+import specpage.CommonPages.AuthorityWizardPage
+import specpage.Departures.Documents.Documents.AddAdditionalInformationPage
+import specpage.Departures.PreTaskList.AdditionalDeclarationTypePage
+import specpage.Departures.PreTaskList.DeclarationTypePage
+import specpage.Departures.PreTaskList.LocalReferenceNumberPage
+import specpage.Departures.PreTaskList.OfficeOfDeparturePage
+import specpage.Departures.PreTaskList.ProcedureTypePage
+import specpage.Departures.PreTaskList.SecurityDetailsPage
+import specpage.Departures.RouteDetails.LocationOfGoods.LocationOfGoodsAddContactPage
+import specpage.Departures.RouteDetails.LocationOfGoods.LocationOfGoodsAddIdentificationPage
+import specpage.Departures.RouteDetails.LocationOfGoods.LocationOfGoodsAuthorisationNumberPage
+import specpage.Departures.RouteDetails.LocationOfGoods.LocationOfGoodsCoordinatesPage
+import specpage.Departures.RouteDetails.LocationOfGoods.LocationOfGoodsIdentificationPage
+import specpage.Departures.RouteDetails.LocationOfGoods.LocationOfGoodsTypePage
+import specpage.Departures.RouteDetails.PlaceOfLoading.PlaceOfLoadingAddUnLocodePage
+import specpage.Departures.RouteDetails.PlaceOfLoading.PlaceOfLoadingCountryPage
+import specpage.Departures.RouteDetails.PlaceOfLoading.PlaceOfLoadingLocationPage
+import specpage.Departures.RouteDetails.PlaceOfUnloading.AddPlaceOfUnloadingPage
+import specpage.ManageTransitMovementsPage
 import specpage.Departures.AdditionalInformation.AddPageAdditionalInformationPage
 import specpage.Departures.AdditionalReference.AddPageAdditionalReferencePage
 import specpage.Departures.Confirmation.DepartureConfirmationPage
@@ -91,10 +110,6 @@ import specpage.Departures.Transport.BorderMeansOfTransport.BorderMeansOfTranspo
 import specpage.Departures.Transport.BorderMeansOfTransport.BorderMeansOftransportIdentificationPage
 import specpage.Departures.Transport.BorderMeansOfTransport.BorderModeOfTransportPage
 import specpage.Departures.Transport.Carrier.AddCarrierPage
-import specsteps.PreTaskListStepDefSteps.*
-import specsteps.PreviousStepDefSteps.*
-import specsteps.RouteDetailsLocationOfGoodsStepDefSteps.*
-import specsteps.RouteDetailsPlaceOfLoadingStepDefSteps.*
 import specsteps.RouteDetailsStepDefSteps.*
 import specsteps.RouteDetailsTransitStepDefSteps.*
 import specsteps.SupplyChainActorStepDefSteps.*
@@ -104,25 +119,27 @@ import specsteps.TransportAuthorisationsStepDefSteps.*
 import specsteps.TransportDetailsStepDefSteps.*
 import specsteps.TransportEquipmentChargesStepDefSteps.*
 import org.scalatest.GivenWhenThen
-import specsteps.LoginStepDefSteps.*
-import specsteps.ManageStepDefSteps.*
-import specsteps.RouteDetailsPlaceOfUnloadingStepDefSteps.*
 
 class DepartureEndToEndGBP6Spec extends BaseSpec with GivenWhenThen {
 
   override def beforeEach(): Unit = {
     dropCollections()
     deleteCookies()
+
     Given("I login with ID 1234567890")
-    andILoginWithIDX("1234567890")
+    AuthorityWizardPage.loginAs("1234567890")
+
     When("I click on the Make a departure declaration link on the Manage your transit movements page")
-    givenIclickOnTheLinkOnTheManageYourTransitMovementsPage("Make a departure declaration")
+    ManageTransitMovementsPage.followLink("Make a departure declaration")
+
     And("I input a random LRN on the What is the Local Reference Number page")
-    whenIInputARandomLRNOnTheWhatIsTheLocalReferenceNumberPage()
+    LocalReferenceNumberPage.enterRandomReference()
+
     And("I choose radio option A on the Is this a standard or pre-lodged declaration page")
-    andIchooseRadioOptionXOnTheIsThisAStandardOrPrelodgedDeclarationPage("A")
+    AdditionalDeclarationTypePage.selectAndContinue("A")
+
     And("I select GB on the Where is the office of departure page")
-    andIselectOnTheWhereIsTheOfficeOfDeparturePage("GB")
+    OfficeOfDeparturePage.selectAndContinue("GB")
 
   }
 
@@ -130,15 +147,15 @@ class DepartureEndToEndGBP6Spec extends BaseSpec with GivenWhenThen {
 
     Scenario("01 Procedure 'Simplified' - Declaration 'T2' - Security '2 EXS' - Binding itinerary 1 -") {
       And("I choose radio option Simplified on the Which type of procedure are you using? page")
-      andIchooseRadioOptionXOnTheWhichTypeOfProcedureAreYouUsingPage("Simplified")
+      ProcedureTypePage.selectAndContinue("Simplified")
 
       And("I choose radio option T2 on the Which type of declaration do you want to create? page")
-      andIchooseRadioOptionXOnTheWhichTypeOfDeclarationDoYouWantToCreatePage("T2")
+      DeclarationTypePage.selectAndContinue("T2")
 
       And(
         "I choose radio option Exit summary declaration (EXS) on the Which type of safety and security details do you want to add? page"
       )
-      andIchooseRadioOptionXOnTheWhichTypeOfSafetyAndSecurityDetailsDoYouWantToAddPage("Exit summary declaration (EXS)")
+      SecurityDetailsPage.selectAndContinue("Exit summary declaration (EXS)")
 
       And("I submit the Check your answers page")
       GenericCYAPage.submitAnswers()
@@ -292,28 +309,28 @@ class DepartureEndToEndGBP6Spec extends BaseSpec with GivenWhenThen {
       andIchooseRadioOptionXOnTheYouHaveAddedXOfficesOfTransitPage("No", "2")
 
       And("I enter 1234567890 on the What is the authorisation number for the location of goods? page")
-      andIenterOnTheWhatIsTheAuthorisationNumberForTheLocationOfGoodsPage("1234567890")
+      LocationOfGoodsAuthorisationNumberPage.enterAndContinue("1234567890")
 
       And("I choose radio option No on the Do you want to add an additional identifier for the location of goods? page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddAnAdditionalIdentifierForTheLocationOfGoodsPage("No")
+      LocationOfGoodsAddIdentificationPage.selectAndContinue("No")
 
       And("I choose radio option No on the Do you want to add a contact for the location of goods? page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddAContactForTheLocationOfGoodsPage("No")
+      LocationOfGoodsAddContactPage.selectAndContinue("No")
 
       And("I submit on the Check your answers section Location of goods page")
       CYAPage.submitAnswers("Location of goods")
 
       And("I choose radio option No on the Do you want to add a UN LOCODE for the place of loading? page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddAUNLOCODEForThePlaceOfLoadingPage("No")
+      PlaceOfLoadingAddUnLocodePage.selectAndContinue("No")
 
       And("I select United Kingdom on the In which country is the place of loading? page")
-      andIselectOnTheInWhichCountryIsThePlaceOfLoadingPage("United Kingdom")
+      PlaceOfLoadingCountryPage.selectAndContinue("United Kingdom")
 
       And("I enter London on the Where in United Kingdom is the place of loading? page")
-      andIenterOnTheWhereInXIsThePlaceOfLoadingPage("London", "United Kingdom")
+      PlaceOfLoadingLocationPage.enterAndContinue("London", "United Kingdom")
 
       And("I choose radio option No on the Do you want to add a place of unloading? page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddAPlaceOfUnloadingPage("No")
+      AddPlaceOfUnloadingPage.selectAndContinue("No")
 
       And("I submit on the Check your answers section Places of loading and unloading page")
       CYAPage.submitAnswers("Places of loading and unloading")
@@ -491,7 +508,7 @@ class DepartureEndToEndGBP6Spec extends BaseSpec with GivenWhenThen {
       DocumentReferenceNumberPage.enterReferenceNumber("1234")
 
       And("I click radio option No on the Do you want to add any additional information for this document? page")
-      andIclickRadioOptionXOnTheDoYouWantToAddAnyAdditionalInformationForThisDocumentPage("No")
+      AddAdditionalInformationPage.selectAndContinue("No")
 
       And("I submit on the Check your answers section Documents page")
       CYAPage.submitAnswers("Documents")
@@ -512,7 +529,7 @@ class DepartureEndToEndGBP6Spec extends BaseSpec with GivenWhenThen {
       AddLineItemNumberPage.answerAddLineItemNumber("No")
 
       And("I click radio option No on the Do you want to add any additional information for this document? page")
-      andIclickRadioOptionXOnTheDoYouWantToAddAnyAdditionalInformationForThisDocumentPage("No")
+      AddAdditionalInformationPage.selectAndContinue("No")
 
       And("I submit on the Check your answers section Documents page")
       CYAPage.submitAnswers("Documents")
@@ -661,13 +678,15 @@ class DepartureEndToEndGBP6Spec extends BaseSpec with GivenWhenThen {
     Scenario(
       "02 Procedure 'Normal'- Declaration 'T' - Security '0 No security' - Required document is missing - Declaration 'T' - Item declaration type T2 - Item Level Previous document added"
     ) {
+
       And("I choose radio option Normal on the Which type of procedure are you using? page")
-      andIchooseRadioOptionXOnTheWhichTypeOfProcedureAreYouUsingPage("Normal")
+      ProcedureTypePage.selectAndContinue("Normal")
+
       And("I choose radio option T on the Which type of declaration do you want to create? page")
-      andIchooseRadioOptionXOnTheWhichTypeOfDeclarationDoYouWantToCreatePage("T")
+      DeclarationTypePage.selectAndContinue("T")
 
       And("I choose radio option No security on the Which type of safety and security details do you want to add? page")
-      andIchooseRadioOptionXOnTheWhichTypeOfSafetyAndSecurityDetailsDoYouWantToAddPage("No security")
+      SecurityDetailsPage.selectAndContinue("No security")
 
       And("I submit the Check your answers page")
       GenericCYAPage.submitAnswers()
@@ -751,28 +770,28 @@ class DepartureEndToEndGBP6Spec extends BaseSpec with GivenWhenThen {
       andIchooseRadioOptionXOnTheYouHaveAddedXOfficesOfTransitPage("No", "1")
 
       And("I choose radio option Approved place on the Which type of location is it? page")
-      andIchooseRadioOptionXOnTheWhichTypeOfLocationIsItPage("Approved place")
+      LocationOfGoodsTypePage.selectAndContinue("Approved place")
 
       And("I choose radio option GPS coordinates on the How do you want to identify the location of goods? page")
-      andIchooseRadioOptionXOnTheHowDoYouWantToIdentifyTheLocationOfGoodsPage("GPS coordinates")
+      LocationOfGoodsIdentificationPage.selectAndContinue("GPS coordinates")
 
       And("I enter 50.96622 and 1.86211 on the What are the coordinates for the location of goods page")
-      andIenterAndOnTheWhatAreTheCoordinatesForTheLocationOfGoodsPage("50.96622", "1.86211")
+      LocationOfGoodsCoordinatesPage.enterCoordinates("50.96622", "1.86211")
 
       And("I choose radio option No on the Do you want to add a contact for the location of goods? page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddAContactForTheLocationOfGoodsPage("No")
+      LocationOfGoodsAddContactPage.selectAndContinue("No")
 
       And("I submit on the Check your answers section Location of goods page")
       CYAPage.submitAnswers("Location of goods")
 
       And("I choose radio option No on the Do you want to add a UN LOCODE for the place of loading? page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddAUNLOCODEForThePlaceOfLoadingPage("No")
+      PlaceOfLoadingAddUnLocodePage.selectAndContinue("No")
 
       And("I select United Kingdom on the In which country is the place of loading? page")
-      andIselectOnTheInWhichCountryIsThePlaceOfLoadingPage("United Kingdom")
+      PlaceOfLoadingCountryPage.selectAndContinue("United Kingdom")
 
       And("I enter London on the Where in United Kingdom is the place of loading? page")
-      andIenterOnTheWhereInXIsThePlaceOfLoadingPage("London", "United Kingdom")
+      PlaceOfLoadingLocationPage.enterAndContinue("London", "United Kingdom")
 
       And("I submit on the Check your answers section Places of loading and unloading page")
       CYAPage.submitAnswers("Places of loading and unloading")
@@ -983,7 +1002,7 @@ class DepartureEndToEndGBP6Spec extends BaseSpec with GivenWhenThen {
       DocumentReferenceNumberPage.enterReferenceNumber("1234")
 
       And("I click radio option No on the Do you want to add any additional information for this document? page")
-      andIclickRadioOptionXOnTheDoYouWantToAddAnyAdditionalInformationForThisDocumentPage("No")
+      AddAdditionalInformationPage.selectAndContinue("No")
 
       And("I submit on the Check your answers section Documents page")
       CYAPage.submitAnswers("Documents")
