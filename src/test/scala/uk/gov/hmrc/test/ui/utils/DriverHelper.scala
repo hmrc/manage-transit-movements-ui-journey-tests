@@ -41,18 +41,11 @@ trait DriverHelper extends Driver {
   def jse(implicit driver: WebDriver): JavascriptExecutor =
     driver.asInstanceOf[JavascriptExecutor]
 
-  def bringIntoView(by: By, action: WebElement => Unit)(implicit driver: WebDriver): Unit =
-    new FluentWait[WebDriver](driver)
-      .withTimeout(Duration.ofSeconds(TestConfiguration.timeout))
-      .pollingEvery(Duration.ofMillis(TestConfiguration.pollDelay))
-      .ignoring(classOf[NoSuchElementException])
-      .ignoring(classOf[StaleElementReferenceException])
-      .until { currentDriver =>
-        val element = currentDriver.findElement(by)
-        jse.executeScript("arguments[0].scrollIntoView()", element)
-        action(element)
-        true
-      }
+  def bringIntoView(by: By, action: WebElement => Unit)(implicit driver: WebDriver): Unit = {
+    val element = find(by)
+    jse.executeScript("arguments[0].scrollIntoView()", element)
+    action(element)
+  }
 
   def find(by: By)(implicit driver: WebDriver): WebElement =
     fluentWait.until(ExpectedConditions.presenceOfElementLocated(by))

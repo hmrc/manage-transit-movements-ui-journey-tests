@@ -29,8 +29,4 @@ object AdditionalReferenceAddAnotherPage extends YesNoPage {
       .select(answer)
       .submitPage()
 
-  def followLink(sectionLink: String, numberOfReferences: String): Unit =
-    loadPage(numberOfReferences)
-      .clickByPartialLinkText(sectionLink)
-
 }

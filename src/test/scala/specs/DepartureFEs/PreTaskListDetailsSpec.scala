@@ -138,7 +138,9 @@ class PreTaskListDetailsSpec extends BaseSpec with GivenWhenThen {
       And("I enter 1234567 on the What is the TIR carnet reference? page")
       TIRCarnetPage.enterAndContinue("1234567")
 
-      And("I choose radio option Exit summary declaration (EXS) on the Which type of safety and security details do you want to add? page")
+      And(
+        "I choose radio option Exit summary declaration (EXS) on the Which type of safety and security details do you want to add? page"
+      )
       SecurityDetailsPage.selectAndContinue("Exit summary declaration (EXS)")
 
       And("I submit the Check your answers page")

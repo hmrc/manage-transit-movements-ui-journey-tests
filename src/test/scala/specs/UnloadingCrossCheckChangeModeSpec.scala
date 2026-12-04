@@ -79,7 +79,9 @@ class UnloadingCrossCheckChangeModeSpec extends BaseSpec with GivenWhenThen with
     And("I choose radio option No on the Are any of the seals broken? page")
     andIchooseRadioOptionXOnTheAreAnyOfTheSealsBrokenPage("No")
 
-    And("I choose radio option No on the Were there any discrepancies between the transit movement and unloading permission? page")
+    And(
+      "I choose radio option No on the Were there any discrepancies between the transit movement and unloading permission? page"
+    )
     andIchooseRadioOptionXOnTheWereThereAnyDiscrepanciesBetweenTheTransitMovementAndUnloadingPermissionPage("Yes")
   }
 

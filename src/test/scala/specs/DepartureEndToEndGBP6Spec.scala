@@ -152,7 +152,9 @@ class DepartureEndToEndGBP6Spec extends BaseSpec with GivenWhenThen {
       And("I choose radio option T2 on the Which type of declaration do you want to create? page")
       DeclarationTypePage.selectAndContinue("T2")
 
-      And("I choose radio option Exit summary declaration (EXS) on the Which type of safety and security details do you want to add? page")
+      And(
+        "I choose radio option Exit summary declaration (EXS) on the Which type of safety and security details do you want to add? page"
+      )
       SecurityDetailsPage.selectAndContinue("Exit summary declaration (EXS)")
 
       And("I submit the Check your answers page")

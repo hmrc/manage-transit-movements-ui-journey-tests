@@ -29,8 +29,4 @@ object DocumentAddAnotherPage extends YesNoPage {
       .select(answer)
       .submitPage()
 
-  def followLink(sectionLink: String, numberOfDocuments: String): Unit =
-    loadPage(numberOfDocuments)
-      .clickByPartialLinkText(sectionLink)
-
 }

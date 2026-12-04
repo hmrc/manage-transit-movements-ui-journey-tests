@@ -119,7 +119,9 @@ class ItemDetailsSpec extends BaseSpec with GivenWhenThen {
       And("I enter This is a description, with a comma on the 'Enter a description of item 1' page")
       ItemDescriptionPage.enterDescription("This is a description, with a comma", "1")
 
-      And("I select (1) Transport equipment - GB123456789000 on the 'Which transport equipment are you using for this item?' page")
+      And(
+        "I select (1) Transport equipment - GB123456789000 on the 'Which transport equipment are you using for this item?' page"
+      )
       ItemTransportEquipmentPage.selectEquipment("(1) Transport equipment - GB123456789000")
 
       And("I choose radio option T2 on the 'Which type of declaration do you want to create for this item?' page")
@@ -354,7 +356,9 @@ class ItemDetailsSpec extends BaseSpec with GivenWhenThen {
       And("I enter This is a description on the 'Enter a description of item 1' page")
       ItemDescriptionPage.enterDescription("This is a description", "1")
 
-      And("I select (1) Transport equipment - GB123456789000 on the 'Which transport equipment are you using for this item?' page")
+      And(
+        "I select (1) Transport equipment - GB123456789000 on the 'Which transport equipment are you using for this item?' page"
+      )
       ItemTransportEquipmentPage.selectEquipment("(1) Transport equipment - GB123456789000")
 
       And("I select United Kingdom on the 'What is the item’s country of dispatch?' page")

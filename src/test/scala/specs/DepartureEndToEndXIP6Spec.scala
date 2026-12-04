@@ -145,7 +145,9 @@ class DepartureEndToEndXIP6Spec extends BaseSpec with GivenWhenThen {
       And("I enter 1234567 on the What is the TIR carnet reference? page")
       TIRCarnetPage.enterAndContinue("1234567")
 
-      And("I choose radio option Exit summary declaration (EXS) on the Which type of safety and security details do you want to add? page")
+      And(
+        "I choose radio option Exit summary declaration (EXS) on the Which type of safety and security details do you want to add? page"
+      )
       SecurityDetailsPage.selectAndContinue("Exit summary declaration (EXS)")
 
       And("I submit the Check your answers page")
@@ -231,7 +233,9 @@ class DepartureEndToEndXIP6Spec extends BaseSpec with GivenWhenThen {
       And("I choose radio option Designated location on the Which type of location is it? page")
       LocationOfGoodsTypePage.selectAndContinue("Designated location")
 
-      And("I choose radio option Customs office identifier on the How do you want to identify the location of goods? page")
+      And(
+        "I choose radio option Customs office identifier on the How do you want to identify the location of goods? page"
+      )
       LocationOfGoodsIdentificationPage.selectAndContinue("Customs office identifier")
 
       And("I select XI on the departure location of goods customs office identification page")

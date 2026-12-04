@@ -46,10 +46,3 @@ object ApiHelper extends HttpClient with FileHelper with DriverHelper {
     }
   }
 }
-
-object World {
-  var bearerToken: String = ""
-  var sessionId: String   = ""
-  var arrivalId: String   = ""
-  var departureId: String = ""
-}

@@ -25,8 +25,4 @@ object PresentationNotificationAddAnotherSealPage extends YesNoPage {
     case _                  => throw InvalidTitleArgsException("Expected one argument")
   }
 
-  def followLink(sectionLink: String, numberOfSeals: String): Unit =
-    loadPage(numberOfSeals)
-      .clickByPartialLinkText(sectionLink)
-
 }

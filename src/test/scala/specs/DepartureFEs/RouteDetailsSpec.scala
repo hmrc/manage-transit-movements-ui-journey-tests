@@ -260,7 +260,9 @@ class RouteDetailsSpec extends BaseSpec with GivenWhenThen {
       And("I enter 1234567890 on the 'What is the authorisation number for the location of goods?' page")
       LocationOfGoodsAuthorisationNumberPage.enterAndContinue("1234567890")
 
-      And("I choose radio option Yes on the 'Do you want to add an additional identifier for the location of goods?' page")
+      And(
+        "I choose radio option Yes on the 'Do you want to add an additional identifier for the location of goods?' page"
+      )
       LocationOfGoodsAddIdentificationPage.selectAndContinue("Yes")
 
       And("I enter x9x9 on the 'What is the additional identifier for the location of goods?' page")

@@ -24,8 +24,4 @@ object PresentationNotificationActiveMeansOfBorderAddAnotherBorderMeansOfTranspo
     case _        => String.format("You have added %s border means of transport", args: _*)
   }
 
-  def followLink(sectionLink: String, numberOfBorderMeans: String): Unit =
-    loadPage(numberOfBorderMeans)
-      .clickByPartialLinkText(sectionLink)
-
 }

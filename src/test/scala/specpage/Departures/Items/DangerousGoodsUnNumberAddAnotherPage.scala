@@ -30,8 +30,4 @@ object DangerousGoodsUnNumberAddAnotherPage extends YesNoPage {
       .select(answer)
       .submitPage()
 
-  def followLink(sectionLink: String, numberOfUnNumbers: String): Unit =
-    loadPage(numberOfUnNumbers)
-      .clickByPartialLinkText(sectionLink)
-
 }

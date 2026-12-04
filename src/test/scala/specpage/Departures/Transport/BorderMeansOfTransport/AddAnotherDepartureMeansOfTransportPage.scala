@@ -30,8 +30,4 @@ object AddAnotherDepartureMeansOfTransportPage extends YesNoPage {
       .select(answer)
       .submitPage()
 
-  def followLink(sectionLink: String, numberOfDepartureMeans: String): Unit =
-    loadPage(numberOfDepartureMeans)
-      .clickByPartialLinkText(sectionLink)
-
 }

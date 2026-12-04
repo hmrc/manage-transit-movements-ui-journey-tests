@@ -30,8 +30,4 @@ object ItemsAddAnotherPage extends YesNoPage {
       .select(answer)
       .submitPage()
 
-  def followLink(sectionLink: String, numberOfItems: String): Unit =
-    loadPage(numberOfItems)
-      .clickByPartialLinkText(sectionLink)
-
 }

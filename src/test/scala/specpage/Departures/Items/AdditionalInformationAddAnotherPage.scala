@@ -29,8 +29,4 @@ object AdditionalInformationAddAnotherPage extends YesNoPage {
       .select(answer)
       .submitPage()
 
-  def followLink(sectionLink: String, numberOfAdditionalInfo: String): Unit =
-    loadPage(numberOfAdditionalInfo)
-      .clickByPartialLinkText(sectionLink)
-
 }
