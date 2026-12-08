@@ -48,6 +48,7 @@ package specs.DepartureFEs
  * limitations under the License.
  */
 
+import specpage.Departures.DeclarationSummary.DeclarationSummaryPage
 import specpage.CommonPages.AuthorityWizardPage
 import specpage.ManageTransitMovementsPage
 import uk.gov.hmrc.test.ui.utils.CacheHelper
@@ -68,7 +69,6 @@ import specpage.Departures.Guarantee.OtherGuarantee8ReferencePage
 import specpage.Departures.Guarantee.WantToAddReferenceForGuaranteePage
 import specs.BaseSpec
 import org.scalatest.GivenWhenThen
-import specsteps.TaskListStepDefSteps.*
 
 class GuaranteeDetailsSpec extends BaseSpec with GivenWhenThen {
 
@@ -95,10 +95,10 @@ class GuaranteeDetailsSpec extends BaseSpec with GivenWhenThen {
       ManagedFEDraftDepartureDelcarationsPage.followDraftLink("1234567890GDGB")
 
       Then("I should be on the Declaration summary page")
-      thenIshouldbeOnTheDeclarationSummaryPage()
+      DeclarationSummaryPage.loadPage()
 
       And("I click the Add guarantee details link on the Declaration summary page")
-      thenIclickTheLinkOnTheDeclarationSummaryPage("Add guarantee details")
+      DeclarationSummaryPage.openSection("Add guarantee details")
 
       And("I choose radio option (A) Guarantee waiver by agreement on the Which type of guarantee is it? page")
       GuaranteeTypePage.selectGuaranteeType("(A) Guarantee waiver by agreement")
@@ -161,8 +161,8 @@ class GuaranteeDetailsSpec extends BaseSpec with GivenWhenThen {
       AddAnotherGuaranteePage.followLink("Remove", "6")
       ConfirmRemoveGuaranteePage.confirmRemoval("Yes")
       AddAnotherGuaranteePage.answerAddAnother("No", "5")
-      thenIshouldbeOnTheDeclarationSummaryPage()
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Completed", "guarantee details")
+      DeclarationSummaryPage.loadPage()
+      DeclarationSummaryPage.checkStatus("guarantee details", "Completed")
       CommonPage.signOut()
 
     }
@@ -182,19 +182,19 @@ class GuaranteeDetailsSpec extends BaseSpec with GivenWhenThen {
       ManagedFEDraftDepartureDelcarationsPage.followDraftLink("1234567890GDXI")
 
       Then("I should be on the Declaration summary page")
-      thenIshouldbeOnTheDeclarationSummaryPage()
+      DeclarationSummaryPage.loadPage()
 
       And("I click the Add guarantee details link on the Declaration summary page")
-      thenIclickTheLinkOnTheDeclarationSummaryPage("Add guarantee details")
+      DeclarationSummaryPage.openSection("Add guarantee details")
 
       Then("I click the Continue button on the 'Guarantee added for TIR declaration' page")
       GuaranteeBForTIRDeclarationPage.continueToNextPage()
 
       Then("I should be on the 'Declaration summary' page")
-      thenIshouldbeOnTheDeclarationSummaryPage()
+      DeclarationSummaryPage.loadPage()
 
       And("I should see Completed status for guarantee details on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Completed", "guarantee details")
+      DeclarationSummaryPage.checkStatus("guarantee details", "Completed")
 
       And("I sign out")
       CommonPage.signOut()

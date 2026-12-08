@@ -32,6 +32,28 @@ package specs
  * limitations under the License.
  */
 
+import specpage.UnloadingFEAnythingReportPage
+import specpage.UnloadingFECheckGoodsAndNoteDiscrepanciesPage
+import specpage.UnloadingFEConsignmentCrossCheckPage
+import specpage.UnloadingFEDifferencesPage
+import specpage.UnloadingFEDownloadUnloadingPermissionsPage
+import specpage.UnloadingFEEnterAllSealsIdentificationNumbersPage
+import specpage.UnloadingFEEnterCommentsPage
+import specpage.UnloadingFEEnterOriginalSealsIdentificationCommentPage
+import specpage.UnloadingFEFullyOrPartiallyUnloadedPage
+import specpage.UnloadingFEGoodsTooLargeToFitIntoContainerPage
+import specpage.UnloadingFEGoodsUnloadedDatePage
+import specpage.UnloadingFEHaveSealsBeenReplacedByCustomsPage
+import specpage.UnloadingFEHouseConsignmentPage
+import specpage.UnloadingFEIsRevisedProcedureConditionPage
+import specpage.UnloadingFEIsRevisedUnloadingProcedurePage
+import specpage.UnloadingFEOtherThingsReportPage
+import specpage.UnloadingFERevisedUnloadingProcedurePage
+import specpage.UnloadingFESealNumbersReadablePage
+import specpage.UnloadingFESealsBrokenPage
+import specpage.UnloadingFETakeAPhotographOfSealPage
+import specpage.UnloadingFEUnloadAndNoteDiscrepanciesPage
+import specpage.UnloadingFEUnloadingConfirmationPage
 import specpage.CommonPages.AuthorityWizardPage
 import specpage.ManageTransitMovementsPage
 import uk.gov.hmrc.test.ui.utils.ApiHelper
@@ -40,7 +62,6 @@ import specpage.CommonPages.CommonPage
 import specpage.Departures.PreTaskList.GenericCYAPage
 import specpage.ManagedFEArrivalNotificationsPage
 import specpage.ManagedFEReviewUnloadingRemarksErrorsPage
-import specsteps.UnloadingStepDefSteps.*
 import org.scalatest.GivenWhenThen
 
 class UnloadingSpec extends BaseSpec with GivenWhenThen {
@@ -64,25 +85,25 @@ class UnloadingSpec extends BaseSpec with GivenWhenThen {
       ManagedFEArrivalNotificationsPage.openArrival("Make unloading remarks", "25GB000246TK0E6WJ1")
 
       And("I choose radio option Yes on the Do you want to use the revised unloading procedure? page")
-      andIchooseRadioOptionXOnTheDoYouWantToUseTheRevisedUnloadingProcedurePage("Yes")
+      UnloadingFEIsRevisedUnloadingProcedurePage.selectAndContinue("Yes")
 
       And("I choose radio option Yes on the Conditions for using the revised unloading procedure page")
-      andIchooseRadioOptionXOnTheConditionsForUsingTheRevisedUnloadingProcedurePage("Yes")
+      UnloadingFEIsRevisedProcedureConditionPage.selectAndContinue("Yes")
 
       And("I choose radio option No on the Are the goods too large to fit into a container? page")
-      andIchooseRadioOptionXOnTheAreTheGoodsTooLargeToFitIntoAContainerPage("No")
+      UnloadingFEGoodsTooLargeToFitIntoContainerPage.selectAndContinue("No")
 
       Then("I click the Continue button on the Download the unloading permission page")
-      andIclickTheContinueButtonOnTheDownloadTheUnloadingPermissionPage()
+      UnloadingFEDownloadUnloadingPermissionsPage.continueToNextPage()
 
       And("I click the Continue button on the Take a photograph of the external seal before it is broken page")
-      andIclickTheContinueButtonOnTheTakeAPhotographOfTheExternalSealBeforeItIsBrokenPage()
+      UnloadingFETakeAPhotographOfSealPage.continueToNextPage()
 
       And("I choose radio option No on the Has the external seal been replaced by a customs authority? page")
-      andIchooseRadioOptionXOnTheHasTheExternalSealBeenReplacedByACustomsAuthorityPage("No")
+      UnloadingFEHaveSealsBeenReplacedByCustomsPage.selectAndContinue("No")
 
       And("I enter Seal1 on the What is the identification number for the external seal? page")
-      andIenterOnTheWhatIsTheIdentificationNumberForTheExternalSealPage("Seal1")
+      UnloadingFEEnterOriginalSealsIdentificationCommentPage.enterAndContinue("Seal1")
 
       And(
         "I click the Change link for Has the external seal been replaced by a customs authority? on the Unloading Check your answers page"
@@ -90,16 +111,16 @@ class UnloadingSpec extends BaseSpec with GivenWhenThen {
       CYAPage.clickChangeLink("Has the external seal been replaced by a customs authority?")
 
       And("I choose radio option Yes on the Has the external seal been replaced by a customs authority? page")
-      andIchooseRadioOptionXOnTheHasTheExternalSealBeenReplacedByACustomsAuthorityPage("Yes")
+      UnloadingFEHaveSealsBeenReplacedByCustomsPage.selectAndContinue("Yes")
 
       And("I enter NewSeal1 on the What is the identification number for the replacement external seal? page")
-      andIenterOnTheWhatIsTheIdentificationNumberForTheReplacementExternalSealPage("NewSeal1")
+      UnloadingFEEnterAllSealsIdentificationNumbersPage.enterAndContinue("NewSeal1")
 
       And("I submit the Check your answers page")
       GenericCYAPage.submitAnswers()
 
       And("I should be on the Unloading remarks sent page")
-      thenIshouldbeOnTheUnloadingRemarksSentPage()
+      UnloadingFEUnloadingConfirmationPage.loadPage()
 
     }
 
@@ -120,47 +141,47 @@ class UnloadingSpec extends BaseSpec with GivenWhenThen {
       ManagedFEArrivalNotificationsPage.openArrival("Make unloading remarks", "25GB000246TK0E6WJ1")
 
       And("I choose radio option Yes on the Do you want to use the revised unloading procedure? page")
-      andIchooseRadioOptionXOnTheDoYouWantToUseTheRevisedUnloadingProcedurePage("Yes")
+      UnloadingFEIsRevisedUnloadingProcedurePage.selectAndContinue("Yes")
 
       And("I choose radio option Yes on the Conditions for using the revised unloading procedure page")
-      andIchooseRadioOptionXOnTheConditionsForUsingTheRevisedUnloadingProcedurePage("Yes")
+      UnloadingFEIsRevisedProcedureConditionPage.selectAndContinue("Yes")
 
       And("I choose radio option Yes on the Are the goods too large to fit into a container? page")
-      andIchooseRadioOptionXOnTheAreTheGoodsTooLargeToFitIntoAContainerPage("Yes")
+      UnloadingFEGoodsTooLargeToFitIntoContainerPage.selectAndContinue("Yes")
 
       Then("I click the Continue button on the Check the goods and note any discrepancies page")
-      andIclickTheContinueButtonOnTheCheckTheGoodsAndNoteAnyDiscrepanciesPage()
+      UnloadingFECheckGoodsAndNoteDiscrepanciesPage.continueToNextPage()
 
       And(
         "I choose radio option Yes on the Were there any discrepancies between the transit movement and unloading permission? page"
       )
-      andIchooseRadioOptionXOnTheWereThereAnyDiscrepanciesBetweenTheTransitMovementAndUnloadingPermissionPage("Yes")
+      UnloadingFEDifferencesPage.selectAndContinue("Yes")
 
       Then("I click the Continue button on the You cannot use the revised unloading procedure page")
-      andIclickTheContinueButtonOnTheYouCannotUseTheRevisedUnloadingProcedurePage()
+      UnloadingFERevisedUnloadingProcedurePage.continueToNextPage()
 
       And("I choose radio option Yes on the Are all the seal identification numbers or marks readable? page")
-      andIchooseRadioOptionXOnTheAreAllTheSealIdentificationNumbersOrMarksReadablePage("Yes")
+      UnloadingFESealNumbersReadablePage.selectAndContinue("Yes")
 
       And("I choose radio option No on the Are any of the seals broken? page")
-      andIchooseRadioOptionXOnTheAreAnyOfTheSealsBrokenPage("No")
+      UnloadingFESealsBrokenPage.selectAndContinue("No")
 
       And(
         "I click the Continue button on the Enter the discrepancies between the transit movement and unloading permission page"
       )
-      andIclickTheContinueButtonOnTheEnterTheDiscrepanciesBetweenTheTransitMovementAndUnloadingPermissionPage()
+      UnloadingFEConsignmentCrossCheckPage.continueToNextPage()
 
       And("I enter remarks on the Enter your comments page")
-      andIenterXOnTheEnterYourCommentsPage("remarks")
+      UnloadingFEEnterCommentsPage.enterAndContinue("remarks")
 
       And("I choose radio option No on the Do you have anything else to report? page")
-      andIchooseRadioOptionXOnTheDoYouHaveAnythingElseToReportPage("No")
+      UnloadingFEAnythingReportPage.selectAndContinue("No")
 
       And("I submit the Check your answers page")
       GenericCYAPage.submitAnswers()
 
       And("I should be on the Unloading remarks sent page")
-      thenIshouldbeOnTheUnloadingRemarksSentPage()
+      UnloadingFEUnloadingConfirmationPage.loadPage()
 
     }
 
@@ -183,60 +204,58 @@ class UnloadingSpec extends BaseSpec with GivenWhenThen {
       ManagedFEArrivalNotificationsPage.openArrival("Make unloading remarks", "25GB000246TK0E6WJ1")
 
       And("I choose radio option Yes on the Do you want to use the revised unloading procedure? page")
-      andIchooseRadioOptionXOnTheDoYouWantToUseTheRevisedUnloadingProcedurePage("Yes")
+      UnloadingFEIsRevisedUnloadingProcedurePage.selectAndContinue("Yes")
 
       And("I choose radio option No on the Conditions for using the revised unloading procedure page")
-      andIchooseRadioOptionXOnTheConditionsForUsingTheRevisedUnloadingProcedurePage("No")
+      UnloadingFEIsRevisedProcedureConditionPage.selectAndContinue("No")
 
       And("I click the Continue button on the You cannot use the revised unloading procedure page")
-      andIclickTheContinueButtonOnTheYouCannotUseTheRevisedUnloadingProcedurePage()
+      UnloadingFERevisedUnloadingProcedurePage.continueToNextPage()
 
       Then("I click the Continue button on the Unload the goods and note any discrepancies page")
-      andIclickTheContinueButtonOnTheUnloadTheGoodsAndNoteAnyDiscrepanciesPage()
+      UnloadingFEUnloadAndNoteDiscrepanciesPage.continueToNextPage()
 
       And("I choose radio option fully on the Have you fully or partially unloaded the goods? page")
-      andIchooseRadioOptionXOnTheHaveYouFullyOrPartiallyUnloadedTheGoodsPage("fully")
+      UnloadingFEFullyOrPartiallyUnloadedPage.selectAndContinue("fully")
 
       And("I fill in the date on the When were the goods unloaded? page")
-      andIfillInTheDateOnTheWhenWereTheGoodsUnloadedPage()
+      UnloadingFEGoodsUnloadedDatePage.enterDate()
 
       And("I choose radio option Yes on the Are all the seal identification numbers or marks readable? page")
-      andIchooseRadioOptionXOnTheAreAllTheSealIdentificationNumbersOrMarksReadablePage("Yes")
+      UnloadingFESealNumbersReadablePage.selectAndContinue("Yes")
 
       And("I choose radio option No on the Are any of the seals broken? page")
-      andIchooseRadioOptionXOnTheAreAnyOfTheSealsBrokenPage("No")
+      UnloadingFESealsBrokenPage.selectAndContinue("No")
 
       And(
         "I choose radio option Yes on the Were there any discrepancies between the transit movement and unloading permission? page"
       )
-      andIchooseRadioOptionXOnTheWereThereAnyDiscrepanciesBetweenTheTransitMovementAndUnloadingPermissionPage("Yes")
+      UnloadingFEDifferencesPage.selectAndContinue("Yes")
 
       And(
         "I click the More details link for house consignment 1 on the Enter the discrepancies between the transit movement and unloading permission page"
       )
-      givenIclickTheMoreDetailsLinkForHouseConsignmentOnTheEnterTheDiscrepanciesBetweenTheTransitMovementAndUnloadingPermissionPage(
-        "1"
-      )
+      UnloadingFEConsignmentCrossCheckPage.openHouseConsignment("1")
 
       And("I click the Back to summary button on the House consignment 1 page")
-      givenIclickTheBackToSummaryButtonOnTheHouseConsignmentXPage("1")
+      UnloadingFEHouseConsignmentPage.continueToNextPage("1")
 
       And(
         "I click the Continue button on the Enter the discrepancies between the transit movement and unloading permission page"
       )
-      andIclickTheContinueButtonOnTheEnterTheDiscrepanciesBetweenTheTransitMovementAndUnloadingPermissionPage()
+      UnloadingFEConsignmentCrossCheckPage.continueToNextPage()
 
       And("I enter remarks on the Enter your comments page")
-      andIenterXOnTheEnterYourCommentsPage("remarks")
+      UnloadingFEEnterCommentsPage.enterAndContinue("remarks")
 
       And("I choose radio option No on the Do you have anything else to report? page")
-      andIchooseRadioOptionXOnTheDoYouHaveAnythingElseToReportPage("No")
+      UnloadingFEAnythingReportPage.selectAndContinue("No")
 
       And("I submit the Check your answers page")
       GenericCYAPage.submitAnswers()
 
       And("I should be on the Unloading remarks sent page")
-      thenIshouldbeOnTheUnloadingRemarksSentPage()
+      UnloadingFEUnloadingConfirmationPage.loadPage()
 
       And("I sign out")
       CommonPage.signOut()
@@ -275,21 +294,21 @@ class UnloadingSpec extends BaseSpec with GivenWhenThen {
       ManagedFEReviewUnloadingRemarksErrorsPage.makeUnloadingRemarks()
 
       And("I choose radio option Yes on the Do you want to use the revised unloading procedure? page")
-      andIchooseRadioOptionXOnTheDoYouWantToUseTheRevisedUnloadingProcedurePage("Yes")
+      UnloadingFEIsRevisedUnloadingProcedurePage.selectAndContinue("Yes")
 
       And("I choose radio option Yes on the Conditions for using the revised unloading procedure page")
-      andIchooseRadioOptionXOnTheConditionsForUsingTheRevisedUnloadingProcedurePage("Yes")
+      UnloadingFEIsRevisedProcedureConditionPage.selectAndContinue("Yes")
 
       And("I choose radio option Yes on the Are the goods too large to fit into a container? page")
-      andIchooseRadioOptionXOnTheAreTheGoodsTooLargeToFitIntoAContainerPage("Yes")
+      UnloadingFEGoodsTooLargeToFitIntoContainerPage.selectAndContinue("Yes")
 
       Then("I click the Continue button on the Check the goods and note any discrepancies page")
-      andIclickTheContinueButtonOnTheCheckTheGoodsAndNoteAnyDiscrepanciesPage()
+      UnloadingFECheckGoodsAndNoteDiscrepanciesPage.continueToNextPage()
 
       And(
         "I choose radio option No on the Were there any discrepancies between the transit movement and unloading permission? page"
       )
-      andIchooseRadioOptionXOnTheWereThereAnyDiscrepanciesBetweenTheTransitMovementAndUnloadingPermissionPage("No")
+      UnloadingFEDifferencesPage.selectAndContinue("No")
 
       And(
         "I click the Change link for Were there any discrepancies between the transit and unloading permission? on the Unloading Check your answers page"
@@ -299,33 +318,33 @@ class UnloadingSpec extends BaseSpec with GivenWhenThen {
       And(
         "I choose radio option Yes on the Were there any discrepancies between the transit movement and unloading permission? page"
       )
-      andIchooseRadioOptionXOnTheWereThereAnyDiscrepanciesBetweenTheTransitMovementAndUnloadingPermissionPage("Yes")
+      UnloadingFEDifferencesPage.selectAndContinue("Yes")
 
       Then("I click the Continue button on the You cannot use the revised unloading procedure page")
-      andIclickTheContinueButtonOnTheYouCannotUseTheRevisedUnloadingProcedurePage()
+      UnloadingFERevisedUnloadingProcedurePage.continueToNextPage()
 
       And("I choose radio option Yes on the Are all the seal identification numbers or marks readable? page")
-      andIchooseRadioOptionXOnTheAreAllTheSealIdentificationNumbersOrMarksReadablePage("Yes")
+      UnloadingFESealNumbersReadablePage.selectAndContinue("Yes")
 
       And("I choose radio option No on the Are any of the seals broken? page")
-      andIchooseRadioOptionXOnTheAreAnyOfTheSealsBrokenPage("No")
+      UnloadingFESealsBrokenPage.selectAndContinue("No")
 
       And(
         "I click the Continue button on the Enter the discrepancies between the transit movement and unloading permission page"
       )
-      andIclickTheContinueButtonOnTheEnterTheDiscrepanciesBetweenTheTransitMovementAndUnloadingPermissionPage()
+      UnloadingFEConsignmentCrossCheckPage.continueToNextPage()
 
       And("I enter remarks on the Enter your comments page")
-      andIenterXOnTheEnterYourCommentsPage("remarks")
+      UnloadingFEEnterCommentsPage.enterAndContinue("remarks")
 
       And("I choose radio option No on the Do you have anything else to report? page")
-      andIchooseRadioOptionXOnTheDoYouHaveAnythingElseToReportPage("No")
+      UnloadingFEAnythingReportPage.selectAndContinue("No")
 
       And("I submit the Check your answers page")
       GenericCYAPage.submitAnswers()
 
       And("I should be on the Unloading remarks sent page")
-      thenIshouldbeOnTheUnloadingRemarksSentPage()
+      UnloadingFEUnloadingConfirmationPage.loadPage()
 
       And("I sign out")
       CommonPage.signOut()
@@ -349,39 +368,39 @@ class UnloadingSpec extends BaseSpec with GivenWhenThen {
       ManagedFEArrivalNotificationsPage.openArrival("Make unloading remarks", "25GB000246TK0E6WJ1")
 
       And("I choose radio option No on the Do you want to use the revised unloading procedure? page")
-      andIchooseRadioOptionXOnTheDoYouWantToUseTheRevisedUnloadingProcedurePage("No")
+      UnloadingFEIsRevisedUnloadingProcedurePage.selectAndContinue("No")
 
       Then("I click the Continue button on the Unload the goods and note any discrepancies page")
-      andIclickTheContinueButtonOnTheUnloadTheGoodsAndNoteAnyDiscrepanciesPage()
+      UnloadingFEUnloadAndNoteDiscrepanciesPage.continueToNextPage()
 
       And("I choose radio option fully on the Have you fully or partially unloaded the goods? page")
-      andIchooseRadioOptionXOnTheHaveYouFullyOrPartiallyUnloadedTheGoodsPage("fully")
+      UnloadingFEFullyOrPartiallyUnloadedPage.selectAndContinue("fully")
 
       And("I fill in the date on the When were the goods unloaded? page")
-      andIfillInTheDateOnTheWhenWereTheGoodsUnloadedPage()
+      UnloadingFEGoodsUnloadedDatePage.enterDate()
 
       And("I choose radio option Yes on the Are all the seal identification numbers or marks readable? page")
-      andIchooseRadioOptionXOnTheAreAllTheSealIdentificationNumbersOrMarksReadablePage("Yes")
+      UnloadingFESealNumbersReadablePage.selectAndContinue("Yes")
 
       And("I choose radio option No on the Are any of the seals broken? page")
-      andIchooseRadioOptionXOnTheAreAnyOfTheSealsBrokenPage("No")
+      UnloadingFESealsBrokenPage.selectAndContinue("No")
 
       And(
         "I choose radio option No on the Were there any discrepancies between the transit movement and unloading permission? page"
       )
-      andIchooseRadioOptionXOnTheWereThereAnyDiscrepanciesBetweenTheTransitMovementAndUnloadingPermissionPage("No")
+      UnloadingFEDifferencesPage.selectAndContinue("No")
 
       And("I choose radio option Yes on the Do you have anything else to report? page")
-      andIchooseRadioOptionXOnTheDoYouHaveAnythingElseToReportPage("Yes")
+      UnloadingFEAnythingReportPage.selectAndContinue("Yes")
 
       And("I enter example comment here on the What do you want to report? page")
-      andIenterOnTheWhatDoYouWantToReportPage("example comment")
+      UnloadingFEOtherThingsReportPage.enterAndContinue("example comment")
 
       And("I submit the Check your answers page")
       GenericCYAPage.submitAnswers()
 
       And("I should be on the Unloading remarks sent page")
-      thenIshouldbeOnTheUnloadingRemarksSentPage()
+      UnloadingFEUnloadingConfirmationPage.loadPage()
 
       And("I sign out")
       CommonPage.signOut()
@@ -405,39 +424,39 @@ class UnloadingSpec extends BaseSpec with GivenWhenThen {
       ManagedFEArrivalNotificationsPage.openArrival("Make unloading remarks", "25GB000246TK0E6WJ1")
 
       And("I choose radio option No on the Do you want to use the revised unloading procedure? page")
-      andIchooseRadioOptionXOnTheDoYouWantToUseTheRevisedUnloadingProcedurePage("No")
+      UnloadingFEIsRevisedUnloadingProcedurePage.selectAndContinue("No")
 
       Then("I click the Continue button on the Unload the goods and note any discrepancies page")
-      andIclickTheContinueButtonOnTheUnloadTheGoodsAndNoteAnyDiscrepanciesPage()
+      UnloadingFEUnloadAndNoteDiscrepanciesPage.continueToNextPage()
 
       And("I choose radio option fully on the Have you fully or partially unloaded the goods? page")
-      andIchooseRadioOptionXOnTheHaveYouFullyOrPartiallyUnloadedTheGoodsPage("fully")
+      UnloadingFEFullyOrPartiallyUnloadedPage.selectAndContinue("fully")
 
       And("I fill in the date on the When were the goods unloaded? page")
-      andIfillInTheDateOnTheWhenWereTheGoodsUnloadedPage()
+      UnloadingFEGoodsUnloadedDatePage.enterDate()
 
       And("I choose radio option No on the Are all the seal identification numbers or marks readable? page")
-      andIchooseRadioOptionXOnTheAreAllTheSealIdentificationNumbersOrMarksReadablePage("No")
+      UnloadingFESealNumbersReadablePage.selectAndContinue("No")
 
       And("I choose radio option No on the Are any of the seals broken? page")
-      andIchooseRadioOptionXOnTheAreAnyOfTheSealsBrokenPage("No")
+      UnloadingFESealsBrokenPage.selectAndContinue("No")
 
       And(
         "I click the Continue button on the Enter the discrepancies between the transit movement and unloading permission page"
       )
-      andIclickTheContinueButtonOnTheEnterTheDiscrepanciesBetweenTheTransitMovementAndUnloadingPermissionPage()
+      UnloadingFEConsignmentCrossCheckPage.continueToNextPage()
 
       And("I enter remarks on the Enter your comments page")
-      andIenterXOnTheEnterYourCommentsPage("remarks")
+      UnloadingFEEnterCommentsPage.enterAndContinue("remarks")
 
       And("I choose radio option No on the Do you have anything else to report? page")
-      andIchooseRadioOptionXOnTheDoYouHaveAnythingElseToReportPage("No")
+      UnloadingFEAnythingReportPage.selectAndContinue("No")
 
       And("I submit the Check your answers page")
       GenericCYAPage.submitAnswers()
 
       And("I should be on the Unloading remarks sent page")
-      thenIshouldbeOnTheUnloadingRemarksSentPage()
+      UnloadingFEUnloadingConfirmationPage.loadPage()
 
       And("I sign out")
       CommonPage.signOut()
@@ -461,30 +480,30 @@ class UnloadingSpec extends BaseSpec with GivenWhenThen {
       ManagedFEArrivalNotificationsPage.openArrival("Make unloading remarks", "25GB000246TK0E6WJ1")
 
       And("I choose radio option No on the Do you want to use the revised unloading procedure? page")
-      andIchooseRadioOptionXOnTheDoYouWantToUseTheRevisedUnloadingProcedurePage("No")
+      UnloadingFEIsRevisedUnloadingProcedurePage.selectAndContinue("No")
 
       Then("I click the Continue button on the Unload the goods and note any discrepancies page")
-      andIclickTheContinueButtonOnTheUnloadTheGoodsAndNoteAnyDiscrepanciesPage()
+      UnloadingFEUnloadAndNoteDiscrepanciesPage.continueToNextPage()
 
       And("I choose radio option fully on the Have you fully or partially unloaded the goods? page")
-      andIchooseRadioOptionXOnTheHaveYouFullyOrPartiallyUnloadedTheGoodsPage("fully")
+      UnloadingFEFullyOrPartiallyUnloadedPage.selectAndContinue("fully")
 
       And("I fill in the date on the When were the goods unloaded? page")
-      andIfillInTheDateOnTheWhenWereTheGoodsUnloadedPage()
+      UnloadingFEGoodsUnloadedDatePage.enterDate()
 
       And(
         "I choose radio option No on the Were there any discrepancies between the transit movement and unloading permission? page"
       )
-      andIchooseRadioOptionXOnTheWereThereAnyDiscrepanciesBetweenTheTransitMovementAndUnloadingPermissionPage("No")
+      UnloadingFEDifferencesPage.selectAndContinue("No")
 
       And("I choose radio option No on the Do you have anything else to report? page")
-      andIchooseRadioOptionXOnTheDoYouHaveAnythingElseToReportPage("No")
+      UnloadingFEAnythingReportPage.selectAndContinue("No")
 
       And("I submit the Check your answers page")
       GenericCYAPage.submitAnswers()
 
       And("I should be on the Unloading remarks sent page")
-      thenIshouldbeOnTheUnloadingRemarksSentPage()
+      UnloadingFEUnloadingConfirmationPage.loadPage()
 
       And("I sign out")
       CommonPage.signOut()

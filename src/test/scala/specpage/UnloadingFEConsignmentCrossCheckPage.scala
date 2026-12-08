@@ -124,4 +124,27 @@ object UnloadingFEConsignmentCrossCheckPage extends Page {
     clickById(value)
   }
 
+  def followSectionLink(changeLinkText: String, section: String, index: String): Unit =
+    loadPage()
+      .selectSection(section)
+      .selectSectionChild(section, index)
+      .clickLinkByIdBySection(changeLinkText)
+
+  def followSubsectionLink(changeLinkText: String, subSection: String, section: String, index: String): Unit =
+    loadPage()
+      .selectSection(section)
+      .selectSectionChild(section, index)
+      .selectSubSection(subSection)
+      .clickLinkByIdBySection(changeLinkText)
+
+  def openHouseConsignment(index: String): Unit =
+    loadPage()
+      .selectAction(index)
+
+  def openCountriesOfRouting(): Unit =
+    loadPage().selectAddRemoveCountriesOfRouting
+
+  def openHouseConsignments(): Unit =
+    loadPage().selectAddRemoveHouseConsignment
+
 }

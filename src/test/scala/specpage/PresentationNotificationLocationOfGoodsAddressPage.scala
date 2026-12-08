@@ -25,9 +25,4 @@ object PresentationNotificationLocationOfGoodsAddressPage extends AddressPage {
   override val addressLine2: String = "Hull"
   override val postalCode: String   = "H1 0AA"
 
-  def enterAddress(): Unit =
-    loadPage()
-      .fillInputs()
-      .submitPage()
-
 }

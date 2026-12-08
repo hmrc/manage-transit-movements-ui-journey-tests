@@ -32,6 +32,7 @@ package specs.DepartureFEs
  * limitations under the License.
  */
 
+import specpage.Departures.DeclarationSummary.DeclarationSummaryPage
 import specpage.CommonPages.AuthorityWizardPage
 import specpage.Departures.PreTaskList.AdditionalDeclarationTypePage
 import specpage.Departures.PreTaskList.DeclarationTypePage
@@ -44,7 +45,6 @@ import specpage.ManageTransitMovementsPage
 import specpage.CommonPages.CommonPage
 import specpage.Departures.PreTaskList.GenericCYAPage
 import org.scalatest.GivenWhenThen
-import specsteps.TaskListStepDefSteps.*
 import specs.BaseSpec
 
 class PreTaskListDetailsSpec extends BaseSpec with GivenWhenThen {
@@ -88,7 +88,7 @@ class PreTaskListDetailsSpec extends BaseSpec with GivenWhenThen {
       GenericCYAPage.submitAnswers()
 
       Then("I should be on the Declaration summary page")
-      thenIshouldbeOnTheDeclarationSummaryPage()
+      DeclarationSummaryPage.loadPage()
 
       And("I sign out")
       CommonPage.signOut()
@@ -115,7 +115,7 @@ class PreTaskListDetailsSpec extends BaseSpec with GivenWhenThen {
       GenericCYAPage.submitAnswers()
 
       Then("I should be on the Declaration summary page")
-      thenIshouldbeOnTheDeclarationSummaryPage()
+      DeclarationSummaryPage.loadPage()
 
       And("I sign out")
       CommonPage.signOut()
@@ -147,7 +147,7 @@ class PreTaskListDetailsSpec extends BaseSpec with GivenWhenThen {
       GenericCYAPage.submitAnswers()
 
       Then("I should be on the Declaration summary page")
-      thenIshouldbeOnTheDeclarationSummaryPage()
+      DeclarationSummaryPage.loadPage()
 
       And("I sign out")
       CommonPage.signOut()

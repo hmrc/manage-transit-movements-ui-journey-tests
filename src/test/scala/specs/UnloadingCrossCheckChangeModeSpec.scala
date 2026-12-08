@@ -32,12 +32,45 @@ package specs
  * limitations under the License.
  */
 
+import specpage.UnloadingFEChangeCUSCodePage
+import specpage.UnloadingFEChangeCommodityCodePage
+import specpage.UnloadingFEChangeGrossWeightPage
+import specpage.UnloadingFEChangeNetWeightPage
+import specpage.UnloadingFEChangeNomenclatureCodePage
+import specpage.UnloadingFEConsignmentCrossCheckPage
+import specpage.UnloadingFECountryForNewDepartureMeansOfTransportPage
+import specpage.UnloadingFEDifferencesPage
+import specpage.UnloadingFEDocumentsNewReferenceNumberPage
+import specpage.UnloadingFEFullyOrPartiallyUnloadedPage
+import specpage.UnloadingFEGoodsUnloadedDatePage
+import specpage.UnloadingFEHouseConsignmentItemPackagesTypeQuantityPage
+import specpage.UnloadingFEHouseConsignmentPage
+import specpage.UnloadingFEIdentificationForNewDepartureMeansOfTransportPage
+import specpage.UnloadingFEIdentificationNumberForNewDepartureMeansOfTransportPage
+import specpage.UnloadingFEIsRevisedUnloadingProcedurePage
+import specpage.UnloadingFEItemTypeForTransportEquipmentPage
+import specpage.UnloadingFENewAdditionalInformationPage
+import specpage.UnloadingFENewAdditionalReferenceNumberPage
+import specpage.UnloadingFENewAdditionalReferenceTypePage
+import specpage.UnloadingFENewContainerIdentificationNumberPage
+import specpage.UnloadingFENewDocumentTypePage
+import specpage.UnloadingFENewItemLevelAdditionalReferenceNumberPage
+import specpage.UnloadingFENewItemLevelAdditionalReferenceTypePage
+import specpage.UnloadingFENewItemLevelPackageShippingMarkPage
+import specpage.UnloadingFENewItemLevelPackageTypePage
+import specpage.UnloadingFENewSealIdentificationNumberPage
+import specpage.UnloadingFERemoveCommodityCodePage
+import specpage.UnloadingFERemoveGrossWeightsPage
+import specpage.UnloadingFERemoveNetWeightsPage
+import specpage.UnloadingFERemoveNomenclatureCodePage
+import specpage.UnloadingFESealNumbersReadablePage
+import specpage.UnloadingFESealsBrokenPage
+import specpage.UnloadingFEUnloadAndNoteDiscrepanciesPage
 import specpage.CommonPages.AuthorityWizardPage
 import specpage.ManageTransitMovementsPage
 import uk.gov.hmrc.test.ui.utils.ApiHelper
 import specpage.CommonPages.CommonPage
 import specpage.ManagedFEArrivalNotificationsPage
-import specsteps.UnloadingStepDefSteps.*
 import org.scalatest.{BeforeAndAfterEach, GivenWhenThen}
 
 class UnloadingCrossCheckChangeModeSpec extends BaseSpec with GivenWhenThen with BeforeAndAfterEach {
@@ -62,106 +95,128 @@ class UnloadingCrossCheckChangeModeSpec extends BaseSpec with GivenWhenThen with
     ManagedFEArrivalNotificationsPage.openArrival("Make unloading remarks", "25GB000246TK0E6WJ1")
 
     And("I choose radio option No on the Do you want to use the revised unloading procedure? page")
-    andIchooseRadioOptionXOnTheDoYouWantToUseTheRevisedUnloadingProcedurePage("No")
+    UnloadingFEIsRevisedUnloadingProcedurePage.selectAndContinue("No")
 
     Then("I click the Continue button on the Unload the goods and note any discrepancies page")
-    andIclickTheContinueButtonOnTheUnloadTheGoodsAndNoteAnyDiscrepanciesPage()
+    UnloadingFEUnloadAndNoteDiscrepanciesPage.continueToNextPage()
 
     And("I choose radio option fully on the Have you fully or partially unloaded the goods? page")
-    andIchooseRadioOptionXOnTheHaveYouFullyOrPartiallyUnloadedTheGoodsPage("fully")
+    UnloadingFEFullyOrPartiallyUnloadedPage.selectAndContinue("fully")
 
     And("I fill in the date on the When were the goods unloaded? page")
-    andIfillInTheDateOnTheWhenWereTheGoodsUnloadedPage()
+    UnloadingFEGoodsUnloadedDatePage.enterDate()
 
     And("I choose radio option Yes on the Are all the seal identification numbers or marks readable? page")
-    andIchooseRadioOptionXOnTheAreAllTheSealIdentificationNumbersOrMarksReadablePage("Yes")
+    UnloadingFESealNumbersReadablePage.selectAndContinue("Yes")
 
     And("I choose radio option No on the Are any of the seals broken? page")
-    andIchooseRadioOptionXOnTheAreAnyOfTheSealsBrokenPage("No")
+    UnloadingFESealsBrokenPage.selectAndContinue("No")
 
     And(
       "I choose radio option No on the Were there any discrepancies between the transit movement and unloading permission? page"
     )
-    andIchooseRadioOptionXOnTheWereThereAnyDiscrepanciesBetweenTheTransitMovementAndUnloadingPermissionPage("Yes")
+    UnloadingFEDifferencesPage.selectAndContinue("Yes")
   }
 
   Feature("Navigating to Pages from Cross-check declaration summary to all individual sections of pages") {
 
     Scenario("01 - Unloading remarks - Consignment level Cross-check page in change mode") {
       And("I should be on the Enter the discrepancies between the transit movement and unloading permission page")
-      thenIshouldBeOnTheEnterTheDiscrepanciesBetweenTheTransitMovementAndUnloadingPermissionPage()
+      UnloadingFEConsignmentCrossCheckPage.loadPage()
 
       And("I click the Departure means identification type Change link for section Departure means of transport 1")
-      andIclickTheLinkForSection("Departure means identification type Change", "Departure means of transport", "1")
+      UnloadingFEConsignmentCrossCheckPage.followSectionLink(
+        "Departure means identification type Change",
+        "Departure means of transport",
+        "1"
+      )
 
       And(
         "I choose radio option Name of the sea-going vessel on the Which identification do you want to use for the new departure means of transport? page"
       )
-      andIchooseRadioOptionXOnTheWhichIdentificationDoYouWantToUseForTheNewDepartureMeansOfTransportPage(
-        "Name of the sea-going vessel"
-      )
+      UnloadingFEIdentificationForNewDepartureMeansOfTransportPage.selectAndContinue("Name of the sea-going vessel")
 
       And("I click the Departure identification number Change link for section Departure means of transport 1")
-      andIclickTheLinkForSection("Departure identification number Change", "Departure means of transport", "1")
+      UnloadingFEConsignmentCrossCheckPage.followSectionLink(
+        "Departure identification number Change",
+        "Departure means of transport",
+        "1"
+      )
 
       And(
         "I enter identification number info1234 on the What is the identification number for the new departure means of transport? page"
       )
-      andIenterIdentificationNumberOnTheWhatIsTheIdentificationNumberForTheNewDepartureMeansOfTransportPage("info1234")
+      UnloadingFEIdentificationNumberForNewDepartureMeansOfTransportPage.enterAndContinue("info1234")
 
       And("I click the Departure registered country Change link for section Departure means of transport 1")
-      andIclickTheLinkForSection("Departure registered country Change", "Departure means of transport", "1")
+      UnloadingFEConsignmentCrossCheckPage.followSectionLink(
+        "Departure registered country Change",
+        "Departure means of transport",
+        "1"
+      )
 
       And("I select Germany - DE on the What country is the new departure means of transport registered to? page")
-      andIselectOnTheWhatCountryIsTheNewDepartureMeansOfTransportRegisteredToPage("Germany - DE")
+      UnloadingFECountryForNewDepartureMeansOfTransportPage.selectAndContinue("Germany - DE")
 
       And("I click the Container identification number Change link for section Transport equipment 1")
-      andIclickTheLinkForSection("Container identification number Change", "Transport equipment", "1")
+      UnloadingFEConsignmentCrossCheckPage.followSectionLink(
+        "Container identification number Change",
+        "Transport equipment",
+        "1"
+      )
 
       And("I enter identification number NewContainer1234 on What is the new container identification number? page")
-      andIenterIdentificationNumberOnWhatIsTheNewContainerIdentificationNumberPage("NewContainer1234")
+      UnloadingFENewContainerIdentificationNumberPage.enterAndContinue("NewContainer1234")
 
       And("I click the Change seal1 link for sub-section Seals of section Transport equipment 1")
-      andIclickTheChangeLinkForSubsectionOfSection("seal1", "Seals", "Transport equipment", "1")
+      UnloadingFEConsignmentCrossCheckPage.followSubsectionLink("seal1", "Seals", "Transport equipment", "1")
 
       And("I enter seal identification number Seal1234 on the What is the new seal identification number? page")
-      andIenterSealIdentificationNumberOnTheWhatIsTheNewSealIdentificationNumberPage("Seal1234")
+      UnloadingFENewSealIdentificationNumberPage.enterAndContinue("Seal1234")
 
       And("I click the Change item1 link for sub-section Items applied of section Transport equipment 1")
-      andIclickTheChangeLinkForSubsectionOfSection("item1", "Items applied", "Transport equipment", "1")
+      UnloadingFEConsignmentCrossCheckPage.followSubsectionLink("item1", "Items applied", "Transport equipment", "1")
 
       And("I select 1 on the Which item does this transport equipment apply to? page")
-      andIselectOnTheWhichItemDoesThisTransportEquipmentApplyToPage("1")
+      UnloadingFEItemTypeForTransportEquipmentPage.selectAndContinue("1")
 
       And("I click the Document type Change link for section Document 1")
-      andIclickTheLinkForSection("Document type Change", "Document", "1")
+      UnloadingFEConsignmentCrossCheckPage.followSectionLink("Document type Change", "Document", "1")
 
       And("I select Supporting - (C641) Dissostichus on the What is the new document type? page")
-      andIselectOnTheWhatIsTheNewDocumentTypePage("Supporting - (C641) Dissostichus")
+      UnloadingFENewDocumentTypePage.selectAndContinue("Supporting - (C641) Dissostichus")
 
       And("I click the Document reference number Change link for section Document 1")
-      andIclickTheLinkForSection("Document reference number Change", "Document", "1")
+      UnloadingFEConsignmentCrossCheckPage.followSectionLink("Document reference number Change", "Document", "1")
 
       And("I enter reference number ref1234 on the What is the document’s new reference number? page")
-      andIenterReferenceNumberOnTheWhatIsTheDocumentsNewReferenceNumberPage("ref1234")
+      UnloadingFEDocumentsNewReferenceNumberPage.enterAndContinue("ref1234")
 
       And("I click the Document additional information Change link for section Document 1")
-      andIclickTheLinkForSection("Document additional information Change", "Document", "1")
+      UnloadingFEConsignmentCrossCheckPage.followSectionLink("Document additional information Change", "Document", "1")
 
       And("I enter additional information 1234 on the Enter the new additional information? page")
-      andIenterAdditionalInformationOnTheEnterTheNewAdditionalInformationPage("1234")
+      UnloadingFENewAdditionalInformationPage.enterAndContinue("1234")
 
       And("I click the Additional reference type Change link for section Additional reference 1")
-      andIclickTheLinkForSection("Additional reference type Change", "Additional reference", "1")
+      UnloadingFEConsignmentCrossCheckPage.followSectionLink(
+        "Additional reference type Change",
+        "Additional reference",
+        "1"
+      )
 
       And("I select Y023 - Consignee (AEO certificate number) on the What is the new additional reference type? page")
-      andIselectOnTheWhatIsTheNewAdditionalReferenceTypePage("Y023 - Consignee (AEO certificate number)")
+      UnloadingFENewAdditionalReferenceTypePage.selectAndContinue("Y023 - Consignee (AEO certificate number)")
 
       And("I click the Additional reference number Change link for section Additional reference 1")
-      andIclickTheLinkForSection("Additional reference number Change", "Additional reference", "1")
+      UnloadingFEConsignmentCrossCheckPage.followSectionLink(
+        "Additional reference number Change",
+        "Additional reference",
+        "1"
+      )
 
       And("I enter additional reference additionalRef123 on the What is the new additional reference number? page")
-      andenterAdditionalReferenceOnTheWhatIsTheNewAdditionalReferenceNumberPage("additionalRef123")
+      UnloadingFENewAdditionalReferenceNumberPage.enterAndContinue("additionalRef123")
 
       And("I sign out")
       CommonPage.signOut()
@@ -171,83 +226,79 @@ class UnloadingCrossCheckChangeModeSpec extends BaseSpec with GivenWhenThen with
       Given(
         "I click the More details link for house consignment 1 on the Enter the discrepancies between the transit movement and unloading permission page"
       )
-      givenIclickTheMoreDetailsLinkForHouseConsignmentOnTheEnterTheDiscrepanciesBetweenTheTransitMovementAndUnloadingPermissionPage(
-        "1"
-      )
+      UnloadingFEConsignmentCrossCheckPage.openHouseConsignment("1")
 
       And("I should be on the House consignment 1 page")
-      thenIshouldBeOnTheHouseConsignmentPage("1")
+      UnloadingFEHouseConsignmentPage.loadPage("1")
 
       And("I click the Change Gross weight link for Item 1 in House consignment 1")
-      andIclickTheLinkForInHouseConsignment("Change Gross weight", "Item 1", "1")
+      UnloadingFEHouseConsignmentPage.followItemLink("Change Gross weight", "Item 1", "1")
 
       And("enter number 741.56 on What is the new gross weight of item 1 in house consignment 1? page")
-      andIenterNumberOnWhatIsTheNewGrossWeightOfItemInHouseConsignment1Page("741.56", "1")
+      UnloadingFEChangeGrossWeightPage.enterAndContinue("741.56", "1")
 
       And("I click the Remove Gross weight link for Item 1 in House consignment 1")
-      andIclickTheLinkForInHouseConsignment("Remove Gross weight", "Item 1", "1")
+      UnloadingFEHouseConsignmentPage.followItemLink("Remove Gross weight", "Item 1", "1")
 
       And(
         "I choose radio option Yes on the Are you sure you want to remove the gross weight from item 1 in house consignment 1? page"
       )
-      andIchooseRadioOptionXOnTheAreYouSureYouWantToRemoveTheGrossWeightFromItem1InHouseConsignment1Page("Yes")
+      UnloadingFERemoveGrossWeightsPage.selectAndContinue("Yes")
 
       And("I click the Change Net weight link for Item 1 in House consignment 1")
-      andIclickTheLinkForInHouseConsignment("Change Net weight", "Item 1", "1")
+      UnloadingFEHouseConsignmentPage.followItemLink("Change Net weight", "Item 1", "1")
 
       And("I enter number 5681.22 on What is the new net weight of item 1 in house consignment 1? page")
-      andIenterNumberOnWhatIsTheNewNetWeightOfItemInHouseConsignment1Page("5681.22", "1")
+      UnloadingFEChangeNetWeightPage.enterAndContinue("5681.22", "1")
 
       And("I click the Remove Net weight link for Item 1 in House consignment 1")
-      andIclickTheLinkForInHouseConsignment("Remove Net weight", "Item 1", "1")
+      UnloadingFEHouseConsignmentPage.followItemLink("Remove Net weight", "Item 1", "1")
 
       And(
         "I choose radio option Yes on the Are you sure you want to remove the net weight from item 1 in house consignment 1? page"
       )
-      andIchooseRadioOptionXOnTheAreYouSureYouWantToRemoveTheNetWeightFromItem1InHouseConsignment1Page("Yes")
+      UnloadingFERemoveNetWeightsPage.selectAndContinue("Yes")
 
       And("I click the Change Cus code link for Item 1 in House consignment 1")
-      andIclickTheLinkForInHouseConsignment("Change Cus code", "Item 1", "1")
+      UnloadingFEHouseConsignmentPage.followItemLink("Change Cus code", "Item 1", "1")
 
       And(
         "I enter number 0010003-8 on What is the new Customs Union and Statistics CUS code for item 1 in house consignment 1? page"
       )
-      andIenterNumberOnWhatIsTheNewCustomsUnionAndStatisticsCUSCodeForItemInHouseConsignment1Page("0010003-8", "1")
+      UnloadingFEChangeCUSCodePage.enterAndContinue("0010003-8", "1")
 
       And("I click the Change Commodity code link for Item 1 in House consignment 1")
-      andIclickTheLinkForInHouseConsignment("Change Commodity code", "Item 1", "1")
+      UnloadingFEHouseConsignmentPage.followItemLink("Change Commodity code", "Item 1", "1")
 
       And("I enter number 010130 on What is the new commodity code for item 1 in house consignment 1? page")
-      andIenterNumberOnWhatIsTheNewCommodityCodeForItemInHouseConsignment1Page("010130", "1")
+      UnloadingFEChangeCommodityCodePage.enterAndContinue("010130", "1")
 
       And("I click the Remove Commodity code link for Item 1 in House consignment 1")
-      andIclickTheLinkForInHouseConsignment("Remove Commodity code", "Item 1", "1")
+      UnloadingFEHouseConsignmentPage.followItemLink("Remove Commodity code", "Item 1", "1")
 
       And(
         "I choose radio option Yes on the Are you sure you want to remove the commodity code from item 1 in house consignment 1? page"
       )
-      andIchooseRadioOptionXOnTheAreYouSureYouWantToRemoveTheCommodityCodeFromItem1InHouseConsignment1Page("Yes")
+      UnloadingFERemoveCommodityCodePage.selectAndContinue("Yes")
 
       And("I click the Change Nomenclature code link for Item 1 in House consignment 1")
-      andIclickTheLinkForInHouseConsignment("Change Nomenclature code", "Item 1", "1")
+      UnloadingFEHouseConsignmentPage.followItemLink("Change Nomenclature code", "Item 1", "1")
 
       And("I enter number 84 on What is the new combined nomenclature code for item 1 in house consignment 1? page")
-      andIenterNumberOnWhatIsTheNewCombinedNomenclatureCodeForItemInHouseConsignment1Page("84", "1")
+      UnloadingFEChangeNomenclatureCodePage.enterAndContinue("84", "1")
 
       And("I click the Remove Nomenclature code link for Item 1 in House consignment 1")
-      andIclickTheLinkForInHouseConsignment("Remove Nomenclature code", "Item 1", "1")
+      UnloadingFEHouseConsignmentPage.followItemLink("Remove Nomenclature code", "Item 1", "1")
 
       And(
         "I choose radio option Yes on the Are you sure you want to remove the combined nomenclature code from item 1 in house consignment 1? page"
       )
-      andIchooseRadioOptionXOnTheAreYouSureYouWantToRemoveTheCombinedNomenclatureCodeFromItem1InHouseConsignment1Page(
-        "Yes"
-      )
+      UnloadingFERemoveNomenclatureCodePage.selectAndContinue("Yes")
 
       And(
         "I click the Change additional reference Type link in House consignment 1 sub-section Additional reference 1 of section Item 1"
       )
-      andIclickTheLinkInHouseConsignmentSubsectionOfSection(
+      UnloadingFEHouseConsignmentPage.followItemSubsectionLink(
         "Change additional reference Type",
         "1",
         "Additional reference 1",
@@ -257,14 +308,12 @@ class UnloadingCrossCheckChangeModeSpec extends BaseSpec with GivenWhenThen with
       And(
         "I select Y023 - Consignee (AEO certificate number) on the What is the new additional reference type for item 1 in house consignment 1? page"
       )
-      andIselectOnTheWhatIsTheNewAdditionalReferenceTypeForItem1InHouseConsignment1Page(
-        "Y023 - Consignee (AEO certificate number)"
-      )
+      UnloadingFENewItemLevelAdditionalReferenceTypePage.selectAndContinue("Y023 - Consignee (AEO certificate number)")
 
       And(
         "I click the Change additional reference number link in House consignment 1 sub-section Additional reference 1 of section Item 1"
       )
-      andIclickTheLinkInHouseConsignmentSubsectionOfSection(
+      UnloadingFEHouseConsignmentPage.followItemSubsectionLink(
         "Change additional reference number",
         "1",
         "Additional reference 1",
@@ -274,27 +323,25 @@ class UnloadingCrossCheckChangeModeSpec extends BaseSpec with GivenWhenThen with
       And(
         "I enter additional reference NewReference323 on the What is the new additional reference number for item 1 in house consignment 1? page"
       )
-      andIenterAdditionalReferenceOnTheWhatIsTheNewAdditionalReferenceNumberForItem1InHouseConsignment1Page(
-        "NewReference323"
-      )
+      UnloadingFENewItemLevelAdditionalReferenceNumberPage.enterAndContinue("NewReference323")
 
       And("I click the Change package type link in House consignment 1 sub-section Packages of section Item 1")
-      andIclickTheLinkInHouseConsignmentSubsectionOfSection("Change package type", "1", "Packages", "Item 1")
+      UnloadingFEHouseConsignmentPage.followItemSubsectionLink("Change package type", "1", "Packages", "Item 1")
 
       And("I select (BG) Bag on the What is the new package type for item 1 in house consignment 1? page")
-      andIselectOnTheWhatIsTheNewPackageTypeForItem1InHouseConsignment1Page("(BG) Bag")
+      UnloadingFENewItemLevelPackageTypePage.selectAndContinue("(BG) Bag")
 
       And("I click the Change package quantity link in House consignment 1 sub-section Packages of section Item 1")
-      andIclickTheLinkInHouseConsignmentSubsectionOfSection("Change package quantity", "1", "Packages", "Item 1")
+      UnloadingFEHouseConsignmentPage.followItemSubsectionLink("Change package quantity", "1", "Packages", "Item 1")
 
       And("I enter 150 on the How many of this package are you using for item 1 in house consignment 1? page")
-      andIenterXOnTheHowManyOfThisPackageAreYouUsingForItemXInHouseConsignment1Page("150", "1")
+      UnloadingFEHouseConsignmentItemPackagesTypeQuantityPage.enterAndContinue("150", "1")
 
       And("I click the Change shipping mark link in House consignment 1 sub-section Packages of section Item 1")
-      andIclickTheLinkInHouseConsignmentSubsectionOfSection("Change shipping mark", "1", "Packages", "Item 1")
+      UnloadingFEHouseConsignmentPage.followItemSubsectionLink("Change shipping mark", "1", "Packages", "Item 1")
 
       And("I enter shipping mark abc on the What is the new shipping mark for item 1 in house consignment 1? page")
-      andIenterShippingMarkOnTheWhatIsTheNewShippingMarkForItem1InHouseConsignment1Page("abc")
+      UnloadingFENewItemLevelPackageShippingMarkPage.enterAndContinue("abc")
 
       And("I sign out")
       CommonPage.signOut()

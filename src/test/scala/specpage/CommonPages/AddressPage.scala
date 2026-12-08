@@ -18,6 +18,11 @@ package specpage.CommonPages
 
 trait AddressPage extends StringPage {
 
+  def enterAddress(titleArgs: String*): Unit =
+    loadPage(titleArgs*)
+      .fillInputs()
+      .submitPage()
+
   val addressLine1: String
   val addressLine2: String
   val postalCode: String

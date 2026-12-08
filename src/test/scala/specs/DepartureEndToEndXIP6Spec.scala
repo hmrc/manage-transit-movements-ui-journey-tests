@@ -32,6 +32,38 @@ package specs
  * limitations under the License.
  */
 
+import specpage.Departures.DeclarationSummary.DeclarationSummaryPage
+import specpage.Departures.RouteDetails.Routing.AddSpecificCircumstanceIndicatorPage
+import specpage.Departures.RouteDetails.Routing.BindingItineraryPage
+import specpage.Departures.RouteDetails.Routing.CountryOfDestinationPage
+import specpage.Departures.RouteDetails.Routing.OfficeOfDestinationPage
+import specpage.Departures.RouteDetails.Routing.TransitRouteAddAnotherCountryPage
+import specpage.Departures.RouteDetails.Routing.TransitRouteCountryPage
+import specpage.Departures.TraderDetails.Consignee.ConsigneeEoriNumberOrTinPage
+import specpage.Departures.TraderDetails.Consignee.IsConsigneeEoriNumberOrTinKnownPage
+import specpage.Departures.TraderDetails.Consignor.AddConsignorContactPersonPage
+import specpage.Departures.TraderDetails.Consignor.ConsignorEoriNumberOrTinPage
+import specpage.Departures.TraderDetails.Consignor.IsConsignorEoriNumberOrTinKnownPage
+import specpage.Departures.TraderDetails.Representative.ActingAsRepresentativePage
+import specpage.Departures.TraderDetails.TransitHolder.AddHolderContactPersonPage
+import specpage.Departures.TraderDetails.TransitHolder.HolderEoriNumberOrTinPage
+import specpage.Departures.TraderDetails.TransitHolder.IsHolderEoriKnownPage
+import specpage.Departures.TraderDetails.TransitHolder.TirHolderIdPage
+import specpage.Departures.Transport.Authorisations.AuthorisationAddAnotherPage
+import specpage.Departures.Transport.Authorisations.AuthorisationRefNumberPage
+import specpage.Departures.Transport.Authorisations.AuthorisationTypePage
+import specpage.Departures.Transport.Authorisations.WantToAddAuthorisation
+import specpage.Departures.Transport.InlandModeOfTransport.AddInlandModeOfTransportPage
+import specpage.Departures.Transport.SupplyChainActor.AddSupplyChainActorPage
+import specpage.Departures.Transport.TransportDetails.ApplyUcrToAllItemsPage
+import specpage.Departures.Transport.TransportDetails.ContainersPage
+import specpage.Departures.Transport.TransportDetails.CountryOfDispatchPage
+import specpage.Departures.Transport.TransportDetails.ItemsBeingTransportedToAnotherCountry
+import specpage.Departures.Transport.TransportDetails.ItemsSameDestinationCountryPage
+import specpage.Departures.Transport.TransportDetails.ItemsSameDispatchCountryPage
+import specpage.Departures.Transport.TransportDetails.UniqueConsignmentReferencePage
+import specpage.Departures.Transport.TransportEquipmentCharges.AddPaymentMethodPage
+import specpage.Departures.Transport.TransportEquipmentCharges.AddTransportEquipmentPage
 import specpage.CommonPages.AuthorityWizardPage
 import specpage.Departures.Documents.Documents.AddAdditionalInformationPage
 import specpage.Departures.PreTaskList.AdditionalDeclarationTypePage
@@ -98,15 +130,7 @@ import specpage.Departures.Transport.BorderMeansOfTransport.BorderMeansOftranspo
 import specpage.Departures.Transport.BorderMeansOfTransport.BorderModeOfTransportPage
 import specpage.Departures.Transport.BorderMeansOfTransport.ConveyanceReferenceNumberPage
 import specpage.Departures.Transport.Carrier.AddCarrierPage
-import specsteps.RouteDetailsStepDefSteps.*
-import specsteps.SupplyChainActorStepDefSteps.*
-import specsteps.TaskListStepDefSteps.*
-import specsteps.TraderDetailsStepDefSteps.*
-import specsteps.TransportDetailsStepDefSteps.*
-import specsteps.TransportEquipmentChargesStepDefSteps.*
-import specsteps.TransportAuthorisationsStepDefSteps.*
 import org.scalatest.GivenWhenThen
-import specsteps.*
 
 class DepartureEndToEndXIP6Spec extends BaseSpec with GivenWhenThen {
 
@@ -155,74 +179,74 @@ class DepartureEndToEndXIP6Spec extends BaseSpec with GivenWhenThen {
 
       // -------------------------Trader details-------------------------
       When("I click the Add trader details link on the Declaration summary page")
-      thenIclickTheLinkOnTheDeclarationSummaryPage("Add trader details")
+      DeclarationSummaryPage.openSection("Add trader details")
 
       And("I choose radio option Yes on the Do you know the transit holder’s EORI number? page")
-      andIchooseRadioOptionXOnTheDoYouKnowTheTransitHoldersEORINumberPage("Yes")
+      IsHolderEoriKnownPage.selectAndContinue("Yes")
 
       And("I enter GB123456123456 on the What is the transit holder’s EORI number? page")
-      andIenterOnTheWhatIsTheTransitHoldersEORINumberPage("GB123456123456")
+      HolderEoriNumberOrTinPage.enterAndContinue("GB123456123456")
 
       And("I choose radio option No on the Do you want to add a contact for the transit holder? page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddAContactForTheTransitHolderPage("No")
+      AddHolderContactPersonPage.selectAndContinue("No")
 
       And("I enter ABC/123/12345 on the What is the TIR holder’s identification number? page")
-      andIenterOnTheWhatIsTheTIRHoldersIdentificationNumberPage("ABC/123/12345")
+      TirHolderIdPage.enterAndContinue("ABC/123/12345")
 
       And("I choose radio option No on the Are you acting as a representative? page")
-      andIchooseRadioOptionXOnTheAreYouActingAsARepresentativePage("No")
+      ActingAsRepresentativePage.selectAndContinue("No")
 
       And("I choose radio option Yes on the Do you know the consignor’s EORI number or TIN? page")
-      andIchooseRadioOptionXOnTheDoYouKnowTheConsignorsEORINumberOrTINPage("Yes")
+      IsConsignorEoriNumberOrTinKnownPage.selectAndContinue("Yes")
 
       And("I enter IT12312313 on the What is the consignor’s EORI number or TIN? page")
-      andIenterOnTheWhatIsTheConsignorsEORINumberOrTINPage("IT12312313")
+      ConsignorEoriNumberOrTinPage.enterAndContinue("IT12312313")
 
       And("I choose radio option No on the Do you want to add a contact for the consignor? page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddAContactForTheConsignorPage("No")
+      AddConsignorContactPersonPage.selectAndContinue("No")
 
       And("I choose radio option Yes on the Do you know the consignee’s EORI number or TIN? page")
-      andIchooseRadioOptionXOnTheDoYouKnowTheConsigneesEORINumberOrTINPage("Yes")
+      IsConsigneeEoriNumberOrTinKnownPage.selectAndContinue("Yes")
 
       And("I enter GE00101001 on the What is the consignee’s EORI number or TIN? page")
-      andIenterOnTheWhatIsTheConsigneesEORINumberOrTINPage("GE00101001")
+      ConsigneeEoriNumberOrTinPage.enterAndContinue("GE00101001")
 
       And("I submit on the Check your answers section Trader details page")
       CYAPage.submitAnswers("Trader details")
 
       Then("I should be on the Declaration summary page")
-      thenIshouldbeOnTheDeclarationSummaryPage()
+      DeclarationSummaryPage.loadPage()
 
       And("I should see Completed status for trader details on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Completed", "trader details")
+      DeclarationSummaryPage.checkStatus("trader details", "Completed")
 
       // -------------------------Route details-------------------------
       When("I click the Add route details link on the Declaration summary page")
-      thenIclickTheLinkOnTheDeclarationSummaryPage("Add route details")
+      DeclarationSummaryPage.openSection("Add route details")
 
       And("I choose radio option No on the Do you want to add a specific circumstance indicator? page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddASpecificCircumstanceIndicatorPage("No")
+      AddSpecificCircumstanceIndicatorPage.selectAndContinue("No")
 
       And("I select Italy on the What country is the office of destination in? page")
-      andIselectOnTheWhatCountryIsTheOfficeOfDestinationInPage("Italy")
+      CountryOfDestinationPage.selectAndContinue("Italy")
 
       And("I select IT on the Where in Italy is the office of destination? page")
-      andIselectOnTheWhereInIsTheOfficeOfDestinationPage("IT", "Italy")
+      OfficeOfDestinationPage.selectAndContinue("IT", "Italy")
 
       And("I choose radio option No on the Are you using a binding itinerary? page")
-      andIchooseRadioOptionXOnTheAreYouUsingABindingItineraryPage("No")
+      BindingItineraryPage.selectAndContinue("No")
 
       And("I select Andorra on the Which country do you want to add to the transit route? page")
-      andIselectOnTheWhichCountryDoYouWantToAddToTheTransitRoutePage("Andorra")
+      TransitRouteCountryPage.selectAndContinue("Andorra")
 
       When("I choose radio option Yes on the You have added 1 country to the transit route page")
-      andIchooseRadioOptionXOnTheYouHaveAddedXCountriestoTheTransitRoutePage("Yes", "1")
+      TransitRouteAddAnotherCountryPage.selectAndContinue("Yes", "1")
 
       And("I select Argentina on the Which country do you want to add to the transit route? page")
-      andIselectOnTheWhichCountryDoYouWantToAddToTheTransitRoutePage("Argentina")
+      TransitRouteCountryPage.selectAndContinue("Argentina")
 
       When("I choose radio option No on the You have added 2 countries to the transit route page")
-      andIchooseRadioOptionXOnTheYouHaveAddedXCountriestoTheTransitRoutePage("No", "2")
+      TransitRouteAddAnotherCountryPage.selectAndContinue("No", "2")
 
       And("I submit on the Check your answers section Transit route page")
       CYAPage.submitAnswers("Transit route")
@@ -263,46 +287,46 @@ class DepartureEndToEndXIP6Spec extends BaseSpec with GivenWhenThen {
       CYAPage.submitAnswers("Route details")
 
       Then("I should be on the Declaration summary page")
-      thenIshouldbeOnTheDeclarationSummaryPage()
+      DeclarationSummaryPage.loadPage()
 
       // -------------------------Guarantee details-------------------------
       And("I click the Add guarantee details link on the Declaration summary page")
-      thenIclickTheLinkOnTheDeclarationSummaryPage("Add guarantee details")
+      DeclarationSummaryPage.openSection("Add guarantee details")
 
       Then("I click the Continue button on the Guarantee added for TIR declaration page")
       GuaranteeBForTIRDeclarationPage.continueToNextPage()
 
       And("I should be on the Declaration summary page")
-      thenIshouldbeOnTheDeclarationSummaryPage()
+      DeclarationSummaryPage.loadPage()
 
       When("I click the Add transport details link on the Declaration summary page")
-      thenIclickTheLinkOnTheDeclarationSummaryPage("Add transport details")
+      DeclarationSummaryPage.openSection("Add transport details")
 
       And("I choose radio option Yes on the Do you want to use the same UCR for all items? page")
-      andIchooseRadioOptionXOnTheDoYouWantToUseTheSameUCRForAllItemsPage("Yes")
+      ApplyUcrToAllItemsPage.selectAndContinue("Yes")
 
       And("I enter UCR23456 on the What is the UCR? page")
-      andIenterOnTheWhatIsTheUCRPage("UCR23456")
+      UniqueConsignmentReferencePage.enterAndContinue("UCR23456")
 
       And("I choose radio option Yes on the Are all the items being dispatched from the same country? page")
-      andIchooseRadioOptionXOnTheAreAllTheItemsBeingDispatchedFromTheSameCountryPage("Yes")
+      ItemsSameDispatchCountryPage.selectAndContinue("Yes")
 
       And("I select United Kingdom on the What is the country of dispatch? page")
-      andIselectOnTheWhatIsTheCountryOfDispatchPage("United Kingdom ")
+      CountryOfDispatchPage.selectAndContinue("United Kingdom ")
 
       And(
         "I choose radio option Yes on the Are the goods being transported to another country after the end of this transit movement? page"
       )
-      andIchooseRadioOptionXOnTheAreTheGoodsBeingTransportedToAnotherCountryAfterTheEndOfThisTransitMovementPage("Yes")
+      ItemsBeingTransportedToAnotherCountry.selectAndContinue("Yes")
 
       And("I choose radio option No on the Are all the items being transported to the same country? page")
-      andIchooseRadioOptionXOnTheAreAllTheItemsBeingTransportedToTheSameCountryPage("No")
+      ItemsSameDestinationCountryPage.selectAndContinue("No")
 
       And("I choose radio option Not sure on the Are you using any shipping containers to transport the goods? page")
-      andIchooseRadioOptionXOnTheAreYouUsingAnyShippingContainersToTransportTheGoodsPage("No")
+      ContainersPage.selectAndContinue("No")
 
       And("I choose radio option Yes on the Do you want to add an inland mode of transport? page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddAnInlandModeOfTransportPage("Yes")
+      AddInlandModeOfTransportPage.selectAndContinue("Yes")
 
       And("I choose radio option Rail on the Which inland mode of transport are you using? page")
       InlandModeOfTransportPage.selectInlandMode("Rail")
@@ -348,29 +372,29 @@ class DepartureEndToEndXIP6Spec extends BaseSpec with GivenWhenThen {
       CYAPage.submitAnswers("Modes and means of transport")
 
       When("I choose radio option No on the Do you want to add a supply chain actor for all items? page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddASupplyChainActorForAllItemsPage("No")
+      AddSupplyChainActorPage.selectAndContinue("No")
 
       //   ## Authorisation
       And("I choose radio option Yes on the 'Do you want to add an authorisation' page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddAnAuthorisationPage("Yes")
+      WantToAddAuthorisation.selectAndContinue("Yes")
 
       And("I choose radio option TRD on the 'Which type of authorisation do you want to add?' page")
-      andIchooseRadioOptionXOnTheWhichTypeOfAuthorisationDoYouWantToAddPage("TRD")
+      AuthorisationTypePage.selectAndContinue("TRD")
 
       And("I enter TRD123 reference number on the What is the reference number for the TRD authorisation? page")
-      andIenterReferenceNumberOnTheWhatIsTheReferenceNumberForTheAuthorisationPage("TRD123", "TRD")
+      AuthorisationRefNumberPage.enterAndContinue("TRD123", "TRD")
 
       And("I choose radio option No on the You have added 2 transport authorisations page")
-      whenIchooseRadioOptionXOnTheYouHaveAddedTransportAuthorisationsPage("No", "1")
+      AuthorisationAddAnotherPage.selectAndContinue("No", "1")
 
       When("I choose radio option No on the Do you want to add a carrier? page")
       AddCarrierPage.answerAddCarrier("No")
 
       And("I choose radio option No on the Do you want to add any transport equipment? page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddAnyTransportEquipmentPage("No")
+      AddTransportEquipmentPage.selectAndContinue("No")
 
       And("I choose radio option No on the Do you want to add a method of payment for transport charges? page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddAMethodOfPaymentForTransportChargesPage("No")
+      AddPaymentMethodPage.selectAndContinue("No")
 
       And("I click radio option No on the Do you want to add an additional reference for all items? page")
       AddPageAdditionalReferencePage.selectAndContinue("No")
@@ -384,7 +408,7 @@ class DepartureEndToEndXIP6Spec extends BaseSpec with GivenWhenThen {
       CYAPage.clickChangeLink("Do you want to use the same Unique Consignment Reference?")
 
       And("I choose radio option No on the Do you want to use the same UCR for all items? page")
-      andIchooseRadioOptionXOnTheDoYouWantToUseTheSameUCRForAllItemsPage("No")
+      ApplyUcrToAllItemsPage.selectAndContinue("No")
 
       And(
         "click the Change link for Are all the items being dispatched from the same country? on the Transport details Check your answers page"
@@ -392,7 +416,7 @@ class DepartureEndToEndXIP6Spec extends BaseSpec with GivenWhenThen {
       CYAPage.clickChangeLink("Are all the items being dispatched from the same country?")
 
       And("I choose radio option No on the Are all the items being dispatched from the same country? page")
-      andIchooseRadioOptionXOnTheAreAllTheItemsBeingDispatchedFromTheSameCountryPage("No")
+      ItemsSameDispatchCountryPage.selectAndContinue("No")
 
       And(
         "click the Change link for Are all the items being transported to the same country? on the Transport details Check your answers page"
@@ -400,17 +424,17 @@ class DepartureEndToEndXIP6Spec extends BaseSpec with GivenWhenThen {
       CYAPage.clickChangeLink("Are all the items being transported to the same country?")
 
       And("I choose radio option No on the Are all the items being transported to the same country? page")
-      andIchooseRadioOptionXOnTheAreAllTheItemsBeingTransportedToTheSameCountryPage("No")
+      ItemsSameDestinationCountryPage.selectAndContinue("No")
 
       And("I submit on the Check your answers section Transport details page")
       CYAPage.submitAnswers("Transport details")
 
       Then("I should be on the Declaration summary page")
-      thenIshouldbeOnTheDeclarationSummaryPage()
+      DeclarationSummaryPage.loadPage()
 
       // -------------------------Document details-------------------------
       When("I click the Add documents link on the Declaration summary page")
-      thenIclickTheLinkOnTheDeclarationSummaryPage("Add documents")
+      DeclarationSummaryPage.openSection("Add documents")
 
       And("I click radio option Yes on the Do you want to add any documents? page")
       AddDocumentsPage.selectAndContinue("Yes")
@@ -471,7 +495,7 @@ class DepartureEndToEndXIP6Spec extends BaseSpec with GivenWhenThen {
 
       // -------------------------Item details-------------------------
       When("I click the Add items link on the Declaration summary page")
-      thenIclickTheLinkOnTheDeclarationSummaryPage("Add items")
+      DeclarationSummaryPage.openSection("Add items")
 
       And("I enter This is a description of Item 1 on the Enter a description of item 1 page")
       ItemDescriptionPage.enterDescription("This is a description ", "1")
@@ -554,7 +578,7 @@ class DepartureEndToEndXIP6Spec extends BaseSpec with GivenWhenThen {
       ItemsAddAnotherPage.answerAddAnother("No", "1")
 
       And("I click the Confirm and send button on the Declaration summary page")
-      andIclickTheConfirmAndResendConfirmAndSendButtonOnTheDeclarationSummaryPage()
+      DeclarationSummaryPage.continueToNextPage()
 
       And("I click the Sign out link on the Departure declaration sent page")
       DepartureConfirmationPage.followConfirmationLink("Sign out")

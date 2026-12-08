@@ -79,7 +79,6 @@ import specpage.CommonPages.CommonPage
 import specpage.Departures.PreTaskList.GenericCYAPage
 import specpage.Departures.Transport.BorderMeansOfTransport.BorderMeansOfTransportIdentificationNumberPage
 import specpage.Departures.Transport.BorderMeansOfTransport.BorderMeansOfTransportOfficeOfTransitPage
-import specsteps.UnloadingStepDefSteps.*
 import org.scalatest.GivenWhenThen
 
 class PresentationNotificationE2EP6Spec extends BaseSpec with GivenWhenThen {
@@ -251,7 +250,7 @@ class PresentationNotificationE2EP6Spec extends BaseSpec with GivenWhenThen {
       PresentationNotificationTransportEquipmentPage.selectAndContinue("item2")
 
       And("I click the Remove link on the You have applied 2 item to transport equipment 1 page")
-      andIclickXOnYouHaveAppliedXItemToTransportEquipmentXPage("Remove", "2", "1")
+      PresentationNotificationTransportEquipmentIncrementPage.followLink("Remove", "2", "1")
 
       And(
         "I choose radio option Yes for the Are you sure you want to remove this item from transport equipment 1? page"

@@ -32,6 +32,23 @@ package specs.DepartureFEs
  * limitations under the License.
  */
 
+import specpage.Departures.DeclarationSummary.DeclarationSummaryPage
+import specpage.Departures.RouteDetails.Routing.AddSpecificCircumstanceIndicatorPage
+import specpage.Departures.RouteDetails.Routing.BindingItineraryPage
+import specpage.Departures.RouteDetails.Routing.CountryOfDestinationPage
+import specpage.Departures.RouteDetails.Routing.OfficeOfDestinationPage
+import specpage.Departures.RouteDetails.Routing.SpecificCircumstanceIndicatorPage
+import specpage.Departures.RouteDetails.Routing.TransitRouteAddAnotherCountryPage
+import specpage.Departures.RouteDetails.Routing.TransitRouteAddCountryPage
+import specpage.Departures.RouteDetails.Routing.TransitRouteCountryPage
+import specpage.Departures.RouteDetails.Routing.TransitRouteRemoveCountryPage
+import specpage.Departures.RouteDetails.Transit.AddAnotherOfficeOfTransitPage
+import specpage.Departures.RouteDetails.Transit.ConfirmRemoveOfficeOfTransitPage
+import specpage.Departures.RouteDetails.Transit.NoTransitOfficesPage
+import specpage.Departures.RouteDetails.Transit.OfficeOfTransitAddEtaPage
+import specpage.Departures.RouteDetails.Transit.OfficeOfTransitCountryPage
+import specpage.Departures.RouteDetails.Transit.OfficeOfTransitEtaPage
+import specpage.Departures.RouteDetails.Transit.OfficeOfTransitPage
 import specpage.CommonPages.AuthorityWizardPage
 import specpage.Departures.RouteDetails.Exit.AddAnotherOfficeOfExitPage
 import specpage.Departures.RouteDetails.Exit.AddCustomsOfficeOfExitPage
@@ -67,9 +84,6 @@ import specpage.CommonPages.CYAPage
 import specpage.CommonPages.CommonPage
 import specs.BaseSpec
 import org.scalatest.GivenWhenThen
-import specsteps.TaskListStepDefSteps.*
-import specsteps.RouteDetailsStepDefSteps.*
-import specsteps.RouteDetailsTransitStepDefSteps.*
 
 class RouteDetailsSpec extends BaseSpec with GivenWhenThen {
 
@@ -94,131 +108,122 @@ class RouteDetailsSpec extends BaseSpec with GivenWhenThen {
       )
       ManagedFEDraftDepartureDelcarationsPage.followDraftLink("1234567890RDGB")
       And("I click on the Add route details link on the Declaration summary page")
-      thenIclickOnTheLinkOnTheDeclarationSummaryPage("Add route details")
+      DeclarationSummaryPage.openSection("Add route details")
 
       // Specific Circumstance Indicator
       And("I choose radio option Yes on the 'Do you want to add a specific circumstance indicator?' page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddASpecificCircumstanceIndicatorPage("Yes")
+      AddSpecificCircumstanceIndicatorPage.selectAndContinue("Yes")
       And(
         "I choose radio option A20 - Express consignments in the context of exit summary declarations on the 'Which specific circumstance indicator do you want to add?' page"
       )
-      andIchooseRadioOptionXOnTheWhichSpecificCircumstanceIndicatorDoYouWantToAddPage(
+      SpecificCircumstanceIndicatorPage.selectAndContinue(
         "A20 - Express consignments in the context of exit summary declarations"
       )
 
       // Transit Route
       And("I select Italy on the 'What country is the office of destination in?' page")
-      andIselectOnTheWhatCountryIsTheOfficeOfDestinationInPage("Italy")
+      CountryOfDestinationPage.selectAndContinue("Italy")
       And("I select IT on the 'Where in Italy is the office of destination?' page")
-      andIselectOnTheWhereInIsTheOfficeOfDestinationPage("IT", "Italy")
+      OfficeOfDestinationPage.selectAndContinue("IT", "Italy")
 
       // Binding Itinerary
       And("I choose radio option Yes on the 'Are you using a binding itinerary?' page")
-      andIchooseRadioOptionXOnTheAreYouUsingABindingItineraryPage("Yes")
+      BindingItineraryPage.selectAndContinue("Yes")
 
       // Country of Routing - Adding and Removing a Transit Country
       And("I select Serbia - XS on the 'Which country do you want to add to the transit route?' page")
-      andIselectOnTheWhichCountryDoYouWantToAddToTheTransitRoutePage("Serbia - XS")
+      TransitRouteCountryPage.selectAndContinue("Serbia - XS")
       And("I choose radio option No on the 'You have added 1 country to the transit route' page")
-      andIchooseRadioOptionXOnTheYouHaveAddedXCountriestoTheTransitRoutePage("No", "1")
+      TransitRouteAddAnotherCountryPage.selectAndContinue("No", "1")
       And("I submit on the Check your answers section Transit route page")
       CYAPage.submitAnswers("Transit route")
       And("I choose to click on transit route summary page link on the 'No offices of transit' page")
-      andIchooseToClickOnXLinkOnTheNoOfficesOfTransitPage("transit route summary page")
+      NoTransitOfficesPage.followLink("transit route summary page")
       And(
         "I choose to click on Add or remove transit route countries link on the Check your answers section Transit route page"
       )
-      andIchooseToClickOnXLinkOnTheCheckYourAnswersSectionXPage(
-        "Add or remove transit route countries",
-        "Transit route"
-      )
+      CYAPage.followLink("Add or remove transit route countries", "Transit route")
       And("I choose radio option No on the 'You have added 1 country to the transit route' page")
-      andIchooseRadioOptionXOnTheYouHaveAddedXCountriestoTheTransitRoutePage("Yes", "1")
+      TransitRouteAddAnotherCountryPage.selectAndContinue("Yes", "1")
       And("I select Germany on the 'Which country do you want to add to the transit route?' page")
-      andIselectOnTheWhichCountryDoYouWantToAddToTheTransitRoutePage("Germany")
+      TransitRouteCountryPage.selectAndContinue("Germany")
       And("I choose radio option Yes on the 'You have added 2 countries to the transit route' page")
-      andIchooseRadioOptionXOnTheYouHaveAddedXCountriestoTheTransitRoutePage("Yes", "2")
+      TransitRouteAddAnotherCountryPage.selectAndContinue("Yes", "2")
       And("I select France on the 'Which country do you want to add to the transit route?' page")
-      andIselectOnTheWhichCountryDoYouWantToAddToTheTransitRoutePage("France")
+      TransitRouteCountryPage.selectAndContinue("France")
       And("And I choose radio option Yes on the 'You have added 3 countries to the transit route' page")
-      andIchooseRadioOptionXOnTheYouHaveAddedXCountriestoTheTransitRoutePage("Yes", "3")
+      TransitRouteAddAnotherCountryPage.selectAndContinue("Yes", "3")
       And("I select Andorra on the 'Which country do you want to add to the transit route?' page")
-      andIselectOnTheWhichCountryDoYouWantToAddToTheTransitRoutePage("Andorra")
+      TransitRouteCountryPage.selectAndContinue("Andorra")
       And("I choose to click on the Remove link on the 'You have added 4 countries to the transit route' page")
-      andIchooseToClickOnTheXLinkOnTheYouHaveAddedXCountriestoTheTransitRoutePage("Remove", "4")
+      TransitRouteAddAnotherCountryPage.followLink("Remove", "4")
       And(
         "I choose radio option Yes on the 'Are you sure you want to remove this country from the transit route?' page"
       )
-      andIchooseRadioOptionXOnTheAreYouSureYouWantToRemoveThisCountryFromTheTransitRoutePage("Yes")
+      TransitRouteRemoveCountryPage.selectAndContinue("Yes")
       And("I choose radio option Yes on the 'You have added 3 countries to the transit route' page")
-      andIchooseRadioOptionXOnTheYouHaveAddedXCountriestoTheTransitRoutePage("Yes", "3")
+      TransitRouteAddAnotherCountryPage.selectAndContinue("Yes", "3")
       And("I select Serbia on the 'Which country do you want to add to the transit route?' page")
-      andIselectOnTheWhichCountryDoYouWantToAddToTheTransitRoutePage("Serbia")
+      TransitRouteCountryPage.selectAndContinue("Serbia")
       And("I choose radio option No on the 'You have added 4 countries to the transit route' page")
-      andIchooseRadioOptionXOnTheYouHaveAddedXCountriestoTheTransitRoutePage("No", "4")
+      TransitRouteAddAnotherCountryPage.selectAndContinue("No", "4")
       And("I submit on the Check your answers section Transit route page")
       CYAPage.submitAnswers("Transit route")
 
       // Office of Transit
 
       And("I select Andorra on the 'Which country is the office of transit in?' page")
-      andIselectOnTheWhichCountryIsTheOfficeOfTransitInPage("Andorra")
+      OfficeOfTransitCountryPage.selectAndContinue("Andorra")
       And(
         "I select CUSTOMS OFFICE SANT JULIÀ DE LÒRIA (AD000001) on the 'Where in Andorra is the office of transit?' page"
       )
-      andIselectOnTheWhereInXIsTheOfficeOfTransitPage("CUSTOMS OFFICE SANT JULIÀ DE LÒRIA (AD000001)", "Andorra")
+      OfficeOfTransitPage.selectAndContinue("CUSTOMS OFFICE SANT JULIÀ DE LÒRIA (AD000001)", "Andorra")
       And(
         "I choose radio option Yes on the 'Do you want to add a time of arrival in CUSTOMS OFFICE SANT JULIÀ DE LÒRIA (AD000001)?' page"
       )
-      andIchooseRadioOptionXOnTheDoYouWantToAddATimeOfArrivalInXPage(
-        "Yes",
-        "CUSTOMS OFFICE SANT JULIÀ DE LÒRIA (AD000001)"
-      )
+      OfficeOfTransitAddEtaPage.selectAndContinue("Yes", "CUSTOMS OFFICE SANT JULIÀ DE LÒRIA (AD000001)")
       And(
         "I choose fill in the date and time on the 'When do you expect the transit to arrive in CUSTOMS OFFICE SANT JULIÀ DE LÒRIA, Andorra?' page"
       )
-      andIchooseFillInTheDateAndTimeOnTheWhenDoYouExpectTheTransitToArriveInXXPage(
-        "CUSTOMS OFFICE SANT JULIÀ DE LÒRIA",
-        "Andorra"
-      )
+      OfficeOfTransitEtaPage.enterDate("CUSTOMS OFFICE SANT JULIÀ DE LÒRIA", "Andorra")
       And("I submit on the Check your answers section Office of transit page")
       CYAPage.submitAnswers("Office of transit")
       And("I choose radio option Yes on the 'You have added 1 office of transit' page")
-      andIchooseRadioOptionXOnTheYouHaveAddedXOfficesOfTransitPage("Yes", "1")
+      AddAnotherOfficeOfTransitPage.selectAndContinue("Yes", "1")
       And("I select France on the 'Which country is the office of transit in?' page")
-      andIselectOnTheWhichCountryIsTheOfficeOfTransitInPage("France")
+      OfficeOfTransitCountryPage.selectAndContinue("France")
       And("I select Bastia port (FR000380) on the 'Where in France is the office of transit?' page")
-      andIselectOnTheWhereInXIsTheOfficeOfTransitPage("Bastia port (FR000380)", "France")
+      OfficeOfTransitPage.selectAndContinue("Bastia port (FR000380)", "France")
       And("I choose radio option No on the 'Do you want to add a time of arrival in Bastia port (FR000380)?' page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddATimeOfArrivalInXPage("No", "Bastia port (FR000380)")
+      OfficeOfTransitAddEtaPage.selectAndContinue("No", "Bastia port (FR000380)")
       And("I submit on the Check your answers section Office of transit page")
       CYAPage.submitAnswers("Office of transit")
       And("I choose to click on the Remove link on the 'You have added 2 offices of transit' page")
-      andIchooseToClickOnTheXLinkOnTheYouHaveAddedXOfficesOfTransitPage("Remove", "2")
+      AddAnotherOfficeOfTransitPage.followLink("Remove", "2")
       And("I choose radio option Yes on the 'Are you sure you want to remove this office of transit?' page")
-      andIchooseRadioOptionXOnTheAreYouSureYouWantToRemoveThisOfficeOfTransitPage("Yes")
+      ConfirmRemoveOfficeOfTransitPage.selectAndContinue("Yes")
       And("I choose radio option Yes on the 'You have added 1 office of transit' page")
-      andIchooseRadioOptionXOnTheYouHaveAddedXOfficesOfTransitPage("Yes", "1")
+      AddAnotherOfficeOfTransitPage.selectAndContinue("Yes", "1")
       And("I select Germany on the 'Which country is the office of transit in?' page")
-      andIselectOnTheWhichCountryIsTheOfficeOfTransitInPage("Germany")
+      OfficeOfTransitCountryPage.selectAndContinue("Germany")
       And("I select Brake (DE005301) on the 'Where in Germany is the office of transit?' page")
-      andIselectOnTheWhereInXIsTheOfficeOfTransitPage("Brake (DE005301)", "Germany")
+      OfficeOfTransitPage.selectAndContinue("Brake (DE005301)", "Germany")
       And("I choose radio option No on the 'Do you want to add a time of arrival in Brake (DE005301)?' page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddATimeOfArrivalInXPage("No", "Brake (DE005301)")
+      OfficeOfTransitAddEtaPage.selectAndContinue("No", "Brake (DE005301)")
       And("I submit on the Check your answers section Office of transit page")
       CYAPage.submitAnswers("Office of transit")
       And("I choose radio option No on the 'You have added 2 offices of transit' page")
-      andIchooseRadioOptionXOnTheYouHaveAddedXOfficesOfTransitPage("Yes", "2")
+      AddAnotherOfficeOfTransitPage.selectAndContinue("Yes", "2")
       And("I select Serbia on the 'Which country is the office of transit in?' page")
-      andIselectOnTheWhichCountryIsTheOfficeOfTransitInPage("Serbia")
+      OfficeOfTransitCountryPage.selectAndContinue("Serbia")
       And("I select CI GRADINA (RS013277) on the 'Where in Serbia is the office of transit?' page")
-      andIselectOnTheWhereInXIsTheOfficeOfTransitPage("CI GRADINA (RS013277)", "Serbia")
+      OfficeOfTransitPage.selectAndContinue("CI GRADINA (RS013277)", "Serbia")
       And("I choose radio option No on the 'Do you want to add a time of arrival in CI GRADINA (RS013277)?' page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddATimeOfArrivalInXPage("No", "CI GRADINA (RS013277)")
+      OfficeOfTransitAddEtaPage.selectAndContinue("No", "CI GRADINA (RS013277)")
       And("I submit on the Check your answers section Office of transit page")
       CYAPage.submitAnswers("Office of transit")
       And("I choose radio option No on the 'You have added 3 offices of transit' page")
-      andIchooseRadioOptionXOnTheYouHaveAddedXOfficesOfTransitPage("No", "3")
+      AddAnotherOfficeOfTransitPage.selectAndContinue("No", "3")
 
       // Office of Exit
 
@@ -322,10 +327,10 @@ class RouteDetailsSpec extends BaseSpec with GivenWhenThen {
       CYAPage.submitAnswers("Route details")
 
       Then("I should be on the Declaration summary page")
-      thenIshouldbeOnTheDeclarationSummaryPage()
+      DeclarationSummaryPage.loadPage()
 
       And("I should see Completed status for route details on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Completed", "route details")
+      DeclarationSummaryPage.checkStatus("route details", "Completed")
 
       And("I sign out")
       CommonPage.signOut()
@@ -350,29 +355,29 @@ class RouteDetailsSpec extends BaseSpec with GivenWhenThen {
       ManagedFEDraftDepartureDelcarationsPage.followDraftLink("1234567890RDXI")
 
       And("I click on the Add route details link on the Declaration summary page")
-      thenIclickOnTheLinkOnTheDeclarationSummaryPage("Add route details")
+      DeclarationSummaryPage.openSection("Add route details")
 
       // Transit Route
       And("I select Italy on the 'What country is the office of destination in?' page")
-      andIselectOnTheWhatCountryIsTheOfficeOfDestinationInPage("Italy")
+      CountryOfDestinationPage.selectAndContinue("Italy")
       And("I select Bari on the 'Where in Italy is the office of destination?' page")
-      andIselectOnTheWhereInIsTheOfficeOfDestinationPage("Bari", "Italy")
+      OfficeOfDestinationPage.selectAndContinue("Bari", "Italy")
 
       // Binding Itinerary
       And("I choose radio option No on the 'Are you using a binding itinerary?' page")
-      andIchooseRadioOptionXOnTheAreYouUsingABindingItineraryPage("No")
+      BindingItineraryPage.selectAndContinue("No")
 
       // Country of Routing
       And("And I choose radio option Yes on the 'Do you want to add a country to the transit route?' page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddACountryToTheTransitRoutePage("Yes")
+      TransitRouteAddCountryPage.selectAndContinue("Yes")
       And("I select Andorra on the 'Which country do you want to add to the transit route?' page")
-      andIselectOnTheWhichCountryDoYouWantToAddToTheTransitRoutePage("Andorra")
+      TransitRouteCountryPage.selectAndContinue("Andorra")
       And("And I choose radio option Yes on the 'You have added 1 country to the transit route' page")
-      andIchooseRadioOptionXOnTheYouHaveAddedXCountriestoTheTransitRoutePage("Yes", "1")
+      TransitRouteAddAnotherCountryPage.selectAndContinue("Yes", "1")
       And("I select Argentina on the 'Which country do you want to add to the transit route?' page")
-      andIselectOnTheWhichCountryDoYouWantToAddToTheTransitRoutePage("Argentina")
+      TransitRouteCountryPage.selectAndContinue("Argentina")
       And("And I choose radio option No on the 'You have added 2 countries to the transit route' page")
-      andIchooseRadioOptionXOnTheYouHaveAddedXCountriestoTheTransitRoutePage("No", "2")
+      TransitRouteAddAnotherCountryPage.selectAndContinue("No", "2")
       And("I submit on the Check your answers section Transit route page")
       CYAPage.submitAnswers("Transit route")
 
@@ -410,10 +415,10 @@ class RouteDetailsSpec extends BaseSpec with GivenWhenThen {
       CYAPage.submitAnswers("Route details")
 
       Then("I should be on the Declaration summary page")
-      thenIshouldbeOnTheDeclarationSummaryPage()
+      DeclarationSummaryPage.loadPage()
 
       And("I should see Completed status for route details on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Completed", "route details")
+      DeclarationSummaryPage.checkStatus("route details", "Completed")
 
       And("I sign out")
       CommonPage.signOut()

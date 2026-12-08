@@ -32,6 +32,7 @@ package specs.DepartureFEs
  * limitations under the License.
  */
 
+import specpage.Departures.DeclarationSummary.DeclarationSummaryPage
 import specpage.CommonPages.AuthorityWizardPage
 import specpage.ManageTransitMovementsPage
 import uk.gov.hmrc.test.ui.utils.CacheHelper
@@ -51,7 +52,6 @@ import specpage.CommonPages.CYAPage
 import specpage.CommonPages.CommonPage
 import specs.BaseSpec
 import org.scalatest.GivenWhenThen
-import specsteps.TaskListStepDefSteps.*
 
 class DocumentsSpec extends BaseSpec with GivenWhenThen {
 
@@ -74,7 +74,7 @@ class DocumentsSpec extends BaseSpec with GivenWhenThen {
       And("I click on the link for LRN 1234567890DGB1 on the Draft Departure declarations page")
       ManagedFEDraftDepartureDelcarationsPage.followDraftLink("1234567890DGB1")
       And("I click on the Add documents link on the Declaration summary page")
-      thenIclickOnTheLinkOnTheDeclarationSummaryPage("Add documents")
+      DeclarationSummaryPage.openSection("Add documents")
 
       // Previous Document
       And("I click radio option No on the 'Do you want to use this document for all items?' page")
@@ -108,9 +108,9 @@ class DocumentsSpec extends BaseSpec with GivenWhenThen {
       And("I choose radio option No on the 'You have added 1 documents' page")
       DocumentAddAnotherPage.answerAddAnother("No", "1")
       Then("I should be on the Declaration summary page")
-      thenIshouldbeOnTheDeclarationSummaryPage()
+      DeclarationSummaryPage.loadPage()
       And("I should see Completed status for documents on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Completed", "documents")
+      DeclarationSummaryPage.checkStatus("documents", "Completed")
 
       And("I sign out")
       CommonPage.signOut()
@@ -135,7 +135,7 @@ class DocumentsSpec extends BaseSpec with GivenWhenThen {
       ManagedFEDraftDepartureDelcarationsPage.followDraftLink("1234567890DGB")
 
       And("I click on the Add documents link on the Declaration summary page")
-      thenIclickOnTheLinkOnTheDeclarationSummaryPage("Add documents")
+      DeclarationSummaryPage.openSection("Add documents")
 
       And("I click radio option Yes on the 'Do you want to add any documents?' page")
       DocumentsAddADocumentPage.answerAddDocument("Yes")
@@ -151,9 +151,9 @@ class DocumentsSpec extends BaseSpec with GivenWhenThen {
       DocumentAddAnotherPage.answerAddAnother("No", "1")
 
       Then("I should be on the Declaration summary page")
-      thenIshouldbeOnTheDeclarationSummaryPage()
+      DeclarationSummaryPage.loadPage()
       And("I should see Completed status for documents on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Completed", "documents")
+      DeclarationSummaryPage.checkStatus("documents", "Completed")
 
       And("I sign out")
       CommonPage.signOut()
@@ -177,7 +177,7 @@ class DocumentsSpec extends BaseSpec with GivenWhenThen {
       ManagedFEDraftDepartureDelcarationsPage.followDraftLink("1234567890DXI")
 
       And("I click on the Add documents link on the Declaration summary page")
-      thenIclickOnTheLinkOnTheDeclarationSummaryPage("Add documents")
+      DeclarationSummaryPage.openSection("Add documents")
 
       And("I click radio option Yes on the 'Do you want to add any documents?' page")
       DocumentsAddADocumentPage.answerAddDocument("Yes")
@@ -201,9 +201,9 @@ class DocumentsSpec extends BaseSpec with GivenWhenThen {
       DocumentAddAnotherPage.answerAddAnother("No", "1")
 
       Then("I should be on the Declaration summary page")
-      thenIshouldbeOnTheDeclarationSummaryPage()
+      DeclarationSummaryPage.loadPage()
       And("I should see Completed status for documents on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Completed", "documents")
+      DeclarationSummaryPage.checkStatus("documents", "Completed")
 
       And("I sign out")
       CommonPage.signOut()

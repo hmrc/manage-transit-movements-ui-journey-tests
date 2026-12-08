@@ -20,6 +20,11 @@ import java.time.LocalDateTime
 
 trait DateTimePage extends StringPage {
 
+  def enterDate(titleArgs: String*): Unit =
+    loadPage(titleArgs*)
+      .fillInputs()
+      .submitPage()
+
   lazy val now: LocalDateTime = LocalDateTime.now()
 
   final val day: String    = now.getDayOfMonth.toString
