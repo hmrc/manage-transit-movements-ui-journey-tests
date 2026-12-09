@@ -215,7 +215,7 @@ class TraderDetailsSpec extends BaseSpec with GivenWhenThen {
       DeclarationSummaryPage.openSection("Add trader details")
 
       //    ## Transit Holder
-      And("I choose radio option Yes on the Do you know the transit holder’s EORI number? page")
+      And("I choose radio option No on the Do you know the transit holder’s EORI number? page")
       IsHolderEoriKnownPage.selectAndContinue("No")
 
       And("I enter Joe Blog on the 'What is the transit holder’s name?' page")

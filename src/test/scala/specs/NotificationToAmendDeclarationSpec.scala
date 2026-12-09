@@ -81,22 +81,22 @@ class NotificationToAmendDeclarationSpec extends BaseSpec with GivenWhenThen {
       And("I click on the Amend errors button on the Amend declaration errors page")
       ManagedFEAmendDeclarationErrorsPage.amendErrors()
 
-      And("I should see Error status for trader details on the Declaration summary page")
+      And("I should see Completed status for trader details on the Declaration summary page")
       DeclarationSummaryPage.checkStatus("trader details", "Completed")
 
-      And("I should see Error status for route details on the Declaration summary page")
+      And("I should see Completed status for route details on the Declaration summary page")
       DeclarationSummaryPage.checkStatus("route details", "Completed")
 
-      And("I should see Error status for transport details on the Declaration summary page")
+      And("I should see Completed status for transport details on the Declaration summary page")
       DeclarationSummaryPage.checkStatus("transport details", "Completed")
 
       And("I should see Error status for documents on the Declaration summary page")
       DeclarationSummaryPage.checkStatus("documents", "Error")
 
-      And("I should see Error status for items on the Declaration summary page")
+      And("I should see Completed status for items on the Declaration summary page")
       DeclarationSummaryPage.checkStatus("items", "Completed")
 
-      And("I should see Error status for guarantee details on the Declaration summary page")
+      And("I should see Completed status for guarantee details on the Declaration summary page")
       DeclarationSummaryPage.checkStatus("guarantee details", "Completed")
 
       And("I click on the Amend documents link on the Declaration summary page")
@@ -233,22 +233,22 @@ class NotificationToAmendDeclarationSpec extends BaseSpec with GivenWhenThen {
       And("I click on the Amend errors button on the Amend declaration errors page")
       ManagedFEAmendDeclarationErrorsPage.amendErrors()
 
-      And("I should see Error status for trader details on the Declaration summary page")
+      And("I should see Completed status for trader details on the Declaration summary page")
       DeclarationSummaryPage.checkStatus("trader details", "Completed")
 
-      And("I should see Error status for route details on the Declaration summary page")
+      And("I should see Completed status for route details on the Declaration summary page")
       DeclarationSummaryPage.checkStatus("route details", "Completed")
 
-      And("I should see Error status for transport details on the Declaration summary page")
+      And("I should see Completed status for transport details on the Declaration summary page")
       DeclarationSummaryPage.checkStatus("transport details", "Completed")
 
       And("I should see Error status for documents on the Declaration summary page")
       DeclarationSummaryPage.checkStatus("documents", "Error")
 
-      And("I should see Error status for items on the Declaration summary page")
+      And("I should see Completed status for items on the Declaration summary page")
       DeclarationSummaryPage.checkStatus("items", "Completed")
 
-      And("I should see Error status for guarantee details on the Declaration summary page")
+      And("I should see Completed status for guarantee details on the Declaration summary page")
       DeclarationSummaryPage.checkStatus("guarantee details", "Completed")
 
       And("I click on the Amend documents link on the Declaration summary page")

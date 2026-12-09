@@ -161,7 +161,7 @@ class UnloadingCrossAddRemoveModeSpec extends BaseSpec with GivenWhenThen with B
     And("I choose radio option No on the Are any of the seals broken? page")
     UnloadingFESealsBrokenPage.selectAndContinue("No")
     And(
-      "I choose radio option No on the Were there any discrepancies between the transit movement and unloading permission? page"
+      "I choose radio option Yes on the Were there any discrepancies between the transit movement and unloading permission? page"
     )
     UnloadingFEDifferencesPage.selectAndContinue("Yes")
 

@@ -441,7 +441,7 @@ class TransportDetailsSpec extends BaseSpec with GivenWhenThen {
       )
       AdditionalReferenceAllItemsRemovePage.confirmRemoval("Yes")
 
-      And("I click radio option Yes on the 'You have added 1 additional reference for all items' page")
+      And("I click radio option No on the 'You have added 1 additional reference for all items' page")
       AddAnotherPageAdditionalReferencePage.answerAddAnother("No", "1")
 
       //  ## Additional Information

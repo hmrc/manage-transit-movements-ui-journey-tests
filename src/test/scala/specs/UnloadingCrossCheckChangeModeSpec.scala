@@ -113,7 +113,7 @@ class UnloadingCrossCheckChangeModeSpec extends BaseSpec with GivenWhenThen with
     UnloadingFESealsBrokenPage.selectAndContinue("No")
 
     And(
-      "I choose radio option No on the Were there any discrepancies between the transit movement and unloading permission? page"
+      "I choose radio option Yes on the Were there any discrepancies between the transit movement and unloading permission? page"
     )
     UnloadingFEDifferencesPage.selectAndContinue("Yes")
   }
