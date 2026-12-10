@@ -32,6 +32,10 @@ package specs
  * limitations under the License.
  */
 
+import specpage.Departures.DeclarationSummary.DeclarationSummaryPage
+import specpage.Departures.TraderDetails.Consignor.AddConsignorContactPersonPage
+import specpage.Departures.TraderDetails.TransitHolder.AddHolderContactPersonPage
+import specpage.Departures.Transport.TransportEquipmentCharges.AddPaymentMethodPage
 import specpage.CommonPages.AuthorityWizardPage
 import specpage.Departures.Documents.Documents.AddAdditionalInformationPage
 import specpage.Departures.PreTaskList.NewLocalReferenceNumberPage
@@ -52,9 +56,6 @@ import specpage.CommonPages.CommonPage
 import specpage.Departures.Guarantee.AddAnotherGuaranteePage
 import specpage.Departures.Guarantee.ConfirmRemoveGuaranteePage
 import specpage.Departures.Guarantee.GuaranteeLiabilityAmountPage
-import specsteps.TaskListStepDefSteps.*
-import specsteps.TraderDetailsStepDefSteps.*
-import specsteps.TransportEquipmentChargesStepDefSteps.*
 import org.scalatest.GivenWhenThen
 
 class DepartureAmendDeclarationSpec extends BaseSpec with GivenWhenThen {
@@ -88,40 +89,40 @@ class DepartureAmendDeclarationSpec extends BaseSpec with GivenWhenThen {
       ManagedFEAmendDeclarationErrorsPage.amendErrors()
 
       And("I should see Error status for trader details on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Error", "trader details")
+      DeclarationSummaryPage.checkStatus("trader details", "Error")
 
       And("I should see Error status for route details on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Error", "route details")
+      DeclarationSummaryPage.checkStatus("route details", "Error")
 
       And("I should see Error status for transport details on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Error", "transport details")
+      DeclarationSummaryPage.checkStatus("transport details", "Error")
 
       And("I should see Error status for documents on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Error", "documents")
+      DeclarationSummaryPage.checkStatus("documents", "Error")
 
       And("I should see Error status for items on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Error", "items")
+      DeclarationSummaryPage.checkStatus("items", "Error")
 
       And("I should see Error status for guarantee details on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Error", "guarantee details")
+      DeclarationSummaryPage.checkStatus("guarantee details", "Error")
 
       And("I click on the Amend trader details link on the Declaration summary page")
-      thenIclickOnTheLinkOnTheDeclarationSummaryPage("Amend trader details")
+      DeclarationSummaryPage.openSection("Amend trader details")
 
       And("I click the Change link for Do you want to add a contact? on the Trader details Check your answers page")
       CYAPage.clickChangeLink("Do you want to add a contact?")
 
       And("I choose radio option No on the Do you want to add a contact for the transit holder? page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddAContactForTheTransitHolderPage("No")
+      AddHolderContactPersonPage.selectAndContinue("No")
 
       And("I submit on the Check your answers section Trader details page")
       CYAPage.submitAnswers("Trader details")
 
       And("I should see Amended status for trader details on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Amended", "trader details")
+      DeclarationSummaryPage.checkStatus("trader details", "Amended")
 
       And("I click on the Amend route details link on the Declaration summary page")
-      thenIclickOnTheLinkOnTheDeclarationSummaryPage("Amend route details")
+      DeclarationSummaryPage.openSection("Amend route details")
 
       And(
         "I click the Change link for Do you want to add a contact for the location of goods? on the Route details Check your answers page"
@@ -135,10 +136,10 @@ class DepartureAmendDeclarationSpec extends BaseSpec with GivenWhenThen {
       CYAPage.submitAnswers("Route details")
 
       And("I should see Amended status for route details on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Amended", "route details")
+      DeclarationSummaryPage.checkStatus("route details", "Amended")
 
       And("I click on the Amend transport details link on the Declaration summary page")
-      thenIclickOnTheLinkOnTheDeclarationSummaryPage("Amend transport details")
+      DeclarationSummaryPage.openSection("Amend transport details")
 
       And(
         "I click the Change link for Do you want to add a method of payment for transport charges? on the Transport details Check your answers page"
@@ -146,16 +147,16 @@ class DepartureAmendDeclarationSpec extends BaseSpec with GivenWhenThen {
       CYAPage.clickChangeLink("Do you want to add a method of payment for transport charges?")
 
       And("I choose radio option No on the Do you want to add a method of payment for transport charges? page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddAMethodOfPaymentForTransportChargesPage("No")
+      AddPaymentMethodPage.selectAndContinue("No")
 
       And("I submit on the Check your answers section Transport details page")
       CYAPage.submitAnswers("Transport details")
 
       And("I should see Amended status for transport details on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Amended", "transport details")
+      DeclarationSummaryPage.checkStatus("transport details", "Amended")
 
       And("I click on the Amend documents link on the Declaration summary page")
-      thenIclickOnTheLinkOnTheDeclarationSummaryPage("Amend")
+      DeclarationSummaryPage.openSection("Amend")
 
       And("I click the Change link on the You have added 3 documents page")
       DocumentAddAnotherPage.followLink("Change", "3")
@@ -175,10 +176,10 @@ class DepartureAmendDeclarationSpec extends BaseSpec with GivenWhenThen {
       DocumentAddAnotherPage.answerAddAnother("No", "3")
 
       And("I should see Amended status for documents on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Amended", "documents")
+      DeclarationSummaryPage.checkStatus("documents", "Amended")
 
       And("I click on the Amend items link on the Declaration summary page")
-      thenIclickOnTheLinkOnTheDeclarationSummaryPage("Amend items")
+      DeclarationSummaryPage.openSection("Amend items")
 
       And("I click the Change link on the You have added 1 item page")
       ItemsAddAnotherPage.followLink("Change", "1")
@@ -196,10 +197,10 @@ class DepartureAmendDeclarationSpec extends BaseSpec with GivenWhenThen {
       ItemsAddAnotherPage.answerAddAnother("No", "1")
 
       And("I should see Amended status for items on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Amended", "items")
+      DeclarationSummaryPage.checkStatus("items", "Amended")
 
       And("I click on the Amend guarantee details link on the Declaration summary page")
-      thenIclickOnTheLinkOnTheDeclarationSummaryPage("Amend")
+      DeclarationSummaryPage.openSection("Amend")
 
       And("I click the Change link on the You have added 4 guarantees page")
       AddAnotherGuaranteePage.followLink("Change", "4")
@@ -217,10 +218,10 @@ class DepartureAmendDeclarationSpec extends BaseSpec with GivenWhenThen {
       AddAnotherGuaranteePage.answerAddAnother("No", "4")
 
       And("I should see Amended status for guarantee details on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Amended", "guarantee details")
+      DeclarationSummaryPage.checkStatus("guarantee details", "Amended")
 
       And("I click the Confirm and resend button on the Declaration summary page")
-      andIclickTheConfirmAndResendConfirmAndSendButtonOnTheDeclarationSummaryPage()
+      DeclarationSummaryPage.continueToNextPage()
 
       And("I click the Sign out link on the Departure declaration sent page")
       DepartureConfirmationPage.followConfirmationLink("Sign out")
@@ -259,40 +260,40 @@ class DepartureAmendDeclarationSpec extends BaseSpec with GivenWhenThen {
       NewLocalReferenceNumberPage.enterRandomReference()
 
       And("I should see Error status for trader details on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Error", "trader details")
+      DeclarationSummaryPage.checkStatus("trader details", "Error")
 
       And("I should see Error status for route details on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Error", "route details")
+      DeclarationSummaryPage.checkStatus("route details", "Error")
 
       And("I should see Error status for transport details on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Error", "transport details")
+      DeclarationSummaryPage.checkStatus("transport details", "Error")
 
       And("I should see Error status for documents on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Error", "documents")
+      DeclarationSummaryPage.checkStatus("documents", "Error")
 
       And("I should see Error status for items on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Error", "items")
+      DeclarationSummaryPage.checkStatus("items", "Error")
 
       And("I should see Error status for guarantee details on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Error", "guarantee details")
+      DeclarationSummaryPage.checkStatus("guarantee details", "Error")
 
       And("I click on the Amend trader details link on the Declaration summary page")
-      thenIclickOnTheLinkOnTheDeclarationSummaryPage("Amend")
+      DeclarationSummaryPage.openSection("Amend")
 
       And("I click the Change link for Do you want to add a contact? on the Trader details Check your answers page")
       CYAPage.clickChangeLink("Do you want to add a contact?")
 
       And("I choose radio option No on the Do you want to add a contact for the transit holder? page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddAContactForTheTransitHolderPage("No")
+      AddHolderContactPersonPage.selectAndContinue("No")
 
       And("I submit on the Check your answers section Trader details page")
       CYAPage.submitAnswers("Trader details")
 
       And("I should see Amended status for trader details on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Amended", "trader details")
+      DeclarationSummaryPage.checkStatus("trader details", "Amended")
 
       And("I click on the Amend route details link on the Declaration summary page")
-      thenIclickOnTheLinkOnTheDeclarationSummaryPage("Amend")
+      DeclarationSummaryPage.openSection("Amend")
 
       And(
         "I click the Change link for Do you want to add a contact for the location of goods? on the Route details Check your answers page"
@@ -306,10 +307,10 @@ class DepartureAmendDeclarationSpec extends BaseSpec with GivenWhenThen {
       CYAPage.submitAnswers("Route details")
 
       And("I should see Amended status for route details on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Amended", "route details")
+      DeclarationSummaryPage.checkStatus("route details", "Amended")
 
       And("I click on the Amend transport details link on the Declaration summary page")
-      thenIclickOnTheLinkOnTheDeclarationSummaryPage("Amend")
+      DeclarationSummaryPage.openSection("Amend")
 
       And(
         "I click the Change link for Do you want to add a method of payment for transport charges? on the Transport details Check your answers page"
@@ -317,16 +318,16 @@ class DepartureAmendDeclarationSpec extends BaseSpec with GivenWhenThen {
       CYAPage.clickChangeLink("Do you want to add a method of payment for transport charges?")
 
       And("I choose radio option No on the Do you want to add a method of payment for transport charges? page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddAMethodOfPaymentForTransportChargesPage("No")
+      AddPaymentMethodPage.selectAndContinue("No")
 
       And("I submit on the Check your answers section Transport details page")
       CYAPage.submitAnswers("Transport details")
 
       And("I should see Amended status for transport details on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Amended", "transport details")
+      DeclarationSummaryPage.checkStatus("transport details", "Amended")
 
       And("I click on the Amend documents link on the Declaration summary page")
-      thenIclickOnTheLinkOnTheDeclarationSummaryPage("Amend")
+      DeclarationSummaryPage.openSection("Amend")
 
       And("I click the Change link on the You have added 3 documents page")
       DocumentAddAnotherPage.followLink("Change", "3")
@@ -346,10 +347,10 @@ class DepartureAmendDeclarationSpec extends BaseSpec with GivenWhenThen {
       DocumentAddAnotherPage.answerAddAnother("No", "3")
 
       And("I should see Amended status for documents on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Amended", "documents")
+      DeclarationSummaryPage.checkStatus("documents", "Amended")
 
       And("I click on the Amend items link on the Declaration summary page")
-      thenIclickOnTheLinkOnTheDeclarationSummaryPage("Amend items")
+      DeclarationSummaryPage.openSection("Amend items")
 
       And("I click the Change link on the You have added 1 item page")
       ItemsAddAnotherPage.followLink("Change", "1")
@@ -367,10 +368,10 @@ class DepartureAmendDeclarationSpec extends BaseSpec with GivenWhenThen {
       ItemsAddAnotherPage.answerAddAnother("No", "1")
 
       And("I should see Amended status for items on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Amended", "items")
+      DeclarationSummaryPage.checkStatus("items", "Amended")
 
       And("I click on the Amend guarantee details link on the Declaration summary page")
-      thenIclickOnTheLinkOnTheDeclarationSummaryPage("Amend")
+      DeclarationSummaryPage.openSection("Amend")
 
       And("I click the Change link on the You have added 4 guarantees page")
       AddAnotherGuaranteePage.followLink("Change", "4")
@@ -388,10 +389,10 @@ class DepartureAmendDeclarationSpec extends BaseSpec with GivenWhenThen {
       AddAnotherGuaranteePage.answerAddAnother("No", "4")
 
       And("I should see Amended status for guarantee details on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Amended", "guarantee details")
+      DeclarationSummaryPage.checkStatus("guarantee details", "Amended")
 
       And("I click the Confirm and resend button on the Declaration summary page")
-      andIclickTheConfirmAndResendConfirmAndSendButtonOnTheDeclarationSummaryPage()
+      DeclarationSummaryPage.continueToNextPage()
 
       And("I click the Sign out link on the Departure declaration sent page")
       DepartureConfirmationPage.followConfirmationLink("Sign out")
@@ -430,25 +431,25 @@ class DepartureAmendDeclarationSpec extends BaseSpec with GivenWhenThen {
       ManagedFEAmendDeclarationErrorsPage.amendErrors()
 
       And("I should see Error status for trader details on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Error", "trader details")
+      DeclarationSummaryPage.checkStatus("trader details", "Error")
 
       And("I should see Error status for route details on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Error", "route details")
+      DeclarationSummaryPage.checkStatus("route details", "Error")
 
       And("I should see Error status for transport details on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Error", "transport details")
+      DeclarationSummaryPage.checkStatus("transport details", "Error")
 
       And("I should see Error status for documents on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Error", "documents")
+      DeclarationSummaryPage.checkStatus("documents", "Error")
 
       And("I should see Error status for items on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Error", "items")
+      DeclarationSummaryPage.checkStatus("items", "Error")
 
       And("I should see Error status for guarantee details on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Error", "guarantee details")
+      DeclarationSummaryPage.checkStatus("guarantee details", "Error")
 
       And("I click on the Amend trader details link on the Declaration summary page")
-      thenIclickOnTheLinkOnTheDeclarationSummaryPage("Amend")
+      DeclarationSummaryPage.openSection("Amend")
 
       And(
         "I click the Change link for Do you want to add a contact for the consignor? on the Trader details Check your answers page"
@@ -456,16 +457,16 @@ class DepartureAmendDeclarationSpec extends BaseSpec with GivenWhenThen {
       CYAPage.clickChangeLink("Do you want to add a contact for the consignor?")
 
       And("I choose radio option No on the Do you want to add a contact for the consignor? page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddAContactForTheConsignorPage("No")
+      AddConsignorContactPersonPage.selectAndContinue("No")
 
       And("I submit on the Check your answers section Trader details page")
       CYAPage.submitAnswers("Trader details")
 
       And("I should see Amended status for trader details on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Amended", "trader details")
+      DeclarationSummaryPage.checkStatus("trader details", "Amended")
 
       And("I click on the Amend route details link on the Declaration summary page")
-      thenIclickOnTheLinkOnTheDeclarationSummaryPage("Amend")
+      DeclarationSummaryPage.openSection("Amend")
 
       And(
         "I click the Change link for Do you want to add a contact for the location of goods? on the Route details Check your answers page"
@@ -479,10 +480,10 @@ class DepartureAmendDeclarationSpec extends BaseSpec with GivenWhenThen {
       CYAPage.submitAnswers("Route details")
 
       And("I should see Amended status for route details on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Amended", "route details")
+      DeclarationSummaryPage.checkStatus("route details", "Amended")
 
       And("I click on the Amend transport details link on the Declaration summary page")
-      thenIclickOnTheLinkOnTheDeclarationSummaryPage("Amend")
+      DeclarationSummaryPage.openSection("Amend")
 
       And(
         "I click the Change link for Do you want to add a method of payment for transport charges? on the Transport details Check your answers page"
@@ -490,16 +491,16 @@ class DepartureAmendDeclarationSpec extends BaseSpec with GivenWhenThen {
       CYAPage.clickChangeLink("Do you want to add a method of payment for transport charges?")
 
       And("I choose radio option No on the Do you want to add a method of payment for transport charges? page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddAMethodOfPaymentForTransportChargesPage("No")
+      AddPaymentMethodPage.selectAndContinue("No")
 
       And("I submit on the Check your answers section Transport details page")
       CYAPage.submitAnswers("Transport details")
 
       And("I should see Amended status for transport details on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Amended", "transport details")
+      DeclarationSummaryPage.checkStatus("transport details", "Amended")
 
       And("I click on the Amend documents link on the Declaration summary page")
-      thenIclickOnTheLinkOnTheDeclarationSummaryPage("Amend")
+      DeclarationSummaryPage.openSection("Amend")
 
       And("I click the Change link on the You have added 3 documents page")
       DocumentAddAnotherPage.followLink("Change", "3")
@@ -519,10 +520,10 @@ class DepartureAmendDeclarationSpec extends BaseSpec with GivenWhenThen {
       DocumentAddAnotherPage.answerAddAnother("No", "3")
 
       And("I should see Amended status for documents on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Amended", "documents")
+      DeclarationSummaryPage.checkStatus("documents", "Amended")
 
       And("I click on the Amend items link on the Declaration summary page")
-      thenIclickOnTheLinkOnTheDeclarationSummaryPage("Amend")
+      DeclarationSummaryPage.openSection("Amend")
 
       And("I click the Change link on the You have added 1 item page")
       ItemsAddAnotherPage.followLink("Change", "1")
@@ -540,10 +541,10 @@ class DepartureAmendDeclarationSpec extends BaseSpec with GivenWhenThen {
       ItemsAddAnotherPage.answerAddAnother("No", "1")
 
       And("I should see Amended status for items on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Amended", "items")
+      DeclarationSummaryPage.checkStatus("items", "Amended")
 
       And("I click on the Amend guarantee details link on the Declaration summary page")
-      thenIclickOnTheLinkOnTheDeclarationSummaryPage("Amend guarantee details")
+      DeclarationSummaryPage.openSection("Amend guarantee details")
 
       And("I click the Change link on the You have added 4 guarantees page")
       AddAnotherGuaranteePage.followLink("Change", "4")
@@ -561,10 +562,10 @@ class DepartureAmendDeclarationSpec extends BaseSpec with GivenWhenThen {
       AddAnotherGuaranteePage.answerAddAnother("No", "4")
 
       And("I should see Amended status for guarantee details on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Amended", "guarantee details")
+      DeclarationSummaryPage.checkStatus("guarantee details", "Amended")
 
       And("I click the Confirm and resend button on the Declaration summary page")
-      andIclickTheConfirmAndResendConfirmAndSendButtonOnTheDeclarationSummaryPage()
+      DeclarationSummaryPage.continueToNextPage()
 
       And("I click the Sign out link on the Departure declaration sent page")
       DepartureConfirmationPage.followConfirmationLink("Sign out")
@@ -600,25 +601,25 @@ class DepartureAmendDeclarationSpec extends BaseSpec with GivenWhenThen {
       ManagedFEAmendGuaranteeErrorsPage.amendErrors()
 
       And("I should see Completed status for trader details on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Completed", "trader details")
+      DeclarationSummaryPage.checkStatus("trader details", "Completed")
 
       And("I should see Completed status for route details on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Completed", "route details")
+      DeclarationSummaryPage.checkStatus("route details", "Completed")
 
       And("I should see Completed status for transport details on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Completed", "transport details")
+      DeclarationSummaryPage.checkStatus("transport details", "Completed")
 
       And("I should see Completed status for documents on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Completed", "documents")
+      DeclarationSummaryPage.checkStatus("documents", "Completed")
 
       And("I should see Completed status for items on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Completed", "items")
+      DeclarationSummaryPage.checkStatus("items", "Completed")
 
       And("I should see Error status for guarantee details on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Error", "guarantee details")
+      DeclarationSummaryPage.checkStatus("guarantee details", "Error")
 
       And("I click on the Amend guarantee details link on the Declaration summary page")
-      thenIclickOnTheLinkOnTheDeclarationSummaryPage("Amend")
+      DeclarationSummaryPage.openSection("Amend")
 
       And("I click the Remove link on the You have added 4 guarantees page")
       AddAnotherGuaranteePage.followLink("Remove", "4")
@@ -630,7 +631,7 @@ class DepartureAmendDeclarationSpec extends BaseSpec with GivenWhenThen {
       AddAnotherGuaranteePage.answerAddAnother("No", "3")
 
       And("I click the Confirm and resend button on the Declaration summary page")
-      andIclickTheConfirmAndResendConfirmAndSendButtonOnTheDeclarationSummaryPage()
+      DeclarationSummaryPage.continueToNextPage()
 
       And("I click the Sign out link on the Departure declaration sent page")
       DepartureConfirmationPage.followConfirmationLink("Sign out")
@@ -660,7 +661,7 @@ class DepartureAmendDeclarationSpec extends BaseSpec with GivenWhenThen {
       ManagedFEDepartureDeclarationsPage.openDeparture("Amend declaration", "25GB000246TK0E6WJ1")
 
       And("I click on the Edit trader details link on the Declaration summary page")
-      thenIclickOnTheLinkOnTheDeclarationSummaryPage("Edit trader details")
+      DeclarationSummaryPage.openSection("Edit trader details")
 
       And(
         "I click the Change link for Do you want to add a contact for the consignor? on the Trader details Check your answers page"
@@ -668,7 +669,7 @@ class DepartureAmendDeclarationSpec extends BaseSpec with GivenWhenThen {
       CYAPage.clickChangeLink("Do you want to add a contact for the consignor?")
 
       And("I choose radio option No on the Do you want to add a contact for the consignor? page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddAContactForTheConsignorPage("No")
+      AddConsignorContactPersonPage.selectAndContinue("No")
 
       When("I submit an IE029 Release For Transit")
       ApiHelper.insertXML("IE029 Release For Transit")

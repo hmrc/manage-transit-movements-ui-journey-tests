@@ -32,6 +32,7 @@ package specs
  * limitations under the License.
  */
 
+import specpage.Departures.DeclarationSummary.DeclarationSummaryPage
 import specpage.CommonPages.AuthorityWizardPage
 import specpage.Departures.PreTaskList.AdditionalDeclarationTypePage
 import specpage.Departures.PreTaskList.DeclarationTypePage
@@ -67,7 +68,6 @@ import specpage.ConfirmCancellationPage
 import specpage.Departures.Guarantee.GuaranteeBForTIRDeclarationPage
 import specpage.Departures.PreTaskList.GenericCYAPage
 import org.scalatest.GivenWhenThen
-import specsteps.TaskListStepDefSteps.*
 
 class ManageTransitMovementsDeparturesP6Spec extends BaseSpec with GivenWhenThen {
 
@@ -127,13 +127,13 @@ class ManageTransitMovementsDeparturesP6Spec extends BaseSpec with GivenWhenThen
 
       // -------------------------Guarantee details-------------------------
       When("I click the Add guarantee details link on the Declaration summary page")
-      thenIclickTheLinkOnTheDeclarationSummaryPage("Add guarantee details")
+      DeclarationSummaryPage.openSection("Add guarantee details")
 
       Then("I click the Continue button on the 'Guarantee added for TIR declaration' page")
       GuaranteeBForTIRDeclarationPage.continueToNextPage()
 
       And("I click on the Back to transit movements link on the 'Declaration summary' page")
-      thenIclickOnTheLinkOnTheDeclarationSummaryPage("Back to transit movements")
+      DeclarationSummaryPage.openSection("Back to transit movements")
 
       And("I click on the View draft departure declarations link on the Manage your transit movements page")
       ManageTransitMovementsPage.followLink("View draft departure declarations")
@@ -244,7 +244,7 @@ class ManageTransitMovementsDeparturesP6Spec extends BaseSpec with GivenWhenThen
       ManagedFEAmendDeclarationErrorsPage.amendErrors()
 
       Then("I should be on the Declaration summary page")
-      thenIshouldbeOnTheDeclarationSummaryPage()
+      DeclarationSummaryPage.loadPage()
 
       And("I sign out")
       CommonPage.signOut()

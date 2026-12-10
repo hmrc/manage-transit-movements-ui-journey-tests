@@ -32,6 +32,7 @@ package specs
  * limitations under the License.
  */
 
+import specpage.Departures.DeclarationSummary.DeclarationSummaryPage
 import specpage.CommonPages.AuthorityWizardPage
 import specpage.Departures.Documents.Documents.AddAdditionalInformationPage
 import specpage.ManageTransitMovementsPage
@@ -44,7 +45,6 @@ import specpage.ManagedFEDepartureDeclarationsPage
 import specpage.CommonPages.CYAPage
 import specpage.CommonPages.CommonPage
 import org.scalatest.GivenWhenThen
-import specsteps.TaskListStepDefSteps.*
 
 class NotificationToAmendDeclarationSpec extends BaseSpec with GivenWhenThen {
 
@@ -81,26 +81,26 @@ class NotificationToAmendDeclarationSpec extends BaseSpec with GivenWhenThen {
       And("I click on the Amend errors button on the Amend declaration errors page")
       ManagedFEAmendDeclarationErrorsPage.amendErrors()
 
-      And("I should see Error status for trader details on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Completed", "trader details")
+      And("I should see Completed status for trader details on the Declaration summary page")
+      DeclarationSummaryPage.checkStatus("trader details", "Completed")
 
-      And("I should see Error status for route details on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Completed", "route details")
+      And("I should see Completed status for route details on the Declaration summary page")
+      DeclarationSummaryPage.checkStatus("route details", "Completed")
 
-      And("I should see Error status for transport details on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Completed", "transport details")
+      And("I should see Completed status for transport details on the Declaration summary page")
+      DeclarationSummaryPage.checkStatus("transport details", "Completed")
 
       And("I should see Error status for documents on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Error", "documents")
+      DeclarationSummaryPage.checkStatus("documents", "Error")
 
-      And("I should see Error status for items on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Completed", "items")
+      And("I should see Completed status for items on the Declaration summary page")
+      DeclarationSummaryPage.checkStatus("items", "Completed")
 
-      And("I should see Error status for guarantee details on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Completed", "guarantee details")
+      And("I should see Completed status for guarantee details on the Declaration summary page")
+      DeclarationSummaryPage.checkStatus("guarantee details", "Completed")
 
       And("I click on the Amend documents link on the Declaration summary page")
-      thenIclickOnTheLinkOnTheDeclarationSummaryPage("Amend")
+      DeclarationSummaryPage.openSection("Amend")
 
       And("I click the Change link on the You have added 3 documents page")
       DocumentAddAnotherPage.followLink("Change", "3")
@@ -120,10 +120,10 @@ class NotificationToAmendDeclarationSpec extends BaseSpec with GivenWhenThen {
       DocumentAddAnotherPage.answerAddAnother("No", "3")
 
       And("I should see Amended status for documents on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Amended", "documents")
+      DeclarationSummaryPage.checkStatus("documents", "Amended")
 
       And("I click the Confirm and resend button on the Declaration summary page")
-      andIclickTheConfirmAndResendConfirmAndSendButtonOnTheDeclarationSummaryPage()
+      DeclarationSummaryPage.continueToNextPage()
 
       And("I click the Sign out link on the Departure declaration sent page")
       DepartureConfirmationPage.followConfirmationLink("Sign out")
@@ -233,26 +233,26 @@ class NotificationToAmendDeclarationSpec extends BaseSpec with GivenWhenThen {
       And("I click on the Amend errors button on the Amend declaration errors page")
       ManagedFEAmendDeclarationErrorsPage.amendErrors()
 
-      And("I should see Error status for trader details on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Completed", "trader details")
+      And("I should see Completed status for trader details on the Declaration summary page")
+      DeclarationSummaryPage.checkStatus("trader details", "Completed")
 
-      And("I should see Error status for route details on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Completed", "route details")
+      And("I should see Completed status for route details on the Declaration summary page")
+      DeclarationSummaryPage.checkStatus("route details", "Completed")
 
-      And("I should see Error status for transport details on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Completed", "transport details")
+      And("I should see Completed status for transport details on the Declaration summary page")
+      DeclarationSummaryPage.checkStatus("transport details", "Completed")
 
       And("I should see Error status for documents on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Error", "documents")
+      DeclarationSummaryPage.checkStatus("documents", "Error")
 
-      And("I should see Error status for items on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Completed", "items")
+      And("I should see Completed status for items on the Declaration summary page")
+      DeclarationSummaryPage.checkStatus("items", "Completed")
 
-      And("I should see Error status for guarantee details on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Completed", "guarantee details")
+      And("I should see Completed status for guarantee details on the Declaration summary page")
+      DeclarationSummaryPage.checkStatus("guarantee details", "Completed")
 
       And("I click on the Amend documents link on the Declaration summary page")
-      thenIclickOnTheLinkOnTheDeclarationSummaryPage("Amend")
+      DeclarationSummaryPage.openSection("Amend")
 
       And("I click the Change link on the You have added 3 documents page")
       DocumentAddAnotherPage.followLink("Change", "3")
@@ -272,10 +272,10 @@ class NotificationToAmendDeclarationSpec extends BaseSpec with GivenWhenThen {
       DocumentAddAnotherPage.answerAddAnother("No", "3")
 
       And("I should see Amended status for documents on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Amended", "documents")
+      DeclarationSummaryPage.checkStatus("documents", "Amended")
 
       And("I click the Confirm and resend button on the Declaration summary page")
-      andIclickTheConfirmAndResendConfirmAndSendButtonOnTheDeclarationSummaryPage()
+      DeclarationSummaryPage.continueToNextPage()
 
       And("I click the Sign out link on the Departure declaration sent page")
       DepartureConfirmationPage.followConfirmationLink("Sign out")

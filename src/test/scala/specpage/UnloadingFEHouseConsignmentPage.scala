@@ -86,4 +86,23 @@ object UnloadingFEHouseConsignmentPage extends Page {
     this
   }
 
+  def followItemLink(changeLinkText: String, section: String, index: String): Unit =
+    loadPage(index)
+      .selectSection(section)
+      .selectItem(section)
+      .clickLinkByIdBySection(changeLinkText)
+
+  def followItemSubsectionLink(changeLinkText: String, index: String, subSection: String, section: String): Unit =
+    loadPage(index)
+      .selectSection(section)
+      .selectItem(section)
+      .selectSectionChild(subSection)
+      .selectSubSection(subSection)
+      .clickLinkByIdBySection(changeLinkText)
+
+  def followItemSectionLink(changeLinkText: String, section: String, index: String): Unit =
+    loadPage(index)
+      .selectItemSection(section)
+      .clickLinkByIdBySection(changeLinkText)
+
 }

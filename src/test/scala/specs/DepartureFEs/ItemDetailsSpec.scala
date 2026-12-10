@@ -32,6 +32,7 @@ package specs.DepartureFEs
  * limitations under the License.
  */
 
+import specpage.Departures.DeclarationSummary.DeclarationSummaryPage
 import specpage.CommonPages.AuthorityWizardPage
 import specpage.ManageTransitMovementsPage
 import uk.gov.hmrc.test.ui.utils.CacheHelper
@@ -89,7 +90,6 @@ import specpage.CommonPages.CYAPage
 import specpage.CommonPages.CommonPage
 import specs.BaseSpec
 import org.scalatest.GivenWhenThen
-import specsteps.TaskListStepDefSteps.*
 
 class ItemDetailsSpec extends BaseSpec with GivenWhenThen {
 
@@ -113,7 +113,7 @@ class ItemDetailsSpec extends BaseSpec with GivenWhenThen {
       ManagedFEDraftDepartureDelcarationsPage.followDraftLink("1234567890TDGB")
 
       And("I click on the Add items link on the Declaration summary page")
-      thenIclickOnTheLinkOnTheDeclarationSummaryPage("Add items")
+      DeclarationSummaryPage.openSection("Add items")
 
       // Item Details
       And("I enter This is a description, with a comma on the 'Enter a description of item 1' page")
@@ -323,9 +323,9 @@ class ItemDetailsSpec extends BaseSpec with GivenWhenThen {
       And("I click radio option No on the 'You have added 1 item' page")
       ItemsAddAnotherPage.answerAddAnother("No", "1")
       Then("I should be on the Declaration summary page")
-      thenIshouldbeOnTheDeclarationSummaryPage()
+      DeclarationSummaryPage.loadPage()
       And("I should see Completed status for items on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Completed", "items")
+      DeclarationSummaryPage.checkStatus("items", "Completed")
 
       And("I sign out")
       CommonPage.signOut()
@@ -350,7 +350,7 @@ class ItemDetailsSpec extends BaseSpec with GivenWhenThen {
       ManagedFEDraftDepartureDelcarationsPage.followDraftLink("1234567890TDXI")
 
       And("I click on the Add items link on the Declaration summary page")
-      thenIclickOnTheLinkOnTheDeclarationSummaryPage("Add items")
+      DeclarationSummaryPage.openSection("Add items")
 
       // Item Details
       And("I enter This is a description on the 'Enter a description of item 1' page")
@@ -428,10 +428,10 @@ class ItemDetailsSpec extends BaseSpec with GivenWhenThen {
       ItemsAddAnotherPage.answerAddAnother("No", "1")
 
       Then("I should be on the Declaration summary page")
-      thenIshouldbeOnTheDeclarationSummaryPage()
+      DeclarationSummaryPage.loadPage()
 
       And("I should see Completed status for items on the Declaration summary page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Completed", "items")
+      DeclarationSummaryPage.checkStatus("items", "Completed")
 
     }
   }

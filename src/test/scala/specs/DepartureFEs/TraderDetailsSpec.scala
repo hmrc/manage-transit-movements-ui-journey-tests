@@ -48,6 +48,35 @@ package specs.DepartureFEs
  * limitations under the License.
  */
 
+import specpage.Departures.DeclarationSummary.DeclarationSummaryPage
+import specpage.Departures.TraderDetails.Consignee.ConsigneeAddressPage
+import specpage.Departures.TraderDetails.Consignee.ConsigneeCountryPage
+import specpage.Departures.TraderDetails.Consignee.ConsigneeEoriNumberOrTinPage
+import specpage.Departures.TraderDetails.Consignee.ConsigneeNamePage
+import specpage.Departures.TraderDetails.Consignee.IsConsigneeEoriNumberOrTinKnownPage
+import specpage.Departures.TraderDetails.Consignor.AddConsignorContactNamePage
+import specpage.Departures.TraderDetails.Consignor.AddConsignorContactPersonPage
+import specpage.Departures.TraderDetails.Consignor.AddConsignorContactPhoneNumberPage
+import specpage.Departures.TraderDetails.Consignor.ConsignorAddressPage
+import specpage.Departures.TraderDetails.Consignor.ConsignorCountryPage
+import specpage.Departures.TraderDetails.Consignor.ConsignorEoriNumberOrTinPage
+import specpage.Departures.TraderDetails.Consignor.ConsignorNamePage
+import specpage.Departures.TraderDetails.Consignor.IsConsignorEoriNumberOrTinKnownPage
+import specpage.Departures.TraderDetails.Representative.ActingAsRepresentativePage
+import specpage.Departures.TraderDetails.Representative.RepresentativeAddContactPage
+import specpage.Departures.TraderDetails.Representative.RepresentativeEoriNumbeOrTinPage
+import specpage.Departures.TraderDetails.Representative.RepresentativeNamePage
+import specpage.Departures.TraderDetails.Representative.RepresentativePhoneNumberPage
+import specpage.Departures.TraderDetails.SetReducedDataSetIndicatorPage
+import specpage.Departures.TraderDetails.TransitHolder.AddHolderContactNamePage
+import specpage.Departures.TraderDetails.TransitHolder.AddHolderContactPersonPage
+import specpage.Departures.TraderDetails.TransitHolder.AddHolderContactPhoneNumberPage
+import specpage.Departures.TraderDetails.TransitHolder.HolderAddressPage
+import specpage.Departures.TraderDetails.TransitHolder.HolderCountryPage
+import specpage.Departures.TraderDetails.TransitHolder.HolderEoriNumberOrTinPage
+import specpage.Departures.TraderDetails.TransitHolder.HolderNamePage
+import specpage.Departures.TraderDetails.TransitHolder.IsHolderEoriKnownPage
+import specpage.Departures.TraderDetails.TransitHolder.TirHolderIdPage
 import specpage.CommonPages.AuthorityWizardPage
 import specpage.ManageTransitMovementsPage
 import uk.gov.hmrc.test.ui.utils.CacheHelper
@@ -56,8 +85,6 @@ import specpage.CommonPages.CYAPage
 import specpage.CommonPages.CommonPage
 import specs.BaseSpec
 import org.scalatest.GivenWhenThen
-import specsteps.TaskListStepDefSteps.*
-import specsteps.TraderDetailsStepDefSteps.*
 
 class TraderDetailsSpec extends BaseSpec with GivenWhenThen {
 
@@ -86,79 +113,79 @@ class TraderDetailsSpec extends BaseSpec with GivenWhenThen {
       ManagedFEDraftDepartureDelcarationsPage.followDraftLink("1234567890TDGB")
 
       Then("I should be on the Declaration summary page")
-      thenIshouldbeOnTheDeclarationSummaryPage()
+      DeclarationSummaryPage.loadPage()
 
       And("I click the Add trader details link on the Declaration summary page")
-      thenIclickTheLinkOnTheDeclarationSummaryPage("Add trader details")
+      DeclarationSummaryPage.openSection("Add trader details")
 
       // Transit Holder
 
       And("I choose radio option Yes on the Do you know the transit holder’s EORI number? page")
-      andIchooseRadioOptionXOnTheDoYouKnowTheTransitHoldersEORINumberPage("Yes")
+      IsHolderEoriKnownPage.selectAndContinue("Yes")
 
       And("I enter GB123456123456 on the What is the transit holder’s EORI number? page")
-      andIenterOnTheWhatIsTheTransitHoldersEORINumberPage("GB123456123456")
+      HolderEoriNumberOrTinPage.enterAndContinue("GB123456123456")
 
       And("I choose radio option Yes on the Do you want to add a contact for the transit holder? page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddAContactForTheTransitHolderPage("Yes")
+      AddHolderContactPersonPage.selectAndContinue("Yes")
 
       And("I enter John contact on the 'What is the contact’s name?' page")
-      andIenterOnTheWhatIsTheContactsNamePage("John")
+      AddConsignorContactNamePage.enterAndContinue("John")
 
       And("I enter +2112212112 on the 'What is the phone number for the transit holder’s contact?' page")
-      andIenterOnTheWhatIsThePhoneNumberForTheTransitHoldersContactPage("+2112212112")
+      AddHolderContactPhoneNumberPage.enterAndContinue("+2112212112")
 
       And("I choose radio option Yes on the 'Are you acting as a representative?' page")
-      andIchooseRadioOptionXOnTheAreYouActingAsARepresentativePage("Yes")
+      ActingAsRepresentativePage.selectAndContinue("Yes")
 
       And("I enter FR123123132 on the representative 'What is your EORI number or TIN?' page")
-      andIenterOnTheRepresentativeWhatIsYourEORINumberOrTINPage("FR123123132")
+      RepresentativeEoriNumbeOrTinPage.enterAndContinue("FR123123132")
 
       And("I choose radio option Yes on the representative 'Do you want to add your details?' page")
-      andIchooseRadioOptionXOnTheRepresentativeDoYouWantToAddYourDetailsPage("Yes")
+      RepresentativeAddContactPage.selectAndContinue("Yes")
 
       And("I enter Marie Rep on the representative 'What is your name?' page")
-      andIenterOnTheRepresentativeWhatIsYourNamePage("Marie Rep")
+      RepresentativeNamePage.enterAndContinue("Marie Rep")
 
       And("I enter +11 1111 1111 on the representative 'What is your phone number?' page")
-      andIenterOnTheRepresentativeWhatIsYourPhoneNumberPage("+11 1111 1111")
+      RepresentativePhoneNumberPage.enterAndContinue("+11 1111 1111")
 
 //          ## Reduced data set operator (can only be true when security = 0)
       And("I choose radio option Yes on the 'Do you want to use a reduced data set?' page")
-      thenIchooseRadioOptionXOnTheDoYouWantToUseAReducedDataSetPage("Yes")
+      SetReducedDataSetIndicatorPage.selectAndContinue("Yes")
 
       //      ## Consignor
       And("I choose radio option Yes on the 'Do you know the consignor’s EORI number or TIN?' page")
-      andIchooseRadioOptionXOnTheDoYouKnowTheConsignorsEORINumberOrTINPage("Yes")
+      IsConsignorEoriNumberOrTinKnownPage.selectAndContinue("Yes")
 
       And("I enter IT12312313 on the 'What is the consignor’s EORI number or TIN?' page")
-      andIenterOnTheWhatIsTheConsignorsEORINumberOrTINPage("IT12312313")
+      ConsignorEoriNumberOrTinPage.enterAndContinue("IT12312313")
 
       //      ## Consignor contact
       And("I choose radio option Yes on the 'Do you want to add a contact for the consignor?' page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddAContactForTheConsignorPage("Yes")
+      AddConsignorContactPersonPage.selectAndContinue("Yes")
 
       And("I enter Pip Contact on the 'What is the contact’s name?' page")
-      andIenterNameOnTheWhatIsTheContactsNamePage("Pip Contact")
+      AddHolderContactNamePage.enterAndContinue("Pip Contact")
 
       And("I enter +123123123213 on the 'What is the phone number for the consignor’s contact?' page")
-      andIenterOnTheWhatIsThePhoneNumberForTheConsignorsContactPage("+123123123213")
+      AddConsignorContactPhoneNumberPage.enterAndContinue("+123123123213")
 
       //      ## Consignee
       And("I choose radio option Yes on the 'Do you know the consignee’s EORI number or TIN?' page")
-      andIchooseRadioOptionXOnTheDoYouKnowTheConsigneesEORINumberOrTINPage("Yes")
+      IsConsigneeEoriNumberOrTinKnownPage.selectAndContinue("Yes")
 
       And("I enter GE00101001 on the 'What is the consignee’s EORI number or TIN?' page")
-      andIenterOnTheWhatIsTheConsigneesEORINumberOrTINPage("GE00101001")
+      ConsigneeEoriNumberOrTinPage.enterAndContinue("GE00101001")
 
       And("I submit on the Check your answers section Trader details page")
       CYAPage.submitAnswers("Trader details")
 
       Then("I should be on the 'Declaration summary' page")
-      thenIshouldbeOnTheDeclarationSummaryPage()
+      DeclarationSummaryPage.loadPage()
 
       And("I should see Completed status for trader details on the 'Declaration summary' page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Completed", "trader details")
+      DeclarationSummaryPage.checkStatus("trader details", "Completed")
 
       And("I sign out")
       CommonPage.signOut()
@@ -182,75 +209,75 @@ class TraderDetailsSpec extends BaseSpec with GivenWhenThen {
       ManagedFEDraftDepartureDelcarationsPage.followDraftLink("1234567890TDGB")
 
       Then("I should be on the Declaration summary page")
-      thenIshouldbeOnTheDeclarationSummaryPage()
+      DeclarationSummaryPage.loadPage()
 
       And("I click the Add trader details link on the Declaration summary page")
-      thenIclickTheLinkOnTheDeclarationSummaryPage("Add trader details")
+      DeclarationSummaryPage.openSection("Add trader details")
 
       //    ## Transit Holder
-      And("I choose radio option Yes on the Do you know the transit holder’s EORI number? page")
-      andIchooseRadioOptionXOnTheDoYouKnowTheTransitHoldersEORINumberPage("No")
+      And("I choose radio option No on the Do you know the transit holder’s EORI number? page")
+      IsHolderEoriKnownPage.selectAndContinue("No")
 
       And("I enter Joe Blog on the 'What is the transit holder’s name?' page")
-      andIenterOnTheWhatIsTheTransitHoldersNamePage("Joe Blog")
+      HolderNamePage.enterAndContinue("Joe Blog")
 
       And("I select United Kingdom on the 'Which country is the transit holder based in?' page")
-      andIselectOnTheWhichCountryIsTheTransitHolderBasedInPage("United Kingdom")
+      HolderCountryPage.selectAndContinue("United Kingdom")
 
       And("I fill in the address on the 'What is the transit holder’s address?' page")
-      andIfillInTheAddressOnTheWhatIsTheTransitHoldersAddressPage()
+      HolderAddressPage.enterAddress()
 
       //      ## Transit holder's contact person's details
       And("I choose radio option No on the 'Do you want to add a contact for the transit holder?' page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddAContactForTheTransitHolderPage("No")
+      AddHolderContactPersonPage.selectAndContinue("No")
 
       //      ## Representative details
       And("I choose radio option No on the 'Are you acting as a representative?' page")
-      andIchooseRadioOptionXOnTheAreYouActingAsARepresentativePage("No")
+      ActingAsRepresentativePage.selectAndContinue("No")
 
       //      ## Reduced data set operator (can only be true when security = 0)
       And("I choose radio option No on the 'Do you want to use a reduced data set?' page")
-      thenIchooseRadioOptionXOnTheDoYouWantToUseAReducedDataSetPage("No")
+      SetReducedDataSetIndicatorPage.selectAndContinue("No")
 
       //      ## Consignor
       And("I choose radio option No on the 'Do you know the consignor’s EORI number or TIN?' page")
-      andIchooseRadioOptionXOnTheDoYouKnowTheConsignorsEORINumberOrTINPage("No")
+      IsConsignorEoriNumberOrTinKnownPage.selectAndContinue("No")
 
       And("I enter Pip Consignor on the 'What is the consignor’s name?' page")
-      andIenterOnTheWhatIsTheConsignorsNamePage("Pip Consignor")
+      ConsignorNamePage.enterAndContinue("Pip Consignor")
 
       And("I select United Kingdom on the 'Which country is the consignor based in?' page")
-      andIselectOnTheWhichCountryIsTheConsignorBasedInPage("United Kingdom")
+      ConsignorCountryPage.selectAndContinue("United Kingdom")
 
       And("I fill in the address on the 'What is the consignor’s address?' page")
-      andIfillInTheAddressOnTheWhatIsTheConsignorsAddressPage()
+      ConsignorAddressPage.enterAddress()
 
       //      ## Consignor contact
       And("I choose radio option No on the 'Do you want to add a contact for the consignor?' page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddAContactForTheConsignorPage("No")
+      AddConsignorContactPersonPage.selectAndContinue("No")
 
       //      ## Consignee
 
       And("I choose radio option No on the 'Do you know the consignee’s EORI number or TIN?' page")
-      andIchooseRadioOptionXOnTheDoYouKnowTheConsigneesEORINumberOrTINPage("No")
+      IsConsigneeEoriNumberOrTinKnownPage.selectAndContinue("No")
 
       And("I enter Simpson Blog Consignee on the 'What is the consignee’s name?' page")
-      andIenterOnTheWhatIsTheConsigneesNamePage("Simpson Blog Consignee")
+      ConsigneeNamePage.enterAndContinue("Simpson Blog Consignee")
 
       And("I select United Kingdom on the 'Which country is the consignee based in?' page")
-      andIselectOnTheWhichCountryIsTheConsigneeBasedInPage("United Kingdom")
+      ConsigneeCountryPage.selectAndContinue("United Kingdom")
 
       And("I fill in the address on the 'What is the consignee’s address?' page")
-      andIfillInTheAddressOnTheWhatIsTheConsigneesAddressPage()
+      ConsigneeAddressPage.enterAddress()
 
       And("I submit on the Check your answers section Trader details page")
       CYAPage.submitAnswers("Trader details")
 
       Then("I should be on the 'Declaration summary' page")
-      thenIshouldbeOnTheDeclarationSummaryPage()
+      DeclarationSummaryPage.loadPage()
 
       And("I should see Completed status for trader details on the 'Declaration summary' page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Completed", "trader details")
+      DeclarationSummaryPage.checkStatus("trader details", "Completed")
 
       And("I sign out")
       CommonPage.signOut()
@@ -274,56 +301,56 @@ class TraderDetailsSpec extends BaseSpec with GivenWhenThen {
       ManagedFEDraftDepartureDelcarationsPage.followDraftLink("1234567890TDXI")
 
       Then("I should be on the Declaration summary page")
-      thenIshouldbeOnTheDeclarationSummaryPage()
+      DeclarationSummaryPage.loadPage()
 
       And("I click the Add trader details link on the Declaration summary page")
-      thenIclickTheLinkOnTheDeclarationSummaryPage("Add trader details")
+      DeclarationSummaryPage.openSection("Add trader details")
 
       //       ## Transit holder
       And("I choose radio option Yes on the Do you know the transit holder’s EORI number? page")
-      andIchooseRadioOptionXOnTheDoYouKnowTheTransitHoldersEORINumberPage("Yes")
+      IsHolderEoriKnownPage.selectAndContinue("Yes")
 
       And("I enter GB123456123456 on the What is the transit holder’s EORI number? page")
-      andIenterOnTheWhatIsTheTransitHoldersEORINumberPage("GB123456123456")
+      HolderEoriNumberOrTinPage.enterAndContinue("GB123456123456")
 
       //      ## Transit holder's contact person's details
       And("I choose radio option No on the 'Do you want to add a contact for the transit holder?' page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddAContactForTheTransitHolderPage("No")
+      AddHolderContactPersonPage.selectAndContinue("No")
 
       //      ## Transit holder's TIR id
       And("I enter ABC/123/12345 on the 'What is the TIR holder’s identification number?' page")
-      andIenterOnTheWhatIsTheTIRHoldersIdentificationNumberPage("ABC/123/12345")
+      TirHolderIdPage.enterAndContinue("ABC/123/12345")
 
       //      ## Representative details
       And("I choose radio option No on the 'Are you acting as a representative?' page")
-      andIchooseRadioOptionXOnTheAreYouActingAsARepresentativePage("No")
+      ActingAsRepresentativePage.selectAndContinue("No")
 
       //      ## Consignor
       And("I choose radio option Yes on the 'Do you know the consignor’s EORI number or TIN?' page")
-      andIchooseRadioOptionXOnTheDoYouKnowTheConsignorsEORINumberOrTINPage("Yes")
+      IsConsignorEoriNumberOrTinKnownPage.selectAndContinue("Yes")
 
       And("I enter IT12312313 on the 'What is the consignor’s EORI number or TIN?' page")
-      andIenterOnTheWhatIsTheConsignorsEORINumberOrTINPage("IT12312313")
+      ConsignorEoriNumberOrTinPage.enterAndContinue("IT12312313")
 
       //      ## Consignor contact
       And("I choose radio option No on the 'Do you want to add a contact for the consignor?' page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddAContactForTheConsignorPage("No")
+      AddConsignorContactPersonPage.selectAndContinue("No")
 
       //      ## Consignee at header level
       And("I choose radio option Yes on the 'Do you know the consignee’s EORI number or TIN?' page")
-      andIchooseRadioOptionXOnTheDoYouKnowTheConsigneesEORINumberOrTINPage("Yes")
+      IsConsigneeEoriNumberOrTinKnownPage.selectAndContinue("Yes")
 
       And("I enter GE00101001 on the 'What is the consignee’s EORI number or TIN?' page")
-      andIenterOnTheWhatIsTheConsigneesEORINumberOrTINPage("GE00101001")
+      ConsigneeEoriNumberOrTinPage.enterAndContinue("GE00101001")
 
       And("I submit on the Check your answers section Trader details page")
       CYAPage.submitAnswers("Trader details")
 
       Then("I should be on the 'Declaration summary' page")
-      thenIshouldbeOnTheDeclarationSummaryPage()
+      DeclarationSummaryPage.loadPage()
 
       And("I should see Completed status for trader details on the 'Declaration summary' page")
-      andIshouldSeeXStatusForOnTheDeclarationSummaryPage("Completed", "trader details")
+      DeclarationSummaryPage.checkStatus("trader details", "Completed")
 
       And("I sign out")
       CommonPage.signOut()

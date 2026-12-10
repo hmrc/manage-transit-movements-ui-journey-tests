@@ -32,6 +32,7 @@ package specs
  * limitations under the License.
  */
 
+import specpage.UnloadingFEIsRevisedUnloadingProcedurePage
 import specpage.CommonPages.AuthorityWizardPage
 import specpage.ManageTransitMovementsPage
 import uk.gov.hmrc.test.ui.utils.ApiHelper
@@ -39,7 +40,6 @@ import specpage.CommonPages.CommonPage
 import specpage.ManagedFEArrivalNotificationsPage
 import specpage.ManagedFEReviewNotificationErrorsPage
 import specpage.ManagedFEReviewUnloadingRemarksErrorsPage
-import specsteps.UnloadingStepDefSteps.*
 import org.scalatest.GivenWhenThen
 
 class ManageTransitMovementsArrivalsP6Spec extends BaseSpec with GivenWhenThen {
@@ -63,7 +63,7 @@ class ManageTransitMovementsArrivalsP6Spec extends BaseSpec with GivenWhenThen {
       ManagedFEArrivalNotificationsPage.openArrival("Make unloading remarks", "25GB000246TK0E6WJ1")
 
       Then("I should be on the Do you want to use the revised unloading procedure? page")
-      thenIshouldBeOnTheDoYouWantToUseTheRevisedUnloadingProcedurePage()
+      UnloadingFEIsRevisedUnloadingProcedurePage.loadPage()
 
       And("I sign out")
       CommonPage.signOut()

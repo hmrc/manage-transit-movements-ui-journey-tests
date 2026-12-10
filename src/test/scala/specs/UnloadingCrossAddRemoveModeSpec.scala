@@ -32,6 +32,91 @@ package specs
  * limitations under the License.
  */
 
+import specpage.PresentationNotificationTransportEquipmentIncrementPage
+import specpage.UnloadingFEAddAdditionalInformationForDocumentPage
+import specpage.UnloadingFEAddAnotherDepartureMeansOfTransportHCPage
+import specpage.UnloadingFEAddAnotherForTransportEquipmentPage
+import specpage.UnloadingFEAddDocumentTypeForHouseConsignmentPage
+import specpage.UnloadingFEAddDocumentTypePage
+import specpage.UnloadingFEAdditionalInformationPage
+import specpage.UnloadingFEAdditionalReferenceAddAnotherHCPage
+import specpage.UnloadingFEAdditionalReferenceHouseConsignmentItemTypePage
+import specpage.UnloadingFEAdditionalReferenceHouseConsignmentTypePage
+import specpage.UnloadingFEConsignmentCrossCheckPage
+import specpage.UnloadingFEContainerIdentificationNumberforTransportEquipmentPage
+import specpage.UnloadingFECountryOfRoutingAddAnotherPage
+import specpage.UnloadingFECountryOfRoutingCountryPage
+import specpage.UnloadingFECountryOfRoutingRemoveCountryPage
+import specpage.UnloadingFEDepMeansAddAnotherDepartureMeansOfTransportPage
+import specpage.UnloadingFEDepMeansAddIdentificationNumberForDepartureMeansOfTransportPage
+import specpage.UnloadingFEDepMeansAddIdentificationTypeForDepartureMeansOfTransportPage
+import specpage.UnloadingFEDepMeansAddRegisterCountryForDepartureMeansOfTransportPage
+import specpage.UnloadingFEDepMeansCountryTypeVehicleRegisteredPage
+import specpage.UnloadingFEDepMeansHouseConsignmentIdentificationForDepartureMeansOfTransportPage
+import specpage.UnloadingFEDepMeansIdentificationForDepartureMeansOfTransportPage
+import specpage.UnloadingFEDepMeansIdentificationNumberForDepartureTransportMeansPage
+import specpage.UnloadingFEDepMeansRemoveDepartureMeansOfTransportPage
+import specpage.UnloadingFEDifferencesPage
+import specpage.UnloadingFEDocumentsAddAnotherDocumentsHCPage
+import specpage.UnloadingFEDocumentsAddAnotherDocumentsPage
+import specpage.UnloadingFEDocumentsReferenceNumberPage
+import specpage.UnloadingFEEnterCUSCodePage
+import specpage.UnloadingFEEnterCommodityCodePage
+import specpage.UnloadingFEEnterGrossWeightHCPage
+import specpage.UnloadingFEEnterGrossWeightPage
+import specpage.UnloadingFEEnterNetWeightPage
+import specpage.UnloadingFEEnterNomenclatureCodePage
+import specpage.UnloadingFEFullyOrPartiallyUnloadedPage
+import specpage.UnloadingFEGoodsUnloadedDatePage
+import specpage.UnloadingFEHouseConsignmentAddAdditionalReferencePage
+import specpage.UnloadingFEHouseConsignmentAddAnotherHCPage
+import specpage.UnloadingFEHouseConsignmentAddDepartureTransportMeansPage
+import specpage.UnloadingFEHouseConsignmentAddDocumentsPage
+import specpage.UnloadingFEHouseConsignmentAddItemPage
+import specpage.UnloadingFEHouseConsignmentAdditionalInformationPage
+import specpage.UnloadingFEHouseConsignmentAdditionalRefIncrementPage
+import specpage.UnloadingFEHouseConsignmentDocumentIncrementPage
+import specpage.UnloadingFEHouseConsignmentDocumentRemoveIncrementPage
+import specpage.UnloadingFEHouseConsignmentIncrementPage
+import specpage.UnloadingFEHouseConsignmentItemAddAdditionalReferenceNumberPage
+import specpage.UnloadingFEHouseConsignmentItemAddDocumentTypePage
+import specpage.UnloadingFEHouseConsignmentItemAdditionalInformationPage
+import specpage.UnloadingFEHouseConsignmentItemDocsReferenceNumberPage
+import specpage.UnloadingFEHouseConsignmentItemPackageTypePage
+import specpage.UnloadingFEHouseConsignmentItemPackagesShippingMarkPage
+import specpage.UnloadingFEHouseConsignmentItemPackagesTypeQuantityPage
+import specpage.UnloadingFEHouseConsignmentPackageIncrementPage
+import specpage.UnloadingFEHouseConsignmentPackageRemoveIncrementPage
+import specpage.UnloadingFEHouseConsignmentPage
+import specpage.UnloadingFEHouseConsignmentRemoveHCPage
+import specpage.UnloadingFEHouseConsignmentRemoveItemPage
+import specpage.UnloadingFEIsRevisedUnloadingProcedurePage
+import specpage.UnloadingFEItemTypeForTransportEquipmentPage
+import specpage.UnloadingFEOptionToAddContainerIdentificationNumberPage
+import specpage.UnloadingFEOptionToAddItemAdditionalReferencePage
+import specpage.UnloadingFEOptionToAddItemCombinedNomenclaturePage
+import specpage.UnloadingFEOptionToAddItemCommodityCodePage
+import specpage.UnloadingFEOptionToAddItemDocumentPage
+import specpage.UnloadingFEOptionToAddItemGrossWeightPage
+import specpage.UnloadingFEOptionToAddItemNetWeightPage
+import specpage.UnloadingFEOptionToAddItemNewCusPage
+import specpage.UnloadingFEOptionToAddItemPackagePage
+import specpage.UnloadingFEOptionToAddItemPackageQuantityPage
+import specpage.UnloadingFEOptionToAddItemsApplyPage
+import specpage.UnloadingFEOptionToAddSealPage
+import specpage.UnloadingFERemoveDocumentFromAllItemsPage
+import specpage.UnloadingFERemoveItemFromTransportEquipmentPage
+import specpage.UnloadingFERemoveSealFromTransportEquipmentPage
+import specpage.UnloadingFERemoveTransportEquipmentFromCorssCheckPage
+import specpage.UnloadingFESealIdentificationNumberForTransportEquipmentPage
+import specpage.UnloadingFESealNumbersReadablePage
+import specpage.UnloadingFESealsBrokenPage
+import specpage.UnloadingFESealsIncrementPage
+import specpage.UnloadingFEUCRForNewHouseConsignmentPage
+import specpage.UnloadingFEUCRForNewHouseConsignmentYesNoPage
+import specpage.UnloadingFEUCRForNewItemInHouseConsignmentPage
+import specpage.UnloadingFEUCRForNewItemInHouseConsignmentYesNoPage
+import specpage.UnloadingFEUnloadAndNoteDiscrepanciesPage
 import specpage.CommonPages.AuthorityWizardPage
 import specpage.ManageTransitMovementsPage
 import uk.gov.hmrc.test.ui.utils.ApiHelper
@@ -44,7 +129,6 @@ import specpage.Departures.Items.PackagesAddShippingMarkPage
 import specpage.UnloadingFEAddNewConsignmentAdditionalReferenceNumberPage
 import specpage.CommonPages.CommonPage
 import specpage.ManagedFEArrivalNotificationsPage
-import specsteps.UnloadingStepDefSteps.*
 import org.scalatest.{BeforeAndAfterEach, GivenWhenThen}
 
 class UnloadingCrossAddRemoveModeSpec extends BaseSpec with GivenWhenThen with BeforeAndAfterEach {
@@ -65,21 +149,21 @@ class UnloadingCrossAddRemoveModeSpec extends BaseSpec with GivenWhenThen with B
     ManagedFEArrivalNotificationsPage.openArrival("Make unloading remarks", "25GB000246TK0E6WJ1")
 
     And("I choose radio option No on the Do you want to use the revised unloading procedure? page")
-    andIchooseRadioOptionXOnTheDoYouWantToUseTheRevisedUnloadingProcedurePage("No")
+    UnloadingFEIsRevisedUnloadingProcedurePage.selectAndContinue("No")
     Then("I click the Continue button on the Unload the goods and note any discrepancies page")
-    andIclickTheContinueButtonOnTheUnloadTheGoodsAndNoteAnyDiscrepanciesPage()
+    UnloadingFEUnloadAndNoteDiscrepanciesPage.continueToNextPage()
     And("I choose radio option fully on the Have you fully or partially unloaded the goods? page")
-    andIchooseRadioOptionXOnTheHaveYouFullyOrPartiallyUnloadedTheGoodsPage("fully")
+    UnloadingFEFullyOrPartiallyUnloadedPage.selectAndContinue("fully")
     And("I fill in the date on the When were the goods unloaded? page")
-    andIfillInTheDateOnTheWhenWereTheGoodsUnloadedPage()
+    UnloadingFEGoodsUnloadedDatePage.enterDate()
     And("I choose radio option Yes on the Are all the seal identification numbers or marks readable? page")
-    andIchooseRadioOptionXOnTheAreAllTheSealIdentificationNumbersOrMarksReadablePage("Yes")
+    UnloadingFESealNumbersReadablePage.selectAndContinue("Yes")
     And("I choose radio option No on the Are any of the seals broken? page")
-    andIchooseRadioOptionXOnTheAreAnyOfTheSealsBrokenPage("No")
+    UnloadingFESealsBrokenPage.selectAndContinue("No")
     And(
-      "I choose radio option No on the Were there any discrepancies between the transit movement and unloading permission? page"
+      "I choose radio option Yes on the Were there any discrepancies between the transit movement and unloading permission? page"
     )
-    andIchooseRadioOptionXOnTheWereThereAnyDiscrepanciesBetweenTheTransitMovementAndUnloadingPermissionPage("Yes")
+    UnloadingFEDifferencesPage.selectAndContinue("Yes")
 
   }
 
@@ -87,138 +171,146 @@ class UnloadingCrossAddRemoveModeSpec extends BaseSpec with GivenWhenThen with B
 
     Scenario("01 - Unloading remarks - Consignment level Cross-check page add and remove journeys") {
       And("I click the Add or remove departure means link for section Departure means of transport 1")
-      andIclickTheLinkForSection("Add or remove departure means", "Departure means of transport", "1")
+      UnloadingFEConsignmentCrossCheckPage.followSectionLink(
+        "Add or remove departure means",
+        "Departure means of transport",
+        "1"
+      )
 
       And("I choose radio option Yes on the You have added 1 departure means of transport page")
-      andIchooseRadioOptionXOnTheYouHaveAddedXDepartureMeansOfTransportPage("Yes", "1")
+      UnloadingFEDepMeansAddAnotherDepartureMeansOfTransportPage.selectAndContinue("Yes", "1")
 
       And(
         "I choose radio option Yes on the documents Do you want to add the type of identification for the departure means of transport? page"
       )
-      andIchooseRadioOptionXOnTheDocumentsDoYouWantToAddTheTypeOfIdentificationForTheDepartureMeansOfTransportPage(
-        "Yes"
-      )
+      UnloadingFEDepMeansAddIdentificationTypeForDepartureMeansOfTransportPage.selectAndContinue("Yes")
 
       And(
         "I choose radio option IMO Ship Identification Number on the Which identification do you want to use for the departure means of transport? page"
       )
-      andIchooseRadioOptionXOnTheWhichIdentificationDoYouWantToUseForTheDepartureMeansOfTransportPage(
+      UnloadingFEDepMeansIdentificationForDepartureMeansOfTransportPage.selectAndContinue(
         "IMO Ship Identification Number"
       )
 
       And(
         "I choose radio option Yes on the documents Do you want to add an identification number for this vehicle? page"
       )
-      andIchooseRadioOptionXOnTheDocumentsDoYouWantToAddAnIdentificationNumberForThisVehiclePage("Yes")
+      UnloadingFEDepMeansAddIdentificationNumberForDepartureMeansOfTransportPage.selectAndContinue("Yes")
 
       And("I enter identification number Identify1234 on What is the identification number for this vehicle? page")
-      andIenterIdentificationNumberOnWhatIsTheIdentificationNumberForThisVehiclePage("Identify1234")
+      UnloadingFEDepMeansIdentificationNumberForDepartureTransportMeansPage.enterAndContinue("Identify1234")
 
       And("I choose radio option Yes on the documents Do you want to add the registered country for this vehicle? page")
-      andIchooseRadioOptionXOnTheDocumentsDoYouWantToAddTheRegisteredCountryForThisVehiclePage("Yes")
+      UnloadingFEDepMeansAddRegisterCountryForDepartureMeansOfTransportPage.selectAndContinue("Yes")
 
       And("I select Germany - DE on the What country is this vehicle registered to? page")
-      andIselectOnTheWhatCountryIsThisVehicleRegisteredToPage("Germany - DE")
+      UnloadingFEDepMeansCountryTypeVehicleRegisteredPage.selectAndContinue("Germany - DE")
 
       And("I choose to click on the Remove link on the You have added 2 departure means of transport page")
-      andIchooseToClickOnTheXLinkOnTheYouHaveAddedXDepartureMeansOfTransportPage("Remove", "2")
+      UnloadingFEDepMeansAddAnotherDepartureMeansOfTransportPage.followLink("Remove", "2")
 
       And(
         "I choose radio option Yes on the documents Are you sure you want to remove departure means of transport 1? page"
       )
-      andIchooseRadioOptionXOnTheDocumentsAreYouSureYouWantToRemoveDepartureMeansOfTransportPage("Yes", "1")
+      UnloadingFEDepMeansRemoveDepartureMeansOfTransportPage.selectAndContinue("Yes", "1")
 
       And("I choose radio option No on the You have added 1 departure means of transport page")
-      andIchooseRadioOptionXOnTheYouHaveAddedXDepartureMeansOfTransportPage("No", "1")
+      UnloadingFEDepMeansAddAnotherDepartureMeansOfTransportPage.selectAndContinue("No", "1")
 
       And("I click the Add or remove transport equipment link for section Transport equipment 1")
-      andIclickTheLinkForSection("Add or remove transport equipment", "Transport equipment", "1")
+      UnloadingFEConsignmentCrossCheckPage.followSectionLink(
+        "Add or remove transport equipment",
+        "Transport equipment",
+        "1"
+      )
 
       And("I choose radio option Yes on the cross check You have added 1 transport equipment page")
-      andIchooseRadioOptionXOnTheCrossCheckYouHaveAddedXTransportEquipmentPage("Yes", "1")
+      UnloadingFEAddAnotherForTransportEquipmentPage.selectAndContinue("Yes", "1")
 
       And(
         "I choose radio option Yes on the cross check Do you want to add a container identification number for the transport equipment? page"
       )
-      andIchooseRadioOptionXOnTheCrossCheckDoYouWantToAddAContainerIdentificationNumberForTheTransportEquipmentPage(
-        "Yes"
-      )
+      UnloadingFEOptionToAddContainerIdentificationNumberPage.selectAndContinue("Yes")
 
       And("I enter identification number Container1234 on What is the container identification number? page")
-      andIenterIdentificationNumberOnWhatIsTheContainerIdentificationNumberPage("Container1234")
+      UnloadingFEContainerIdentificationNumberforTransportEquipmentPage.enterAndContinue("Container1234")
 
       And("I choose radio option Yes on the cross check Do you want to add a seal for the transport equipment? page")
-      andIchooseRadioOptionXOnTheCrossCheckDoYouWantToAddASealForTheTransportEquipmentPage("Yes")
+      UnloadingFEOptionToAddSealPage.selectAndContinue("Yes")
 
       And("I enter identification number Seal1234 on What is the seal identification number? page")
-      andIenterIdentificationNumberOnWhatIsTheSealIdentificationNumberPage("Seal1234")
+      UnloadingFESealIdentificationNumberForTransportEquipmentPage.enterAndContinue("Seal1234")
 
       And("I click Remove on You have added 1 seals to transport equipment 2 page")
-      andIclickXOnYouHaveAddedXSealstoTransportEquipmentXPage("Remove", "1", "2")
+      UnloadingFESealsIncrementPage.followLink("Remove", "1", "2")
 
       And("I choose radio option Yes on Are you sure you want to remove this seal from transport equipment 2? page")
-      andIchooseRadioOptionXOnAreYouSureYouWantToRemoveThisSealFromTransportEquipmentXPage("Yes", "2")
+      UnloadingFERemoveSealFromTransportEquipmentPage.selectAndContinue("Yes", "2")
 
       And("I click radio option No on the You have added 0 seals to transport equipment 2 page")
-      andIclickRadioOptionXOnTheYouHaveAddedXSealstoTransportEquipmentXPage("No", "0", "2")
+      UnloadingFESealsIncrementPage.selectAndContinue("No", "0", "2")
 
       And("I choose radio option Yes on the cross check Do any items apply to this transport equipment? page")
-      andIchooseRadioOptionXOnTheCrossCheckDoAnyItemsApplyToThisTransportEquipmentPage("Yes")
+      UnloadingFEOptionToAddItemsApplyPage.selectAndContinue("Yes")
 
       And("I select 1 on the Which item does this transport equipment apply to? page")
-      andIselectOnTheWhichItemDoesThisTransportEquipmentApplyToPage("1")
+      UnloadingFEItemTypeForTransportEquipmentPage.selectAndContinue("1")
 
       And("I click Remove on You have applied 1 item to transport equipment 2 page")
-      andIclickXOnYouHaveAppliedXItemToTransportEquipmentXPage("Remove", "1", "2")
+      PresentationNotificationTransportEquipmentIncrementPage.followLink("Remove", "1", "2")
 
       And("I choose radio option Yes on the Are you sure you want to remove this item from transport equipment 2? page")
-      andIchooseRadioOptionXOnTheAreYouSureYouWantToRemoveThisItemFromTransportEquipmentPage("Yes", "2")
+      UnloadingFERemoveItemFromTransportEquipmentPage.selectAndContinue("Yes", "2")
 
       And("I click radio option No on the You have applied 0 items to transport equipment 2 page")
-      andIclickRadioOptionXOnTheYouHaveAppliedXItemstoTransportEquipmentXPage("No", "0", "2")
+      PresentationNotificationTransportEquipmentIncrementPage.selectAndContinue("No", "0", "2")
 
       And("I choose to click on the Remove link on the You have added 2 transport equipment page")
-      andIchooseToClickOnTheXLinkOnTheYouHaveAddedXTransportEquipmentPage("Remove", "2")
+      UnloadingFEAddAnotherForTransportEquipmentPage.followLink("Remove", "2")
 
       And("I choose radio option Yes on the documents Are you sure you want to remove transport equipment 1? page")
-      andIchooseRadioOptionXOnTheDocumentsAreYouSureYouWantToRemoveTransportEquipmentPage("Yes", "1")
+      UnloadingFERemoveTransportEquipmentFromCorssCheckPage.selectAndContinue("Yes", "1")
 
       And("I choose radio option No on the cross check You have added 1 transport equipment page")
-      andIchooseRadioOptionXOnTheCrossCheckYouHaveAddedXTransportEquipmentPage("No", "1")
+      UnloadingFEAddAnotherForTransportEquipmentPage.selectAndContinue("No", "1")
 
       And("I click the Add or remove document link for section Document 1")
-      andIclickTheLinkForSection("Add or remove document", "Document", "1")
+      UnloadingFEConsignmentCrossCheckPage.followSectionLink("Add or remove document", "Document", "1")
 
       And("I choose radio option Yes on the You have added 2 documents to all items page")
-      andIchooseRadioOptionXOnTheYouHaveAddedXDocumentstoAllItemsPage("Yes", "2")
+      UnloadingFEDocumentsAddAnotherDocumentsPage.selectAndContinue("Yes", "2")
 
       And("I Add Supporting - (C651) on the What type of document do you want to add? page")
-      andIAddnTheWhatTypeOfDocumentDoYouWantToAddPage("Supporting - (C651)")
+      UnloadingFEAddDocumentTypePage.selectAndContinue("Supporting - (C651)")
 
       And("I enter reference number ref1234 on What is the document’s reference number? page")
-      andIenterReferenceNumberOnWhatIsTheDocumentsReferenceNumberPage("ref1234")
+      UnloadingFEDocumentsReferenceNumberPage.enterAndContinue("ref1234")
 
       And(
         "I choose radio option Yes on the documents Do you want to add any additional information for this document? page"
       )
-      andIchooseRadioOptionXOnTheDocumentsDoYouWantToAddAnyAdditionalInformationForThisDocumentPage("Yes")
+      UnloadingFEAddAdditionalInformationForDocumentPage.selectAndContinue("Yes")
 
       And("I enter additional information 12345 on documents Enter the additional information? page")
-      andIenterAdditionalInformationOnDocumentsEnterTheAdditionalInformationPage("12345")
+      UnloadingFEAdditionalInformationPage.enterAndContinue("12345")
 
       And("I choose to click on the Remove link on the You have added 3 documents to all items page")
-      andIchooseToClickOnTheXLinkOnTheYouHaveAddedXDocumentstoAllItemsPage("Remove", "3")
+      UnloadingFEDocumentsAddAnotherDocumentsPage.followLink("Remove", "3")
 
       And(
         "I choose radio option Yes on the documents Are you sure you want to remove this document from all items? page"
       )
-      andIchooseRadioOptionXOnTheDocumentsAreYouSureYouWantToRemoveThisDocumentFromAllItemsPage("Yes")
+      UnloadingFERemoveDocumentFromAllItemsPage.selectAndContinue("Yes")
 
       And("I choose radio option No on the You have added 2 documents to all items page")
-      andIchooseRadioOptionXOnTheYouHaveAddedXDocumentstoAllItemsPage("No", "2")
+      UnloadingFEDocumentsAddAnotherDocumentsPage.selectAndContinue("No", "2")
 
       And("I click the Add or remove additional reference link for section Additional reference 1")
-      andIclickTheLinkForSection("Add or remove additional reference", "Additional reference", "1")
+      UnloadingFEConsignmentCrossCheckPage.followSectionLink(
+        "Add or remove additional reference",
+        "Additional reference",
+        "1"
+      )
 
       And("I click radio option Yes on the You have added 1 additional reference page")
       AdditionalReferenceAddAnotherPage.answerAddAnother("Yes", "1")
@@ -244,28 +336,28 @@ class UnloadingCrossAddRemoveModeSpec extends BaseSpec with GivenWhenThen with B
       AdditionalReferenceAddAnotherPage.answerAddAnother("No", "1")
 
       And("I click the add or remove countries of routing link")
-      andIclickTheAddOrRemoveCountriesOfRoutingLink()
+      UnloadingFEConsignmentCrossCheckPage.openCountriesOfRouting()
 
       And("I select radio option Yes on the You have added 0 countries to the transit route page")
-      andIselectRadioOptionXOnTheYouHaveAddedXCountriestoTheTransitRoutePage("Yes", "0")
+      UnloadingFECountryOfRoutingAddAnotherPage.selectAndContinue("Yes", "0")
 
       And("I select France on the Unloading Which country do you want to add to the transit route? page")
-      andIselectOnTheUnloadingWhichCountryDoYouWantToAddToTheTransitRoutePage("France")
+      UnloadingFECountryOfRoutingCountryPage.selectAndContinue("France")
 
       And("I select radio option Yes on the You have added 1 country to the transit route page")
-      andIselectRadioOptionXOnTheYouHaveAddedXCountriestoTheTransitRoutePage("Yes", "1")
+      UnloadingFECountryOfRoutingAddAnotherPage.selectAndContinue("Yes", "1")
 
       And("I select Germany on the Unloading Which country do you want to add to the transit route? page")
-      andIselectOnTheUnloadingWhichCountryDoYouWantToAddToTheTransitRoutePage("Germany")
+      UnloadingFECountryOfRoutingCountryPage.selectAndContinue("Germany")
 
       And("I click on the Remove link on the You have added 2 countries to the transit route page")
-      andIclickOnTheXLinkOnTheYouHaveAddedXCountriestoTheTransitRoutePage("Remove", "2")
+      UnloadingFECountryOfRoutingAddAnotherPage.followLink("Remove", "2")
 
       And("I select radio option Yes on the Are you sure you want to remove this country from the transit route? page")
-      andIselectRadioOptionXOnTheAreYouSureYouWantToRemoveThisCountryFromTheTransitRoutePage("Yes")
+      UnloadingFECountryOfRoutingRemoveCountryPage.selectAndContinue("Yes")
 
       And("I select radio option No on the You have added 1 country to the transit route page")
-      andIselectRadioOptionXOnTheYouHaveAddedXCountriestoTheTransitRoutePage("No", "1")
+      UnloadingFECountryOfRoutingAddAnotherPage.selectAndContinue("No", "1")
 
       And("I sign out")
       CommonPage.signOut()
@@ -276,134 +368,126 @@ class UnloadingCrossAddRemoveModeSpec extends BaseSpec with GivenWhenThen with B
       Given(
         "I click the More details link for house consignment 1 on the Enter the discrepancies between the transit movement and unloading permission page"
       )
-      givenIclickTheMoreDetailsLinkForHouseConsignmentOnTheEnterTheDiscrepanciesBetweenTheTransitMovementAndUnloadingPermissionPage(
-        "1"
-      )
+      UnloadingFEConsignmentCrossCheckPage.openHouseConsignment("1")
 
       And("I should be on the House consignment 1 page")
-      thenIshouldBeOnTheHouseConsignmentPage("1")
+      UnloadingFEHouseConsignmentPage.loadPage("1")
 
       And("I click the Add or remove item link on house consignment for section Items 1")
-      andIclickTheLinkOnHouseConsignmentForSection("Add or remove item", "Items", "1")
+      UnloadingFEHouseConsignmentPage.followItemSectionLink("Add or remove item", "Items", "1")
 
       And("I click radio option Yes on the You have added 1 item for house consignment 1 page")
-      andIclickRadioOptionXOnTheYouHaveAddedXItemsforHouseConsignmentXPage("Yes", "1", "1")
+      UnloadingFEHouseConsignmentIncrementPage.selectAndContinue("Yes", "1", "1")
 
       And("I enter testing on the Enter the description of item 2 in house consignment 1 page")
       ItemDescriptionPage.enterDescription("testing", "2")
 
       And("I choose radio option Yes on the Do you want to add the item’s gross weight? page")
-      andIhooseRadioOptionXOnTheDoYouWantToAddTheItemsGrossWeightPage("Yes")
+      UnloadingFEOptionToAddItemGrossWeightPage.selectAndContinue("Yes")
 
       And("enter number 741.56 on What is the gross weight of item 2 in house consignment 1? page")
-      andIenterNumberOnWhatIsTheGrossWeightOfItemInHouseConsignment1Page("741.56", "2")
+      UnloadingFEEnterGrossWeightPage.enterAndContinue("741.56", "2")
 
       And("I choose radio option Yes on the Do you want to add the item’s net weight? page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddTheItemsNetWeightPage("Yes")
+      UnloadingFEOptionToAddItemNetWeightPage.selectAndContinue("Yes")
 
       And("I enter number 5681.22 on What is the net weight of item 2 in house consignment 1? page")
-      andIenterNumberOnWhatIsTheNetWeightOfItemInHouseConsignment1Page("5681.22", "2")
+      UnloadingFEEnterNetWeightPage.enterAndContinue("5681.22", "2")
 
       And("I choose radio option Yes on the Do you want to add a Unique Consignment Reference for this item? page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddAUniqueConsignmentReferenceForThisItemPage("Yes")
+      UnloadingFEUCRForNewItemInHouseConsignmentYesNoPage.selectAndContinue("Yes")
 
       And(
         "I enter reference UCRHC12312 on the What is the Unique Consignment Reference for item 2 in house consignment 1? page"
       )
-      andIenterReferenceOnTheWhatIsTheUniqueConsignmentReferenceForItemInHouseConsignment1Page("UCRHC12312", "2")
+      UnloadingFEUCRForNewItemInHouseConsignmentPage.enterAndContinue("UCRHC12312", "2")
 
       And(
         "I choose radio option Yes on the Do you want to add a Customs Union and Statistics (CUS) code for the item? page"
       )
-      andIchooseRadioOptionXOnTheDoYouWantToAddACustomsUnionAndStatisticsXCodeForTheItemPage("Yes")
+      UnloadingFEOptionToAddItemNewCusPage.selectAndContinue("Yes")
 
       And(
         "I enter number 0010003-8 on What is the Customs Union and Statistics code for item 2 in house consignment 1? page"
       )
-      andIenterNumberOnWhatIsTheCustomsUnionAndStatisticsCodeForItemInHouseConsignmentPage("0010003-8", "2", "1")
+      UnloadingFEEnterCUSCodePage.enterAndContinue("0010003-8", "2", "1")
 
       And("I choose radio option Yes on the Do you want to add a commodity code for the item? page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddACommodityCodeForTheItemPage("Yes")
+      UnloadingFEOptionToAddItemCommodityCodePage.selectAndContinue("Yes")
 
       And("I enter number 010130 on What is the commodity code for item 2 in house consignment 1? page")
-      andIenterNumberOnWhatIsTheCommodityCodeForItemInHouseConsignment1Page("010130", "2")
+      UnloadingFEEnterCommodityCodePage.enterAndContinue("010130", "2")
 
       And("I choose radio option Yes on the Do you want to add a combined nomenclature code for the item? page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddACombinedNomenclatureCodeForTheItemPage("Yes")
+      UnloadingFEOptionToAddItemCombinedNomenclaturePage.selectAndContinue("Yes")
 
       And("I enter number 84 on What is the combined nomenclature code for item 2 in house consignment 1? page")
-      andIenterNumberOnWhatIsTheCombinedNomenclatureCodeForItemInHouseConsignment1Page("84", "2")
+      UnloadingFEEnterNomenclatureCodePage.enterAndContinue("84", "2")
 
       And("I choose radio option Yes on the Do you want to add a document for the item? page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddADocumentForTheItemPage("Yes")
+      UnloadingFEOptionToAddItemDocumentPage.selectAndContinue("Yes")
 
       And(
         "I Add Supporting - (C651) on the What type of document do you want to add for item 2 in house consignment 1? page"
       )
-      andIAddOnTheWhatTypeOfDocumentDoYouWantToAddForItemXInHouseConsignment1Page("Supporting - (C651)", "2")
+      UnloadingFEHouseConsignmentItemAddDocumentTypePage.selectAndContinue("Supporting - (C651)", "2")
 
       And(
         "I enter reference number ref1234 on What is the document’s reference number for item 2 in house consignment 1? page"
       )
-      andIenterReferenceNumberOnWhatIsTheDocumentsReferenceNumberForItemXInHouseConsignment1Page("ref1234", "2")
+      UnloadingFEHouseConsignmentItemDocsReferenceNumberPage.enterAndContinue("ref1234", "2")
 
       And(
         "I choose radio option Yes on the documents Do you want to add any additional information for this document? page"
       )
-      andIchooseRadioOptionXOnTheDocumentsDoYouWantToAddAnyAdditionalInformationForThisDocumentPage("Yes")
+      UnloadingFEAddAdditionalInformationForDocumentPage.selectAndContinue("Yes")
 
       And(
         "I enter additional information 12345 on documents Enter the additional information for item 2 in house consignment 1 page"
       )
-      andIenterAdditionalInformationOnDocumentsEnterTheAdditionalInformationForItemXInHouseConsignment1Page(
-        "12345",
-        "2"
-      )
+      UnloadingFEHouseConsignmentItemAdditionalInformationPage.enterAndContinue("12345", "2")
 
       And("I click Yes on house consignment document You have added 1 document to item 2 in house consignment 1 page")
-      andIclickXOnHouseConsignmentDocumentYouHaveAddedXDocumentstoItemInHouseConsignment1Page("Yes", "1", "2")
+      UnloadingFEHouseConsignmentDocumentIncrementPage.selectAndContinue("Yes", "1", "2")
 
       And(
         "I Add Supporting - (C651) on the What type of document do you want to add for item 2 in house consignment 1? page"
       )
-      andIAddOnTheWhatTypeOfDocumentDoYouWantToAddForItemXInHouseConsignment1Page("Supporting - (C651)", "2")
+      UnloadingFEHouseConsignmentItemAddDocumentTypePage.selectAndContinue("Supporting - (C651)", "2")
 
       And(
         "I enter reference number ref1234 on What is the document’s reference number for item 2 in house consignment 1? page"
       )
-      andIenterReferenceNumberOnWhatIsTheDocumentsReferenceNumberForItemXInHouseConsignment1Page("ref1234", "2")
+      UnloadingFEHouseConsignmentItemDocsReferenceNumberPage.enterAndContinue("ref1234", "2")
 
       And(
         "I choose radio option Yes on the documents Do you want to add any additional information for this document? page"
       )
-      andIchooseRadioOptionXOnTheDocumentsDoYouWantToAddAnyAdditionalInformationForThisDocumentPage("Yes")
+      UnloadingFEAddAdditionalInformationForDocumentPage.selectAndContinue("Yes")
 
       And(
         "I enter additional information 12345 on documents Enter the additional information for item 2 in house consignment 1 page"
       )
-      andIenterAdditionalInformationOnDocumentsEnterTheAdditionalInformationForItemXInHouseConsignment1Page(
-        "12345",
-        "2"
-      )
+      UnloadingFEHouseConsignmentItemAdditionalInformationPage.enterAndContinue("12345", "2")
 
       And("I click Remove on You have added 2 documents to item 2 in house consignment 1 page")
-      andIclickXOnYouHaveAddedXDocumentstoItemInHouseConsignment1Page("Remove", "2", "2")
+      UnloadingFEHouseConsignmentDocumentIncrementPage.followLink("Remove", "2", "2")
 
       And(
         "I click radio option Yes on the Are you sure you want to remove this document from item 2 in house consignment 1? page"
       )
-      andIclickRadioOptionXOnTheAreYouSureYouWantToRemoveThisDocumentFromItemInHouseConsignment1Page("Yes", "2")
+      UnloadingFEHouseConsignmentDocumentRemoveIncrementPage.selectAndContinue("Yes", "2")
 
       And("I click No on house consignment document You have added 1 documents to item 2 in house consignment 1 page")
-      andIclickXOnHouseConsignmentDocumentYouHaveAddedXDocumentstoItemInHouseConsignment1Page("No", "1", "2")
+      UnloadingFEHouseConsignmentDocumentIncrementPage.selectAndContinue("No", "1", "2")
 
       And("I choose radio option Yes on the Do you want to add an additional reference for the item? page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddAnAdditionalReferenceForTheItemPage("Yes")
+      UnloadingFEOptionToAddItemAdditionalReferencePage.selectAndContinue("Yes")
 
       And(
         "I select Y023 - Consignee (AEO certificate number) on the What type of additional reference do you want to add for item 2 in house consignment 1? page"
       )
-      andIselectOnTheWhatTypeOfAdditionalReferenceDoYouWantToAddForItemXInHouseConsignment1Page(
+      UnloadingFEAdditionalReferenceHouseConsignmentItemTypePage.selectAndContinue(
         "Y023 - Consignee (AEO certificate number)",
         "2"
       )
@@ -414,20 +498,17 @@ class UnloadingCrossAddRemoveModeSpec extends BaseSpec with GivenWhenThen with B
       And(
         "I enter additional reference newRef999 on the What is the additional reference number for item 2 in house consignment 1? page"
       )
-      andIenterAdditionalReferenceXOnTheWhatIsTheAdditionalReferenceNumberForItemXInHouseConsignment1Page(
-        "newRef999",
-        "2"
-      )
+      UnloadingFEHouseConsignmentItemAddAdditionalReferenceNumberPage.enterAndContinue("newRef999", "2")
 
       And(
         "I click Yes on additional reference You have added 1 additional reference for item 2 in house consignment 1 page"
       )
-      andIclickXOnAdditionalReferenceYouHaveAddedAdditionalReferencesforItemInHouseConsignment1Page("Yes", "1", "2")
+      UnloadingFEHouseConsignmentAdditionalRefIncrementPage.selectAndContinue("Yes", "1", "2")
 
       And(
         "I select Y023 - Consignee (AEO certificate number) on the What type of additional reference do you want to add for item 2 in house consignment 1? page"
       )
-      andIselectOnTheWhatTypeOfAdditionalReferenceDoYouWantToAddForItemXInHouseConsignment1Page(
+      UnloadingFEAdditionalReferenceHouseConsignmentItemTypePage.selectAndContinue(
         "Y023 - Consignee (AEO certificate number)",
         "2"
       )
@@ -438,13 +519,10 @@ class UnloadingCrossAddRemoveModeSpec extends BaseSpec with GivenWhenThen with B
       And(
         "I enter additional reference newRef999 on the What is the additional reference number for item 2 in house consignment 1? page"
       )
-      andIenterAdditionalReferenceXOnTheWhatIsTheAdditionalReferenceNumberForItemXInHouseConsignment1Page(
-        "newRef999",
-        "2"
-      )
+      UnloadingFEHouseConsignmentItemAddAdditionalReferenceNumberPage.enterAndContinue("newRef999", "2")
 
       And("I click Remove on the You have added 2 additional references for item 2 in house consignment 1 page")
-      andIclickXOnTheYouHaveAddedAdditionalReferencesforItemInHouseConsignment1Page("Remove", "2", "2")
+      UnloadingFEHouseConsignmentAdditionalRefIncrementPage.followLink("Remove", "2", "2")
 
       And("I click radio option Yes on the Are you sure you want to remove this additional reference? page")
       AdditionalReferenceRemovePage.confirmRemoval("Yes")
@@ -452,19 +530,19 @@ class UnloadingCrossAddRemoveModeSpec extends BaseSpec with GivenWhenThen with B
       And(
         "I click No on additional reference You have added 1 additional reference for item 2 in house consignment 1 page"
       )
-      andIclickXOnAdditionalReferenceYouHaveAddedAdditionalReferencesforItemInHouseConsignment1Page("No", "1", "2")
+      UnloadingFEHouseConsignmentAdditionalRefIncrementPage.selectAndContinue("No", "1", "2")
 
       And("I choose radio option Yes on the Do you want to add a package for the item? page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddAPackageForTheItemPage("Yes")
+      UnloadingFEOptionToAddItemPackagePage.selectAndContinue("Yes")
 
       And("I select (AE) Aerosol on the What type of package are you using for item 2 in house consignment 1? page")
-      andIselectOnTheWhatTypeOfPackageAreYouUsingForItemXInHouseConsignment1Page("(AE) Aerosol", "2")
+      UnloadingFEHouseConsignmentItemPackageTypePage.selectAndContinue("(AE) Aerosol", "2")
 
       And("I choose radio option Yes on the Do you want to add the quantity of this package? page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddTheQuantityOfThisPackagePage("Yes")
+      UnloadingFEOptionToAddItemPackageQuantityPage.selectAndContinue("Yes")
 
       And("I enter 2 on the How many of this package are you using for item 2 in house consignment 1? page")
-      andIenterXOnTheHowManyOfThisPackageAreYouUsingForItemXInHouseConsignment1Page("2", "2")
+      UnloadingFEHouseConsignmentItemPackagesTypeQuantityPage.enterAndContinue("2", "2")
 
       And("I click radio option Yes on the Do you want to add a shipping mark? page")
       PackagesAddShippingMarkPage.selectAndContinue("Yes")
@@ -472,20 +550,23 @@ class UnloadingCrossAddRemoveModeSpec extends BaseSpec with GivenWhenThen with B
       And(
         "I enter This is a description of the cargo 1 on the What is the shipping mark for item 2 in house consignment 1? page"
       )
-      andIenterXOnTheWhatIsTheShippingMarkForItemXInHouseConsignment1Page("This is a description of the cargo 1", "2")
+      UnloadingFEHouseConsignmentItemPackagesShippingMarkPage.enterAndContinue(
+        "This is a description of the cargo 1",
+        "2"
+      )
 
       And(
         "I click Yes on house consignment package You have added 1 type of package for item 2 in house consignment 1 page"
       )
-      andIclickXOnHouseConsignmentPackageYouHaveAddedXTypesofPackagesforItemInHouseConsignment1Page("Yes", "1", "2")
+      UnloadingFEHouseConsignmentPackageIncrementPage.selectAndContinue("Yes", "1", "2")
 
       And(
         "I select (43) Bag, super bulk on the What type of package are you using for item 2 in house consignment 1? page"
       )
-      andIselectOnTheWhatTypeOfPackageAreYouUsingForItemXInHouseConsignment1Page("(43) Bag", "2")
+      UnloadingFEHouseConsignmentItemPackageTypePage.selectAndContinue("(43) Bag", "2")
 
       And("I choose radio option No on the Do you want to add the quantity of this package? page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddTheQuantityOfThisPackagePage("No")
+      UnloadingFEOptionToAddItemPackageQuantityPage.selectAndContinue("No")
 
       And("I click radio option No on the Do you want to add a shipping mark? page")
       PackagesAddShippingMarkPage.selectAndContinue("No")
@@ -493,30 +574,26 @@ class UnloadingCrossAddRemoveModeSpec extends BaseSpec with GivenWhenThen with B
       And(
         "I click Remove on the house consignment package You have added 2 types of packages for item 2 in house consignment 1 page"
       )
-      andIclickXOnTheHouseConsignmentPackageYouHaveAddedXTypesofPackagesforItemInHouseConsignment1Page(
-        "Remove",
-        "2",
-        "2"
-      )
+      UnloadingFEHouseConsignmentPackageIncrementPage.followLink("Remove", "2", "2")
 
       And(
         "I click radio option Yes on the Are you sure you want to remove this package from item 2 in house consignment 1? page"
       )
-      andIclickRadioOptionXOnTheAreYouSureYouWantToRemoveThisPackageFromItemInHouseConsignment1Page("Yes", "2")
+      UnloadingFEHouseConsignmentPackageRemoveIncrementPage.selectAndContinue("Yes", "2")
 
       And(
         "I click No on house consignment package You have added 1 type of package for item 2 in house consignment 1 page"
       )
-      andIclickXOnHouseConsignmentPackageYouHaveAddedXTypesofPackagesforItemInHouseConsignment1Page("No", "1", "2")
+      UnloadingFEHouseConsignmentPackageIncrementPage.selectAndContinue("No", "1", "2")
 
       And("I click option Remove on the You have added 2 items for house consignment 1 page")
-      andIclickOptionXOnTheYouHaveAddedXItemsforHouseConsignmentXPage("Remove", "2", "1")
+      UnloadingFEHouseConsignmentIncrementPage.followLink("Remove", "2", "1")
 
       And("I click radio option Yes on item Are you sure you want to remove item 1 from house consignment 1? page")
-      andIclickRadioOptionXOnItemAreYouSureYouWantToRemoveItemFromHouseConsignment1Page("Yes", "1")
+      UnloadingFEHouseConsignmentRemoveItemPage.selectAndContinue("Yes", "1")
 
       And("I click radio option No on the You have added 1 item for house consignment 1 page")
-      andIclickRadioOptionXOnTheYouHaveAddedXItemsforHouseConsignmentXPage("No", "1", "1")
+      UnloadingFEHouseConsignmentIncrementPage.selectAndContinue("No", "1", "1")
 
       And("I sign out")
       CommonPage.signOut()
@@ -525,73 +602,73 @@ class UnloadingCrossAddRemoveModeSpec extends BaseSpec with GivenWhenThen with B
 
     Scenario("03 - Unloading remarks - Cross-check page add and remove House Consignment") {
       And("I click the add or remove house consignment link")
-      andIclickTheAddOrRemoveHouseConsignmentLink()
+      UnloadingFEConsignmentCrossCheckPage.openHouseConsignments()
 
       And("I click radio option Yes on the You have added 1 house consignment page")
-      andIclickRadioOptionXOnTheYouHaveAddedXHouseConsignmentPage("Yes", "1")
+      UnloadingFEHouseConsignmentAddAnotherHCPage.selectAndContinue("Yes", "1")
 
       And("I enter number 100 on What is the gross weight of House Consignment 2? page")
-      andIenterNumberOnWhatIsTheGrossWeightOfHouseConsignmentPage("100", "2")
+      UnloadingFEEnterGrossWeightHCPage.enterAndContinue("100", "2")
 
       And(
         "I choose radio option Yes on the Do you want to add a Unique Consignment Reference for this house consignment? page"
       )
-      andIchooseRadioOptionXOnTheDoYouWantToAddAUniqueConsignmentReferenceForThisHouseConsignmentPage("Yes")
+      UnloadingFEUCRForNewHouseConsignmentYesNoPage.selectAndContinue("Yes")
 
       And("I enter UCRHC12312 on the What is the Unique Consignment Reference for house consignment 2? page")
-      andIenterOnTheWhatIsTheUniqueConsignmentReferenceForHouseConsignmentPage("UCRHC12312", "2")
+      UnloadingFEUCRForNewHouseConsignmentPage.enterAndContinue("UCRHC12312", "2")
 
       And(
         "I choose radio option Yes on the Do you want to add a departure means of transport for house consignment 2? page"
       )
-      andIchooseRadioOptionXOnTheDoYouWantToAddADepartureMeansOfTransportForHouseConsignmentXPage("Yes", "2")
+      UnloadingFEHouseConsignmentAddDepartureTransportMeansPage.selectAndContinue("Yes", "2")
 
       And(
         "I choose radio option IMO Ship Identification Number on the Which identification do you want to use for the departure means of transport in house consignment 2? page"
       )
-      andIchooseRadioOptionXOnTheWhichIdentificationDoYouWantToUseForTheDepartureMeansOfTransportInHouseConsignmentXPage(
+      UnloadingFEDepMeansHouseConsignmentIdentificationForDepartureMeansOfTransportPage.selectAndContinue(
         "IMO Ship Identification Number",
         "2"
       )
 
       And("I enter identification number Identify1234 on What is the identification number for this vehicle? page")
-      andIenterIdentificationNumberOnWhatIsTheIdentificationNumberForThisVehiclePage("Identify1234")
+      UnloadingFEDepMeansIdentificationNumberForDepartureTransportMeansPage.enterAndContinue("Identify1234")
 
       And("I select Germany - DE on the What country is this vehicle registered to? page")
-      andIselectOnTheWhatCountryIsThisVehicleRegisteredToPage("Germany - DE")
+      UnloadingFEDepMeansCountryTypeVehicleRegisteredPage.selectAndContinue("Germany - DE")
 
       And("I choose radio option No on the You have added 1 departure means of transport for house consignment 2 page")
-      andIchooseRadioOptionXOnTheYouHaveAddedXDepartureMeansOfTransportForHouseConsignment2Page("No", "1")
+      UnloadingFEAddAnotherDepartureMeansOfTransportHCPage.selectAndContinue("No", "1")
 
       And("I choose radio option Yes on the Do you want to add any documents for house consignment 2? page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddAnyDocumentsForHouseConsignmentXPage("Yes", "2")
+      UnloadingFEHouseConsignmentAddDocumentsPage.selectAndContinue("Yes", "2")
 
       And("I select Supporting - (C651) on the What type of document do you want to add for house consignment 2? page")
-      andIselectOnTheWhatTypeOfDocumentDoYouWantToAddForHouseConsignmentXPage("Supporting - (C651)", "2")
+      UnloadingFEAddDocumentTypeForHouseConsignmentPage.selectAndContinue("Supporting - (C651)", "2")
 
       And("I enter reference number ref1234 on What is the document’s reference number? page")
-      andIenterReferenceNumberOnWhatIsTheDocumentsReferenceNumberPage("ref1234")
+      UnloadingFEDocumentsReferenceNumberPage.enterAndContinue("ref1234")
 
       And(
         "I choose radio option Yes on the documents Do you want to add any additional information for this document? page"
       )
-      andIchooseRadioOptionXOnTheDocumentsDoYouWantToAddAnyAdditionalInformationForThisDocumentPage("Yes")
+      UnloadingFEAddAdditionalInformationForDocumentPage.selectAndContinue("Yes")
 
       And(
         "I add additional information 12345 on documents Enter the additional information in house consignment 2 page"
       )
-      andIaddAdditionalInformationOnDocumentsEnterTheAdditionalInformationInHouseConsignmentXPage("12345", "2")
+      UnloadingFEHouseConsignmentAdditionalInformationPage.enterAndContinue("12345", "2")
 
       And("I choose radio option No on the You have added 1 document to all items in house consignment 2 page")
-      andIchooseRadioOptionXOnTheYouHaveAddedXDocumentstoAllItemsInHouseConsignment2Page("No", "1")
+      UnloadingFEDocumentsAddAnotherDocumentsHCPage.selectAndContinue("No", "1")
 
       And("I choose radio option Yes on the Do you want to add an additional reference for house consignment 2? page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddAnAdditionalReferenceForHouseConsignmentXPage("Yes", "2")
+      UnloadingFEHouseConsignmentAddAdditionalReferencePage.selectAndContinue("Yes", "2")
 
       And(
         "I choose Y023 - Consignee (AEO certificate number) on the What type of additional reference do you want to add for house consignment 2? page"
       )
-      andIchooseOnTheWhatTypeOfAdditionalReferenceDoYouWantToAddForHouseConsignmentXPage(
+      UnloadingFEAdditionalReferenceHouseConsignmentTypePage.selectAndContinue(
         "Y023 - Consignee (AEO certificate number)",
         "2"
       )
@@ -603,19 +680,19 @@ class UnloadingCrossAddRemoveModeSpec extends BaseSpec with GivenWhenThen with B
       UnloadingFEAddNewConsignmentAdditionalReferenceNumberPage.enterAndContinue("newRef999")
 
       And("I click radio option No on the You have added 1 additional reference for house consignment 2 page")
-      andIclickRadioOptionXOnTheYouHaveAddedXAdditionalReferenceForHouseConsignment2Page("No", "1")
+      UnloadingFEAdditionalReferenceAddAnotherHCPage.selectAndContinue("No", "1")
 
       And("I choose radio option No on the Do you want to add an item for house consignment 2? page")
-      andIchooseRadioOptionXOnTheDoYouWantToAddAnItemForHouseConsignmentXPage("No", "2")
+      UnloadingFEHouseConsignmentAddItemPage.selectAndContinue("No", "2")
 
       And("I click the Remove link on the You have added 2 house consignments page")
-      andIclickTheXLinkOnTheYouHaveAddedXHouseConsignmentsPage("Remove", "2")
+      UnloadingFEHouseConsignmentAddAnotherHCPage.followLink("Remove", "2")
 
       And("I click radio option Yes on the Are you sure you want to remove house consignment 1? page")
-      andIclickRadioOptionXOnTheAreYouSureYouWantToRemoveHouseConsignmentPage("Yes", "1")
+      UnloadingFEHouseConsignmentRemoveHCPage.selectAndContinue("Yes", "1")
 
       And("I click radio option No on the You have added 1 house consignment page")
-      andIclickRadioOptionXOnTheYouHaveAddedXHouseConsignmentPage("No", "1")
+      UnloadingFEHouseConsignmentAddAnotherHCPage.selectAndContinue("No", "1")
 
       And("I sign out")
       CommonPage.signOut()
