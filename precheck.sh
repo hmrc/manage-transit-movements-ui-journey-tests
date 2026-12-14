@@ -1,0 +1,2 @@
+#!/bin/bash
+sbt clean scalafmt scalafmtSbt Test/scalafmt scalafmtCheckAll Test/compile
