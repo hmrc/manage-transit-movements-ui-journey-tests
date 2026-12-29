@@ -20,6 +20,6 @@ import specpage.CommonPages.*
 
 object OfficeOfTransitAddEtaPage extends YesNoPage {
 
-  override def title(args: String*): String = String.format("Do you want to add a time of arrival in %s?", args: _*)
+  override def title(args: String*): String = String.format("Do you want to add a time of arrival in %s?", args*)
 
 }

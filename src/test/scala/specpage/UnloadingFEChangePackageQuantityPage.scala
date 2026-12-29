@@ -20,7 +20,7 @@ import specpage.CommonPages.*
 object UnloadingFEChangePackageQuantityPage extends StringPage {
 
   override def title(args: String*): String =
-    String.format("How many of this package are you using for item %s in house consignment 1?", args: _*)
+    String.format("How many of this package are you using for item %s in house consignment 1?", args*)
 
   def clickLinkById(text: String): Unit = {
     val id = s"change-${text.replace(" ", "-").toLowerCase}"

@@ -31,17 +31,17 @@ trait HttpClient extends AsyncHelper {
   }
 
   def get(url: String, headers: Seq[(String, String)] = Nil): StandaloneWSResponse =
-    awaitResult(asyncClient.url(url).withHttpHeaders(headers: _*).get())
+    awaitResult(asyncClient.url(url).withHttpHeaders(headers*).get())
 
   def post[T](url: String, value: T, headers: Seq[(String, String)] = Nil)(implicit
     bodyWritable: BodyWritable[T]
   ): StandaloneWSResponse =
-    awaitResult(asyncClient.url(url).withHttpHeaders(headers: _*).post(value))
+    awaitResult(asyncClient.url(url).withHttpHeaders(headers*).post(value))
 
   def put(url: String, json: JsValue, headers: Seq[(String, String)] = Nil): StandaloneWSResponse =
-    awaitResult(asyncClient.url(url).withHttpHeaders(headers: _*).put(json))
+    awaitResult(asyncClient.url(url).withHttpHeaders(headers*).put(json))
 
   def delete(url: String, headers: Seq[(String, String)] = Nil): StandaloneWSResponse =
-    awaitResult(asyncClient.url(url).withHttpHeaders(headers: _*).delete())
+    awaitResult(asyncClient.url(url).withHttpHeaders(headers*).delete())
 
 }

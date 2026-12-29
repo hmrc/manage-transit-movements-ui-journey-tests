@@ -20,6 +20,6 @@ import specpage.CommonPages.*
 
 object AddAnotherContainerPage extends YesNoPage {
 
-  override def title(args: String*): String = String.format("You have added %s transport equipment", args: _*)
+  override def title(args: String*): String = String.format("You have added %s transport equipment", args*)
 
 }

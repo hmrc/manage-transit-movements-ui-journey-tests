@@ -20,6 +20,6 @@ import specpage.CommonPages.*
 object UnloadingFEEnterGrossWeightPage extends StringPage {
 
   override def title(args: String*): String =
-    String.format("What is the gross weight of item %s in house consignment 1?", args: _*)
+    String.format("What is the gross weight of item %s in house consignment 1?", args*)
 
 }

@@ -24,7 +24,7 @@ object UnloadingFEDocumentsAddAnotherDocumentsHCPage extends YesNoPage {
     case _        =>
       String.format(
         "You have added %s documents to all items in house consignment 2",
-        args: _*
+        args*
       )
   }
 }

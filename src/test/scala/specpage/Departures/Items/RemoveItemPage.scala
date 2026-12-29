@@ -20,7 +20,7 @@ import specpage.CommonPages.*
 object RemoveItemPage extends YesNoPage {
 
   override def title(args: String*): String =
-    String.format("Are you sure you want to remove item %s?", args: _*)
+    String.format("Are you sure you want to remove item %s?", args*)
 
   def confirmRemoval(answer: String, itemNumber: String): Unit =
     loadPage(itemNumber)

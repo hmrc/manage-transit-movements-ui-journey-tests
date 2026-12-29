@@ -22,7 +22,7 @@ object UnloadingFEDepMeansHouseConsignmentIdentificationForDepartureMeansOfTrans
   override def title(args: String*): String =
     String.format(
       "Which identification do you want to use for the departure means of transport in house consignment %s?",
-      args: _*
+      args*
     )
 
   override def select(answer: String): this.type = {

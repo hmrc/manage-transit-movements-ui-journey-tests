@@ -22,7 +22,7 @@ object PackagesAddAnotherPage extends YesNoPage {
 
   override def title(args: String*): String = args match {
     case Seq("1") => "You have added 1 type of package"
-    case _        => String.format("You have added %s types of packages", args: _*)
+    case _        => String.format("You have added %s types of packages", args*)
   }
 
   def answerAddAnother(answer: String, numberOfPackage: String): Unit =

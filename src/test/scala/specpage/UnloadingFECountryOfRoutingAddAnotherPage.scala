@@ -21,6 +21,6 @@ object UnloadingFECountryOfRoutingAddAnotherPage extends YesNoPage {
 
   override def title(args: String*): String = args match {
     case Seq("1") => "You have added 1 country to the transit route"
-    case _        => String.format("You have added %s countries to the transit route", args: _*)
+    case _        => String.format("You have added %s countries to the transit route", args*)
   }
 }

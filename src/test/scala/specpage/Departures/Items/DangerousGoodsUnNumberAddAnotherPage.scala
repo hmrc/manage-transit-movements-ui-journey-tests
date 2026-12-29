@@ -22,7 +22,7 @@ object DangerousGoodsUnNumberAddAnotherPage extends YesNoPage {
 
   override def title(args: String*): String = args match {
     case Seq("1") => "You have added 1 UN number for dangerous goods"
-    case _        => String.format("You have added %s UN numbers for dangerous goods", args: _*)
+    case _        => String.format("You have added %s UN numbers for dangerous goods", args*)
   }
 
   def answerAddAnother(answer: String, numberOfUnNumbers: String): Unit =

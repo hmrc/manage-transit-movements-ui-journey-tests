@@ -21,7 +21,7 @@ object SupplyChainActorItemAddAnotherPage extends YesNoPage {
 
   override def title(args: String*): String = args match {
     case Seq("1") => "You have added 1 supply chain actor for this item"
-    case _        => String.format("You have added %s supply chain actors for this item", args: _*)
+    case _        => String.format("You have added %s supply chain actors for this item", args*)
   }
 
   def answerAddAnother(answer: String, numberOfSCAs: String): Unit =

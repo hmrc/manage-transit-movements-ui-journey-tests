@@ -24,7 +24,7 @@ object UnloadingFEDocumentsAddAnotherDocumentsPage extends YesNoPage {
     case _        =>
       String.format(
         "You have added %s documents to all items",
-        args: _*
+        args*
       )
   }
 }

@@ -19,6 +19,6 @@ import specpage.CommonPages.*
 
 object AddVehicleIdentificationInlandModeOfTransport extends YesNoPage {
 
-  override def title(args: String*): String = String.format("%s", args: _*)
+  override def title(args: String*): String = String.format("%s", args*)
 
 }

@@ -20,6 +20,6 @@ import specpage.CommonPages.*
 object UnloadingFEAnyOtherItemsApplyForTransportAccountPage extends YesNoPage {
 
   override def title(args: String*): String =
-    String.format("Do any other items apply to transport equipment %s?", args: _*)
+    String.format("Do any other items apply to transport equipment %s?", args*)
 
 }

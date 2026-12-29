@@ -25,7 +25,7 @@ object TransitRouteAddAnotherCountryPage extends YesNoPage {
     case _        =>
       String.format(
         "You have added %s countries to the transit route",
-        args: _*
+        args*
       )
   }
 }

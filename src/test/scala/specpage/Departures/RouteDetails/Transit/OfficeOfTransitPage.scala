@@ -20,7 +20,7 @@ import specpage.CommonPages.*
 
 object OfficeOfTransitPage extends SelectPage {
 
-  override def title(args: String*): String = String.format("Where in %s is the office of transit?", args: _*)
+  override def title(args: String*): String = String.format("Where in %s is the office of transit?", args*)
 
   override val id: String = "office"
 }

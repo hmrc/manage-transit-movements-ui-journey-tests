@@ -20,7 +20,7 @@ import specpage.CommonPages.*
 object RemoveBorderMeansOfTransportPage extends YesNoPage {
 
   override def title(args: String*): String =
-    String.format("Are you sure you want to remove border means of transport %s?", args: _*)
+    String.format("Are you sure you want to remove border means of transport %s?", args*)
 
   def confirmRemoval(answer: String, borderMeansOfTransportNumber: String): Unit =
     loadPage(borderMeansOfTransportNumber)

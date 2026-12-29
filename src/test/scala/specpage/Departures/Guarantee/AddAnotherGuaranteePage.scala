@@ -21,7 +21,7 @@ object AddAnotherGuaranteePage extends YesNoPage {
 
   override def title(args: String*): String = args match {
     case Seq("1") => "You have added 1 guarantee"
-    case _        => String.format("You have added %s guarantees", args: _*)
+    case _        => String.format("You have added %s guarantees", args*)
   }
 
   def answerAddAnother(answer: String, guaranteesInTitle: String): Unit =

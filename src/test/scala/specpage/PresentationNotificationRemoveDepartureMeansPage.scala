@@ -20,6 +20,6 @@ import specpage.CommonPages.*
 object PresentationNotificationRemoveDepartureMeansPage extends YesNoPage {
 
   override def title(args: String*): String =
-    String.format("Are you sure you want to remove departure means of transport %s?", args: _*)
+    String.format("Are you sure you want to remove departure means of transport %s?", args*)
 
 }

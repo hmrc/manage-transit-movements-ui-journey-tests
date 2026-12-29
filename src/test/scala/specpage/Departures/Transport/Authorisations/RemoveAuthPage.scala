@@ -20,6 +20,6 @@ import specpage.CommonPages.*
 object RemoveAuthPage extends YesNoPage {
 
   override def title(args: String*): String =
-    String.format("Are you sure you want to remove this %s authorisation?", args: _*)
+    String.format("Are you sure you want to remove this %s authorisation?", args*)
 
 }
