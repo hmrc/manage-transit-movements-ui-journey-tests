@@ -24,7 +24,7 @@ import java.util.UUID
 
 trait JsonHelper {
 
-  implicit class RichJsValue(json: JsValue) {
+  extension (json: JsValue) {
 
     private def put(path: JsPath, value: JsValue): JsValue =
       json.transform(__.json.update(path.json.put(value))) match {
@@ -52,7 +52,7 @@ trait JsonHelper {
       }
   }
 
-  implicit class RichStandaloneWSResponse(response: StandaloneWSResponse) {
+  extension (response: StandaloneWSResponse) {
 
     def pick(path: JsPath): String = Json.parse(response.body).pick(path)
   }

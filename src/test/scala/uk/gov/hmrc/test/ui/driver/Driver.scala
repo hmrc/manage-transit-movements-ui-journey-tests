@@ -21,6 +21,6 @@ import uk.gov.hmrc.selenium.webdriver.Driver
 
 trait Driver {
 
-  implicit def driver: WebDriver = Driver.instance
+  given driver(using DummyImplicit): WebDriver = Driver.instance
 
 }

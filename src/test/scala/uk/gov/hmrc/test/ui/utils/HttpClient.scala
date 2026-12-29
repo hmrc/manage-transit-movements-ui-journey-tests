@@ -25,15 +25,15 @@ import play.api.libs.ws.{BodyWritable, StandaloneWSResponse}
 trait HttpClient extends AsyncHelper {
 
   private lazy val asyncClient: StandaloneAhcWSClient = {
-    val system: ActorSystem                 = ActorSystem()
-    implicit val materializer: Materializer = SystemMaterializer(system).materializer
+    val system: ActorSystem          = ActorSystem()
+    given materializer: Materializer = SystemMaterializer(system).materializer
     StandaloneAhcWSClient()
   }
 
   def get(url: String, headers: Seq[(String, String)] = Nil): StandaloneWSResponse =
     awaitResult(asyncClient.url(url).withHttpHeaders(headers*).get())
 
-  def post[T](url: String, value: T, headers: Seq[(String, String)] = Nil)(implicit
+  def post[T](url: String, value: T, headers: Seq[(String, String)] = Nil)(using
     bodyWritable: BodyWritable[T]
   ): StandaloneWSResponse =
     awaitResult(asyncClient.url(url).withHttpHeaders(headers*).post(value))

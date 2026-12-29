@@ -18,7 +18,7 @@ package specpage.CommonPages
 
 import org.openqa.selenium.{By, Keys, WebElement}
 
-import scala.jdk.CollectionConverters._
+import scala.jdk.CollectionConverters.*
 
 trait SelectPage extends StringPage with SelectablePage {
 
