@@ -20,7 +20,7 @@ import specpage.CommonPages.*
 
 object ItemDescriptionPage extends StringPage {
 
-  override def title(args: String*): String = String.format("Enter a description of item %s", args: _*)
+  override def title(args: String*): String = String.format("Enter a description of item %s", args*)
 
   def enterDescription(answer: String, itemNumber: String): Unit =
     loadPage(itemNumber)

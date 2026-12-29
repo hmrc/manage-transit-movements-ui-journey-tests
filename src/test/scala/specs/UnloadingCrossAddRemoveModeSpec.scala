@@ -359,6 +359,9 @@ class UnloadingCrossAddRemoveModeSpec extends BaseSpec with GivenWhenThen with B
       And("I select radio option No on the You have added 1 country to the transit route page")
       UnloadingFECountryOfRoutingAddAnotherPage.selectAndContinue("No", "1")
 
+      Then("I return to the cross-check page")
+      UnloadingFEConsignmentCrossCheckPage.loadPage()
+
       And("I sign out")
       CommonPage.signOut()
 
@@ -595,6 +598,9 @@ class UnloadingCrossAddRemoveModeSpec extends BaseSpec with GivenWhenThen with B
       And("I click radio option No on the You have added 1 item for house consignment 1 page")
       UnloadingFEHouseConsignmentIncrementPage.selectAndContinue("No", "1", "1")
 
+      Then("I return to the House consignment 1 page")
+      UnloadingFEHouseConsignmentPage.loadPage("1")
+
       And("I sign out")
       CommonPage.signOut()
 
@@ -693,6 +699,9 @@ class UnloadingCrossAddRemoveModeSpec extends BaseSpec with GivenWhenThen with B
 
       And("I click radio option No on the You have added 1 house consignment page")
       UnloadingFEHouseConsignmentAddAnotherHCPage.selectAndContinue("No", "1")
+
+      Then("I return to the cross-check page")
+      UnloadingFEConsignmentCrossCheckPage.loadPage()
 
       And("I sign out")
       CommonPage.signOut()

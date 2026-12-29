@@ -21,7 +21,7 @@ object AdditionalReferenceAddAnotherPage extends YesNoPage {
 
   override def title(args: String*): String = args match {
     case Seq("1") => "You have added 1 additional reference"
-    case _        => String.format("You have added %s additional references", args: _*)
+    case _        => String.format("You have added %s additional references", args*)
   }
 
   def answerAddAnother(answer: String, numberOfReferences: String): Unit =

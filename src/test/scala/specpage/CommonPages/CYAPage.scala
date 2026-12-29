@@ -21,7 +21,7 @@ object CYAPage extends Page {
   //  override def title(args: String*): String = "Check your answers"
   //
   override def title(args: String*): String =
-    String.format("Check your answers - %s", args: _*)
+    String.format("Check your answers - %s", args*)
 
   def clickLinkById(text: String): Unit = {
     val id = s"change-${text.replace(" ", "-").toLowerCase}"

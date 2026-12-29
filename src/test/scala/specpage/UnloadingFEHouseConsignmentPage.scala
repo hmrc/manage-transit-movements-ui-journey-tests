@@ -20,7 +20,7 @@ import specpage.CommonPages.*
 object UnloadingFEHouseConsignmentPage extends Page {
 
   override def title(args: String*): String =
-    String.format("House consignment %s", args: _*)
+    String.format("House consignment %s", args*)
 
   def selectSection(answer: String): this.type = {
     val value = answer match {

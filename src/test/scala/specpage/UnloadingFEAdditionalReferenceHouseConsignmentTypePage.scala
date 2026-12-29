@@ -20,7 +20,7 @@ import specpage.CommonPages.*
 object UnloadingFEAdditionalReferenceHouseConsignmentTypePage extends SelectPage {
 
   override def title(args: String*): String =
-    String.format("What type of additional reference do you want to add for house consignment %s?", args: _*)
+    String.format("What type of additional reference do you want to add for house consignment %s?", args*)
 
   override val id: String = "additional-reference"
 }

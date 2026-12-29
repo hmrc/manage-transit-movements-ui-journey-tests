@@ -20,7 +20,7 @@ import specpage.CommonPages.*
 object UnloadingFEEnterNetWeightPage extends StringPage {
 
   override def title(args: String*): String =
-    String.format("What is the net weight of item %s in house consignment 1?", args: _*)
+    String.format("What is the net weight of item %s in house consignment 1?", args*)
 
   def clickLinkById(text: String): Unit = {
     val id = s"change-${text.replace(" ", "-").toLowerCase}"

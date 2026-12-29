@@ -28,10 +28,10 @@ trait AsyncHelper {
   def awaitResult[T](request: => Future[T]): T =
     Await.result(request, Duration.Inf)
 
-  implicit val jsValueBodyWrites: BodyWritable[JsValue] =
+  given jsValueBodyWrites: BodyWritable[JsValue] =
     BodyWritable(a => InMemoryBody(ByteString.fromArrayUnsafe(Json.toBytes(a))), "application/json")
 
-  implicit val stringBodyWrites: BodyWritable[String] =
+  given stringBodyWrites: BodyWritable[String] =
     BodyWritable(a => InMemoryBody(ByteString.fromArrayUnsafe(a.getBytes())), "application/xml")
 
 }

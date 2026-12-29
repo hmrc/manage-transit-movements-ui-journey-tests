@@ -20,6 +20,6 @@ import specpage.CommonPages.*
 object UnloadingFEUCRForNewHouseConsignmentPage extends StringPage {
 
   override def title(args: String*): String =
-    String.format("What is the Unique Consignment Reference (UCR) for house consignment %s?", args: _*)
+    String.format("What is the Unique Consignment Reference (UCR) for house consignment %s?", args*)
 
 }

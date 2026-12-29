@@ -21,7 +21,7 @@ object AdditionalInformationAddAnotherPage extends YesNoPage {
 
   override def title(args: String*): String = args match {
     case Seq("1") => "You have added 1 additional information"
-    case _        => String.format("You have added %s additional information", args: _*)
+    case _        => String.format("You have added %s additional information", args*)
   }
 
   def answerAddAnother(answer: String, numberOfAdditionalInfo: String): Unit =

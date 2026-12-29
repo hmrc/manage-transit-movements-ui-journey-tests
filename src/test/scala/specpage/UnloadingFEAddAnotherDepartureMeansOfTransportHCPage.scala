@@ -24,7 +24,7 @@ object UnloadingFEAddAnotherDepartureMeansOfTransportHCPage extends YesNoPage {
     case _        =>
       String.format(
         "You have added %s departure means of transport for house consignment 2",
-        args: _*
+        args*
       )
   }
 }

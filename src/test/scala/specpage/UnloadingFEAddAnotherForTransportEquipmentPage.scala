@@ -24,7 +24,7 @@ object UnloadingFEAddAnotherForTransportEquipmentPage extends YesNoPage {
     case _        =>
       String.format(
         "You have added %s transport equipment",
-        args: _*
+        args*
       )
   }
 }

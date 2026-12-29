@@ -20,5 +20,5 @@ import specpage.CommonPages.*
 object UnloadingFEHouseConsignmentAddDepartureTransportMeansPage extends YesNoPage {
 
   override def title(args: String*): String =
-    String.format("Do you want to add a departure means of transport for house consignment %s?", args: _*)
+    String.format("Do you want to add a departure means of transport for house consignment %s?", args*)
 }

@@ -20,6 +20,6 @@ import specpage.CommonPages.*
 object UnloadingFEHouseConsignmentItemAdditionalInformationPage extends StringPage {
 
   override def title(args: String*): String =
-    String.format("Enter the additional information for item %s in house consignment 1", args: _*)
+    String.format("Enter the additional information for item %s in house consignment 1", args*)
 
 }

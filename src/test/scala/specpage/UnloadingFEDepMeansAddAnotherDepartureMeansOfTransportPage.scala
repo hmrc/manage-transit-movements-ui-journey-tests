@@ -24,7 +24,7 @@ object UnloadingFEDepMeansAddAnotherDepartureMeansOfTransportPage extends YesNoP
     case _        =>
       String.format(
         "You have added %s departure means of transport",
-        args: _*
+        args*
       )
   }
 }

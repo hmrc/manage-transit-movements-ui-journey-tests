@@ -20,7 +20,7 @@ import specpage.CommonPages.*
 object UnloadingFEAddDocumentTypeForHouseConsignmentPage extends SelectPage {
 
   override def title(args: String*): String =
-    String.format("What type of document do you want to add for house consignment %s?", args: _*)
+    String.format("What type of document do you want to add for house consignment %s?", args*)
 
   override val id: String = "document"
 

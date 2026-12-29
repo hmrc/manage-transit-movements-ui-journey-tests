@@ -20,6 +20,6 @@ import specpage.CommonPages.*
 object UnloadingFERemoveItemFromTransportEquipmentPage extends YesNoPage {
 
   override def title(args: String*): String =
-    String.format("Are you sure you want to remove this item from transport equipment %s?", args: _*)
+    String.format("Are you sure you want to remove this item from transport equipment %s?", args*)
 
 }

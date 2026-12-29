@@ -19,6 +19,6 @@ import specpage.CommonPages.*
 
 object RemoveSealPage extends YesNoPage {
 
-  override def title(args: String*): String = String.format("Are you sure you want to remove this seal?", args: _*)
+  override def title(args: String*): String = String.format("Are you sure you want to remove this seal?", args*)
 
 }

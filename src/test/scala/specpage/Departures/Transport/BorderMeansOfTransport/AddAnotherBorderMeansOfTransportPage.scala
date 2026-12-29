@@ -22,7 +22,7 @@ object AddAnotherBorderMeansOfTransportPage extends YesNoPage {
 
   override def title(args: String*): String = args match {
     case Seq("1") => "You have added 1 border means of transport"
-    case _        => String.format("You have added %s border means of transport", args: _*)
+    case _        => String.format("You have added %s border means of transport", args*)
   }
 
   def followLink(sectionLink: String): Unit =
