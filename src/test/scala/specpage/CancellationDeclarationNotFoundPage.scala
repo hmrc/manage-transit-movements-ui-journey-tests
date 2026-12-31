@@ -24,4 +24,5 @@ object CancellationDeclarationNotFoundPage extends Page {
 
   def backToDepartureDeclarations(): Unit =
     clickById("manage-transit-movements")
+
 }

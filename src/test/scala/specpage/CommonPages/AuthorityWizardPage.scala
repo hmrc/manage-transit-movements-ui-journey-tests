@@ -38,7 +38,8 @@ object AuthorityWizardPage extends Page {
     findById("input-0-0-value").sendKeys(eoriNumber)
     this
   }
-  def loginAs(eoriNumber: String): Unit         = {
+
+  def loginAs(eoriNumber: String): Unit = {
     loadPage()
       .fillInputs(eoriNumber)
       .submitPage()
@@ -49,4 +50,5 @@ object AuthorityWizardPage extends Page {
       .saveSessionId()
       .navigate()
   }
+
 }

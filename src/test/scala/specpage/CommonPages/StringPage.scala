@@ -52,4 +52,5 @@ trait StringPage extends Page {
 
     randomStringFromCharList(chars)
   }
+
 }

@@ -15,16 +15,18 @@
  */
 
 package specpage
+
 import specpage.CommonPages.*
 
 object PresentationNotificationTransportEquipmentIncrementPage extends YesNoPage {
 
   override def title(args: String*): String = args match {
-    case Seq("1", transportEquipmentNumber)           =>
+    case Seq("1", transportEquipmentNumber) =>
       String.format("You have applied 1 item to transport equipment %s", transportEquipmentNumber)
     case Seq(numberOfItems, transportEquipmentNumber) =>
       String.format("You have applied %s items to transport equipment %s", numberOfItems, transportEquipmentNumber)
-    case _                                            =>
+    case _ =>
       throw InvalidTitleArgsException("Unexpected Shape")
   }
+
 }

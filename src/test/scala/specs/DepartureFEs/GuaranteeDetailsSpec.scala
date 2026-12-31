@@ -201,4 +201,5 @@ class GuaranteeDetailsSpec extends BaseSpec with GivenWhenThen {
 
     }
   }
+
 }

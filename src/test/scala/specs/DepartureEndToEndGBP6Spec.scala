@@ -1081,4 +1081,5 @@ class DepartureEndToEndGBP6Spec extends BaseSpec with GivenWhenThen {
       DepartureConfirmationPage.followConfirmationLink("Sign out")
     }
   }
+
 }

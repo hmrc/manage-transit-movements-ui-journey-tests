@@ -116,4 +116,5 @@ class CancellationSpec extends BaseSpec with GivenWhenThen {
 
     }
   }
+
 }

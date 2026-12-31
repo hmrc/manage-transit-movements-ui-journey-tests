@@ -15,10 +15,12 @@
  */
 
 package specpage
+
 import specpage.CommonPages.*
 
 object UnloadingFENewSealIdentificationNumberPage extends StringPage {
 
   override def title(args: String*): String =
     String.format("What is the new seal identification number?")
+
 }

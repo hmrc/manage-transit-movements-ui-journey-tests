@@ -15,6 +15,7 @@
  */
 
 package specpage
+
 import specpage.CommonPages.*
 
 object UnloadingFECountryOfRoutingAddAnotherPage extends YesNoPage {
@@ -23,4 +24,5 @@ object UnloadingFECountryOfRoutingAddAnotherPage extends YesNoPage {
     case Seq("1") => "You have added 1 country to the transit route"
     case _        => String.format("You have added %s countries to the transit route", args: _*)
   }
+
 }

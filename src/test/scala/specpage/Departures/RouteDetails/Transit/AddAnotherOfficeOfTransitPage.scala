@@ -24,4 +24,5 @@ object AddAnotherOfficeOfTransitPage extends YesNoPage {
     case Seq("1") => "You have added 1 office of transit"
     case _        => String.format("You have added %s offices of transit", args: _*)
   }
+
 }

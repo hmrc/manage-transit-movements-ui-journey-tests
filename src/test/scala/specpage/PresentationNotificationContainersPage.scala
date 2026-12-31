@@ -15,6 +15,7 @@
  */
 
 package specpage
+
 import specpage.CommonPages.*
 
 object PresentationNotificationContainersPage extends RadioPage {
@@ -29,4 +30,5 @@ object PresentationNotificationContainersPage extends RadioPage {
     }
     this
   }
+
 }

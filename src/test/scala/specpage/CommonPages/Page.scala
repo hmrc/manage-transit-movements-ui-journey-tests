@@ -35,6 +35,7 @@ trait Page extends BasePage {
 
   private def onPage(expectedTitle: String): Unit =
     fluentWait.until(_.getTitle.contains(expectedTitle))
+
 }
 
 trait SelectablePage extends Page {

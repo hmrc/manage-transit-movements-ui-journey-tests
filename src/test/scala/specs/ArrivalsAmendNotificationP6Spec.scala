@@ -90,4 +90,5 @@ class ArrivalsAmendNotificationP6Spec extends BaseSpec with GivenWhenThen {
 
     }
   }
+
 }

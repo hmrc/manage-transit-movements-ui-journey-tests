@@ -209,4 +209,5 @@ class DocumentsSpec extends BaseSpec with GivenWhenThen {
       CommonPage.signOut()
     }
   }
+
 }

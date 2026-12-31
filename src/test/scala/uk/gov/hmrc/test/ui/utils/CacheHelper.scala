@@ -43,4 +43,5 @@ object CacheHelper extends HttpClient with FileHelper with JsonHelper with Mongo
         .toFuture()
     }
   }
+
 }

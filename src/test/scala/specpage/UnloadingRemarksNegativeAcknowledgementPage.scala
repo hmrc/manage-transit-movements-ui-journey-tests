@@ -15,6 +15,7 @@
  */
 
 package specpage
+
 import specpage.CommonPages.*
 
 object UnloadingRemarksNegativeAcknowledgementPage extends Page {
@@ -23,4 +24,5 @@ object UnloadingRemarksNegativeAcknowledgementPage extends Page {
 
   def createNewUnloadingRemarks(): Unit =
     clickById("create-new-unloading-remarks")
+
 }

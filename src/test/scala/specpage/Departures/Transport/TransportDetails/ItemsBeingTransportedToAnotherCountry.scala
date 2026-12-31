@@ -31,4 +31,5 @@ object ItemsBeingTransportedToAnotherCountry extends RadioPage {
     }
     this
   }
+
 }

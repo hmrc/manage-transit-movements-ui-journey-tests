@@ -15,6 +15,7 @@
  */
 
 package specpage.Departures.DeclarationSummary
+
 import specpage.CommonPages.*
 
 object DeclarationSummaryPage extends Page {

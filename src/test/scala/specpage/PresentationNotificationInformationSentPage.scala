@@ -24,4 +24,5 @@ object PresentationNotificationInformationSentPage extends Page {
 
   def selectLink(link: String): Unit =
     clickByPartialLinkText(link)
+
 }

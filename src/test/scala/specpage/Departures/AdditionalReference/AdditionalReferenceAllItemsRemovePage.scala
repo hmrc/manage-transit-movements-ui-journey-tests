@@ -15,6 +15,7 @@
  */
 
 package specpage.Departures.AdditionalReference
+
 import specpage.CommonPages.*
 
 object AdditionalReferenceAllItemsRemovePage extends YesNoPage {

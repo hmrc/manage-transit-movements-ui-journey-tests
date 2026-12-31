@@ -15,6 +15,7 @@
  */
 
 package specpage.Departures.Transport.TransportEquipmentCharges
+
 import specpage.CommonPages.*
 
 object RemoveGoodsItemPage extends YesNoPage {
@@ -23,4 +24,5 @@ object RemoveGoodsItemPage extends YesNoPage {
     case Seq(goodsItemNo) => String.format("Are you sure you want to remove goods item number %s?", goodsItemNo)
     case _                => throw InvalidTitleArgsException(s"Expected a goods item number but got: $args")
   }
+
 }

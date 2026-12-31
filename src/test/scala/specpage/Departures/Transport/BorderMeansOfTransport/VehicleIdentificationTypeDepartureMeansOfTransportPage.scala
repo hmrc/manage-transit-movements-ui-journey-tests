@@ -15,6 +15,7 @@
  */
 
 package specpage.Departures.Transport.BorderMeansOfTransport
+
 import specpage.CommonPages.*
 
 object VehicleIdentificationTypeDepartureMeansOfTransportPage extends YesNoPage {

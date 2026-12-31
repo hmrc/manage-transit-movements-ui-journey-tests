@@ -459,4 +459,5 @@ class RouteDetailsSpec extends BaseSpec with GivenWhenThen {
       CommonPage.signOut()
     }
   }
+
 }

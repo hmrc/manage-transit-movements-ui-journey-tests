@@ -15,6 +15,7 @@
  */
 
 package specpage
+
 import specpage.CommonPages.*
 
 object UnloadingFEChangeNetWeightPage extends StringPage {
@@ -26,4 +27,5 @@ object UnloadingFEChangeNetWeightPage extends StringPage {
     val id = s"change-${text.replace(" ", "-").toLowerCase}"
     clickById(id)
   }
+
 }

@@ -15,6 +15,7 @@
  */
 
 package specpage
+
 import specpage.CommonPages.*
 
 object UnloadingFEEnterItemDescriptionPage extends StringPage {
@@ -23,7 +24,8 @@ object UnloadingFEEnterItemDescriptionPage extends StringPage {
 
     case Seq(numberOfItems, transportEquipmentNumber) =>
       String.format("Enter a description of item %s in house consignment %s", numberOfItems, transportEquipmentNumber)
-    case _                                            =>
+    case _ =>
       throw InvalidTitleArgsException("Unexpected Shape")
   }
+
 }

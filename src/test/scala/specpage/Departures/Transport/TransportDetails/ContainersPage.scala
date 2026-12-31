@@ -15,6 +15,7 @@
  */
 
 package specpage.Departures.Transport.TransportDetails
+
 import specpage.CommonPages.*
 
 object ContainersPage extends RadioPage {
@@ -29,4 +30,5 @@ object ContainersPage extends RadioPage {
     }
     this
   }
+
 }

@@ -15,6 +15,7 @@
  */
 
 package specpage.Departures.Documents.Documents
+
 import specpage.CommonPages.*
 
 object DocumentReferenceNumberPage extends StringPage {

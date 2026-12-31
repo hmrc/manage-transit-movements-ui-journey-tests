@@ -34,4 +34,5 @@ object LocationOfGoodsIdentificationPage extends RadioPage {
     clickRadioBtn(value)
     this
   }
+
 }

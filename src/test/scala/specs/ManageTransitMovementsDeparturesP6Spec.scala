@@ -594,4 +594,5 @@ class ManageTransitMovementsDeparturesP6Spec extends BaseSpec with GivenWhenThen
       CommonPage.signOut()
     }
   }
+
 }

@@ -15,6 +15,7 @@
  */
 
 package specpage.Departures.Confirmation
+
 import specpage.CommonPages.*
 
 object DepartureConfirmationPage extends Page {

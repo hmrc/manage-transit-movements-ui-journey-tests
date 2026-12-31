@@ -45,4 +45,5 @@ object ApiHelper extends HttpClient with FileHelper with DriverHelper {
       throw new RuntimeException(s"$descriptor did not contain a message type")
     }
   }
+
 }

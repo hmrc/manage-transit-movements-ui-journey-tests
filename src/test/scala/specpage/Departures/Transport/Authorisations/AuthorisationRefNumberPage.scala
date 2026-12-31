@@ -15,10 +15,12 @@
  */
 
 package specpage.Departures.Transport.Authorisations
+
 import specpage.CommonPages.*
 
 object AuthorisationRefNumberPage extends StringPage {
 
   override def title(args: String*): String =
     String.format("What is the reference number for the %s authorisation?", args: _*)
+
 }

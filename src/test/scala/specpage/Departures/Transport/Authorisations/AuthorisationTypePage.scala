@@ -31,4 +31,5 @@ object AuthorisationTypePage extends RadioPage {
     clickRadioBtn(authorisationType)
     this
   }
+
 }
