@@ -15,6 +15,7 @@
  */
 
 package specpage.Departures.Transport.InlandModeOfTransport
+
 import specpage.CommonPages.*
 
 object InlandModeOfTransportPage extends RadioPage {
@@ -35,4 +36,5 @@ object InlandModeOfTransportPage extends RadioPage {
     clickRadioBtn(modeOfTransportCSSValue)
     this
   }
+
 }

@@ -126,8 +126,8 @@ object TransportEquipmentChargesStepDefSteps {
 
   // ^(?:I )?click radio option (.*) on the 'Are you sure you want to remove transport equipment (.*)\?' page$
   def andIclickRadioOptionXOnTheAreYouSureYouWantToRemoveTransportEquipmentXPage(
-    answer: String,
-    containerIdNumber: String
+      answer: String,
+      containerIdNumber: String
   ): Unit =
     RemoveContainerPage
       .loadPage(containerIdNumber)
@@ -143,8 +143,8 @@ object TransportEquipmentChargesStepDefSteps {
 
   // ^(?:I )?click radio option (.*) on the 'Are you sure you want to remove goods item number (.*)\?' page$
   def andIclickRadioOptionXOnTheAreYouSureYouWantToRemoveGoodsItemNumberXPage(
-    answer: String,
-    goodsIdNumber: String
+      answer: String,
+      goodsIdNumber: String
   ): Unit =
     RemoveGoodsItemPage
       .loadPage(goodsIdNumber)

@@ -15,6 +15,7 @@
  */
 
 package specpage.Departures.RouteDetails.Exit
+
 import specpage.CommonPages.*
 
 object AddAnotherOfficeOfExitPage extends YesNoPage {
@@ -23,4 +24,5 @@ object AddAnotherOfficeOfExitPage extends YesNoPage {
     case Seq("1") => "You have added 1 office of exit for transit"
     case _        => String.format("You have added %s offices of exit for transit", args: _*)
   }
+
 }

@@ -61,7 +61,7 @@ object CYAStepDefSteps {
 
   // ^(?:I )?click the Change link for (.+) on the (?:Transport details|Unloading|Route details|Trader details|Documents|Item 1|Guarantee details) 'Check your answers' page$
   def andIclickTheChangeLinkForOnTheTransportDetailsUnloadingRouteDetailsTraderDetailsDocumentsItem1GuaranteeDetailsCheckYourAnswersPage(
-    text: String
+      text: String
   ): Unit =
     CYAPage
       .clickChangeLink(text)

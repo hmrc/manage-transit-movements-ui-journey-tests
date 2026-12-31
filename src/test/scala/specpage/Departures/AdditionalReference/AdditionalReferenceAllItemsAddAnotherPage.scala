@@ -15,6 +15,7 @@
  */
 
 package specpage.Departures.AdditionalReference
+
 import specpage.CommonPages.*
 
 object AdditionalReferenceAllItemsAddAnotherPage extends YesNoPage {
@@ -23,4 +24,5 @@ object AdditionalReferenceAllItemsAddAnotherPage extends YesNoPage {
     case Seq("1") => "You have added 1 additional reference for all items"
     case _        => String.format("You have added %s additional references for all items", args: _*)
   }
+
 }

@@ -15,6 +15,7 @@
  */
 
 package specpage.Departures.Items
+
 import specpage.CommonPages.*
 
 object AdditionalInformationAddAnotherPage extends YesNoPage {
@@ -23,4 +24,5 @@ object AdditionalInformationAddAnotherPage extends YesNoPage {
     case Seq("1") => "You have added 1 additional information"
     case _        => String.format("You have added %s additional information", args: _*)
   }
+
 }

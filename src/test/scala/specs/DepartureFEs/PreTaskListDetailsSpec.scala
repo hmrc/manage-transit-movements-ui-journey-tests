@@ -146,4 +146,5 @@ class PreTaskListDetailsSpec extends BaseSpec with GivenWhenThen {
     }
 
   }
+
 }

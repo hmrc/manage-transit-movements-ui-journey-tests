@@ -15,10 +15,12 @@
  */
 
 package specpage
+
 import specpage.CommonPages.*
 
 object UnloadingFEHouseConsignmentAddAdditionalReferencePage extends YesNoPage {
 
   override def title(args: String*): String =
     String.format("Do you want to add an additional reference for house consignment %s?", args: _*)
+
 }

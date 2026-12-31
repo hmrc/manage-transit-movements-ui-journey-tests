@@ -15,6 +15,7 @@
  */
 
 package specpage.Departures.DeclarationSummary
+
 import specpage.CommonPages.*
 
 object DeclarationSummaryPage extends Page {
@@ -28,4 +29,5 @@ object DeclarationSummaryPage extends Page {
     val statusFieldText: String = findById(s"${section.replaceAll(" ", "-")}-status").getText
     assert(statusFieldText == status)
   }
+
 }

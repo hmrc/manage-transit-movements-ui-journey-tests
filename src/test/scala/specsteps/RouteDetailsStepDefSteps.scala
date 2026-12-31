@@ -86,8 +86,8 @@ object RouteDetailsStepDefSteps {
 
   // ^(?:I )?choose radio option (.*) on the 'You have added (.*) countr(?:y |ies )to the transit route' page$
   def andIchooseRadioOptionXOnTheYouHaveAddedXCountriestoTheTransitRoutePage(
-    answer: String,
-    numberOfCountriesInTitle: String
+      answer: String,
+      numberOfCountriesInTitle: String
   ): Unit =
     TransitRouteAddAnotherCountryPage
       .loadPage(numberOfCountriesInTitle)
@@ -103,8 +103,8 @@ object RouteDetailsStepDefSteps {
 
   // ^(?:I )?choose to click on the (.*) link on the 'You have added (.*) countr(?:y |ies )to the transit route' page$
   def andIchooseToClickOnTheXLinkOnTheYouHaveAddedXCountriestoTheTransitRoutePage(
-    sectionLink: String,
-    numberOfCountriesInTitle: String
+      sectionLink: String,
+      numberOfCountriesInTitle: String
   ): Unit =
     TransitRouteAddAnotherCountryPage
       .loadPage(numberOfCountriesInTitle)

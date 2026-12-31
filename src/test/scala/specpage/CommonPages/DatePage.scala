@@ -25,4 +25,5 @@ trait DatePage extends DateTimePage {
 
     this
   }
+
 }

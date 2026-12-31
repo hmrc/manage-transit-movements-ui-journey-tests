@@ -81,8 +81,8 @@ object InlandModeOfTransportStepDefSteps {
 
   // ^(?:I )?select radio option (.*) on the 'You have added (.+) departure means of transport?' page$
   def andIselectRadioOptionXOnTheYouHaveAddedDepartureMeansOfTransportPage(
-    answer: String,
-    numberOfDepartureMeans: String
+      answer: String,
+      numberOfDepartureMeans: String
   ): Unit =
     AddAnotherDepartureMeansOfTransportPage
       .loadPage(numberOfDepartureMeans)
@@ -91,8 +91,8 @@ object InlandModeOfTransportStepDefSteps {
 
   // ^(?:I )?choose to click on the (.*) link on the You have added (.+) departure means of transport' page$
   def whenIchooseToClickOnTheXLinkOnTheYouHaveAddedDepartureMeansOfTransportPage(
-    sectionLink: String,
-    numberOfDepartureMeans: String
+      sectionLink: String,
+      numberOfDepartureMeans: String
   ): Unit =
     AddAnotherDepartureMeansOfTransportPage
       .loadPage(numberOfDepartureMeans)
@@ -100,8 +100,8 @@ object InlandModeOfTransportStepDefSteps {
 
   // ^(?:I )?choose radio option (.*) for the 'Are you sure you want to remove departure means of transport (.+)\?' page$
   def andIchooseRadioOptionXForTheAreYouSureYouWantToRemoveDepartureMeansOfTransportPage(
-    answer: String,
-    departureMeansNo: String
+      answer: String,
+      departureMeansNo: String
   ): Unit =
     RemoveDepartureMeansOfTransportPage
       .loadPage(departureMeansNo)

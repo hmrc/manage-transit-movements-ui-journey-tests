@@ -74,7 +74,7 @@ object TransportDetailsStepDefSteps {
 
   // ^(?:I )?choose radio option (.*) on the 'Are the goods being transported to another country after the end of this transit movement\?' page$
   def andIchooseRadioOptionXOnTheAreTheGoodsBeingTransportedToAnotherCountryAfterTheEndOfThisTransitMovementPage(
-    answer: String
+      answer: String
   ): Unit =
     ItemsBeingTransportedToAnotherCountry
       .loadPage()

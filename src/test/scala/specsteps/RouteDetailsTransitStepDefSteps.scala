@@ -79,8 +79,8 @@ object RouteDetailsTransitStepDefSteps {
 
   // ^(?:I )?choose fill in the date and time on the 'When do you expect the transit to arrive in (.*), (.*)\?' page$
   def andIchooseFillInTheDateAndTimeOnTheWhenDoYouExpectTheTransitToArriveInXXPage(
-    office: String,
-    country: String
+      office: String,
+      country: String
   ): Unit =
     OfficeOfTransitEtaPage
       .loadPage(office, country)
@@ -94,8 +94,8 @@ object RouteDetailsTransitStepDefSteps {
 
   // ^(?:I )?choose radio option (.*) on the 'You have added (.*) offices? of transit' page$
   def andIchooseRadioOptionXOnTheYouHaveAddedXOfficesOfTransitPage(
-    answer: String,
-    numberOfCountriesInTitle: String
+      answer: String,
+      numberOfCountriesInTitle: String
   ): Unit =
     AddAnotherOfficeOfTransitPage
       .loadPage(numberOfCountriesInTitle)
@@ -104,8 +104,8 @@ object RouteDetailsTransitStepDefSteps {
 
   // ^(?:I )?choose to click on the (.*) link on the 'You have added (.*) offices? of transit' page$
   def andIchooseToClickOnTheXLinkOnTheYouHaveAddedXOfficesOfTransitPage(
-    sectionLink: String,
-    numberOfOfficeInTitle: String
+      sectionLink: String,
+      numberOfOfficeInTitle: String
   ): Unit =
     AddAnotherOfficeOfTransitPage
       .loadPage(numberOfOfficeInTitle)

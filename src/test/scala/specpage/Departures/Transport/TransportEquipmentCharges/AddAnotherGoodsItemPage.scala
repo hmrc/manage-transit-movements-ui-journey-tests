@@ -15,6 +15,7 @@
  */
 
 package specpage.Departures.Transport.TransportEquipmentCharges
+
 import specpage.CommonPages.*
 
 object AddAnotherGoodsItemPage extends YesNoPage {
@@ -24,4 +25,5 @@ object AddAnotherGoodsItemPage extends YesNoPage {
     case Seq(numberOfGoodsItems) => String.format("You have added %s goods item numbers", numberOfGoodsItems)
     case _                       => throw InvalidTitleArgsException("Expected one argument")
   }
+
 }

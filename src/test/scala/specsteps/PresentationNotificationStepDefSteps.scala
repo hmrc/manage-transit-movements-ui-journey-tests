@@ -106,7 +106,7 @@ object PresentationNotificationStepDefSteps {
 
   // ^(?:I )?choose radio option (.*) on the presentation 'Do you want to add an additional identifier for the location of goods\?' page$
   def andIchooseRadioOptionXOnThePresentationDoYouWantToAddAnAdditionalIdentifierForTheLocationOfGoodsPage(
-    answer: String
+      answer: String
   ): Unit =
     PresentationNotificationLocationOfGoodsAddIdentificationPage
       .loadPage()
@@ -136,7 +136,7 @@ object PresentationNotificationStepDefSteps {
 
   // ^(?:I )?choose radio option (.*) on the presentation 'Do you want to add extra information for the place of loading\?' page$
   def andIchooseRadioOptionXOnThePresentationDoYouWantToAddExtraInformationForThePlaceOfLoadingPage(
-    answer: String
+      answer: String
   ): Unit =
     PresentationNotificationPlaceOfLoadingAddExtraInformationPage
       .loadPage()
@@ -166,7 +166,7 @@ object PresentationNotificationStepDefSteps {
 
   // ^(?:I )?choose radio option (.*) on the presentation 'Are you using any shipping containers to transport the goods\?' page$
   def andIchooseRadioOptionXOnThePresentationAreYouUsingAnyShippingContainersToTransportTheGoodsPage(
-    answer: String
+      answer: String
   ): Unit =
     PresentationNotificationContainersPage
       .loadPage()
@@ -182,7 +182,7 @@ object PresentationNotificationStepDefSteps {
 
   // ^(?:I )?choose radio (.*) on the presentation inland mode 'Which identification do you want to use for this vehicle\?' page$
   def andIchooseRadioXOnThePresentationInlandModeWhichIdentificationDoYouWantToUseForThisVehiclePage(
-    answer: String
+      answer: String
   ): Unit =
     PresentationNotificationActiveMeansOfBorderTransportIdentificationPage
       .loadPage()
@@ -226,8 +226,8 @@ object PresentationNotificationStepDefSteps {
 
   // ^(?:I )?choose radio (.*) on the presentation 'You have added (.*) border means of transport' page$
   def whenIchooseRadioXOnThePresentationYouHaveAddedXBorderMeansOfTransportPage(
-    answer: String,
-    numberOfBorderMeansInTitle: String
+      answer: String,
+      numberOfBorderMeansInTitle: String
   ): Unit =
     PresentationNotificationActiveMeansOfBorderAddAnotherBorderMeansOfTransportPage
       .loadPage(numberOfBorderMeansInTitle)
@@ -236,8 +236,8 @@ object PresentationNotificationStepDefSteps {
 
   // ^(?:I )?click radio (.*) on the 'Are you sure you want to remove border means of transport (.*)\?' page$
   def andIclickRadioXOnTheAreYouSureYouWantToRemoveBorderMeansOfTransportXPage(
-    answer: String,
-    borderMeansOfTransportNumber: String
+      answer: String,
+      borderMeansOfTransportNumber: String
   ): Unit =
     PresentationNotificationActiveMeansOfBorderRemoveBorderMeansOfTransportPage
       .loadPage(borderMeansOfTransportNumber)
@@ -246,8 +246,8 @@ object PresentationNotificationStepDefSteps {
 
   // ^(?:I )?click the (.*) link  on the 'You have added (.*) border means of transport' page$
   def andIclickTheXLinkOnTheYouHaveAddedXBorderMeansOfTransportPage(
-    sectionLink: String,
-    numberOfContainers: String
+      sectionLink: String,
+      numberOfContainers: String
   ): Unit =
     PresentationNotificationActiveMeansOfBorderAddAnotherBorderMeansOfTransportPage
       .loadPage(numberOfContainers)
@@ -283,8 +283,8 @@ object PresentationNotificationStepDefSteps {
 
   // ^(?:I )?choose radio (.*) on the presentation 'You have added (.*) seal' page$
   def whenIchooseRadioXOnThePresentationYouHaveAddedXSealPage(
-    answer: String,
-    numberOfBorderMeansInTitle: String
+      answer: String,
+      numberOfBorderMeansInTitle: String
   ): Unit =
     PresentationNotificationAddAnotherSealPage
       .loadPage(numberOfBorderMeansInTitle)
@@ -313,9 +313,9 @@ object PresentationNotificationStepDefSteps {
 
   // ^(?:I )?choose radio (.*) on the presentation 'You have applied (.*) items? to transport equipment (.*)' page$
   def andIchooseRadioXOnThePresentationYouHaveAppliedXItemsToTransportEquipmentXPage(
-    answer: String,
-    numberOfTransportEquipmentItemsInTitle: String,
-    numberOfTransportEquipmentIncrementsInTitle: String
+      answer: String,
+      numberOfTransportEquipmentItemsInTitle: String,
+      numberOfTransportEquipmentIncrementsInTitle: String
   ): Unit =
     PresentationNotificationTransportEquipmentIncrementPage
       .loadPage(numberOfTransportEquipmentItemsInTitle, numberOfTransportEquipmentIncrementsInTitle)
@@ -324,9 +324,9 @@ object PresentationNotificationStepDefSteps {
 
   // ^(?:I )?click the (.*) link on the 'You have applied (.*) item to transport equipment (.*)' page$
   def andIclickTheXLinkOnTheYouHaveAppliedXItemToTransportEquipmentXPage(
-    answer: String,
-    numberOfTransportEquipmentItemsInTitle: String,
-    numberOfTransportEquipmentIncrementsInTitle: String
+      answer: String,
+      numberOfTransportEquipmentItemsInTitle: String,
+      numberOfTransportEquipmentIncrementsInTitle: String
   ): Unit =
     PresentationNotificationTransportEquipmentIncrementPage
       .loadPage(numberOfTransportEquipmentItemsInTitle, numberOfTransportEquipmentIncrementsInTitle)
@@ -334,8 +334,8 @@ object PresentationNotificationStepDefSteps {
 
   // ^(?:I )?click the (.*) link  on the presentation 'You have added (.*) transport equipment' page$
   def andIclickTheXLinkOnThePresentationYouHaveAddedXTransportEquipmentPage(
-    sectionLink: String,
-    numberOfTransportEquipment: String
+      sectionLink: String,
+      numberOfTransportEquipment: String
   ): Unit =
     PresentationNotificationAddAnotherTransportEquipmentPage
       .loadPage(numberOfTransportEquipment)
@@ -343,8 +343,8 @@ object PresentationNotificationStepDefSteps {
 
   // ^(?:I )?choose radio option (.*) for the 'Are you sure you want to remove this item from transport equipment (.+)\?' page$
   def andIchooseRadioOptionXForTheAreYouSureYouWantToRemoveThisItemFromTransportEquipmentPage(
-    answer: String,
-    numberOfTransportEquipmentIncrementsInTitle: String
+      answer: String,
+      numberOfTransportEquipmentIncrementsInTitle: String
   ): Unit =
     PresentationNotificationRemoveTransportEquipmentItemPage
       .loadPage(numberOfTransportEquipmentIncrementsInTitle)
@@ -353,8 +353,8 @@ object PresentationNotificationStepDefSteps {
 
   // ^(?:I )?choose radio option (.*) on the presentation 'You have added (.*) transport equipment' page$
   def andIchooseRadioOptionXOnThePresentationYouHaveAddedXTransportEquipmentPage(
-    answer: String,
-    numberOfTransportEquipmentIncrementsInTitle: String
+      answer: String,
+      numberOfTransportEquipmentIncrementsInTitle: String
   ): Unit =
     PresentationNotificationAddAnotherTransportEquipmentPage
       .loadPage(numberOfTransportEquipmentIncrementsInTitle)
@@ -370,8 +370,8 @@ object PresentationNotificationStepDefSteps {
 
   // ^(?:I )?click the (.*) link on the presentation 'You have added (.*) transport equipment' page$
   def andIclickTheXLinkOnTheAddPresentationYouHaveAddedXTransportEquipmentPage(
-    answer: String,
-    numberOfTransportEquipment: String
+      answer: String,
+      numberOfTransportEquipment: String
   ): Unit =
     PresentationNotificationAddAnotherTransportEquipmentPage
       .loadPage(numberOfTransportEquipment)
@@ -379,8 +379,8 @@ object PresentationNotificationStepDefSteps {
 
   // ^(?:I )?click radio option (.*) on the presentation 'Are you sure you want to remove transport equipment (.*)\?' page$
   def andIclickRadioOptionXOnThePresentationAreYouSureYouWantToRemoveTransportEquipmentXPage(
-    answer: String,
-    sealIdNumber: String
+      answer: String,
+      sealIdNumber: String
   ): Unit =
     PresentationNotificationRemoveTransportEquipmentPage
       .loadPage(sealIdNumber)
@@ -424,8 +424,8 @@ object PresentationNotificationStepDefSteps {
 
   // ^(?:I )?click the (.*) link on the presentation 'You have added (.*) departure means of transport' page$
   def andIclickTheXLinkOnThePresentationYouHaveAddedXDepartureMeansOfTransportPage(
-    answer: String,
-    numberOfDepartureMeans: String
+      answer: String,
+      numberOfDepartureMeans: String
   ): Unit =
     PresentationNotificationAddAnotherDepartureMeansPage
       .loadPage(numberOfDepartureMeans)
@@ -433,8 +433,8 @@ object PresentationNotificationStepDefSteps {
 
   // ^(?:I )?choose radio option (.*) on the presentation 'You have added (.*) departure means of transport' page$
   def andIchooseRadioOptionXOnThePresentationYouHaveAddedXDepartureMeansOfTransportPage(
-    answer: String,
-    numberOfDepartureMeans: String
+      answer: String,
+      numberOfDepartureMeans: String
   ): Unit =
     PresentationNotificationAddAnotherDepartureMeansPage
       .loadPage(numberOfDepartureMeans)
@@ -443,7 +443,7 @@ object PresentationNotificationStepDefSteps {
 
   // ^(?:I )?choose radio option (.*) on the presentation departure means of transport 'Which identification do you want to use for the departure means of transport\?' page$
   def andIchooseRadioOptionXOnThePresentationDepartureMeansOfTransportWhichIdentificationDoYouWantToUseForTheDepartureMeansOfTransportPage(
-    answer: String
+      answer: String
   ): Unit =
     PresentationNotificationDepartureMeansOfTransportWhichIdentificationPage
       .loadPage()
@@ -452,7 +452,7 @@ object PresentationNotificationStepDefSteps {
 
   // ^(?:I )?enter registration number (.+) on the presentation 'What is the identification number for the departure means of transport\?' page$
   def andIenterRegistrationNumberOnThePresentationWhatIsTheIdentificationNumberForTheDepartureMeansOfTransportPage(
-    answer: String
+      answer: String
   ): Unit =
     PresentationNotificationDepartureMeansOfTransportIdentificationNumberPage
       .loadPage()
@@ -468,8 +468,8 @@ object PresentationNotificationStepDefSteps {
 
   // ^(?:I )?choose radio option (.*) on the 'Are you sure you want to remove departure means of transport (.*)\?' page$
   def andIchooseRadioOptionXOnTheAreYouSureYouWantToRemoveDepartureMeansOfTransportXPage(
-    answer: String,
-    numberOfDepartureMeans: String
+      answer: String,
+      numberOfDepartureMeans: String
   ): Unit =
     PresentationNotificationRemoveDepartureMeansPage
       .loadPage(numberOfDepartureMeans)

@@ -28,4 +28,5 @@ trait AddressCountryPage extends SelectPage {
     fillInputById("postalCode", postalCode)
     this
   }
+
 }

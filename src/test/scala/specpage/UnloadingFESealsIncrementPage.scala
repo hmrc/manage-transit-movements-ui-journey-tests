@@ -15,16 +15,18 @@
  */
 
 package specpage
+
 import specpage.CommonPages.*
 
 object UnloadingFESealsIncrementPage extends YesNoPage {
 
   override def title(args: String*): String = args match {
-    case Seq("1", transportEquipmentNumber)           =>
+    case Seq("1", transportEquipmentNumber) =>
       String.format("You have added 1 seal to transport equipment %s", transportEquipmentNumber)
     case Seq(numberOfItems, transportEquipmentNumber) =>
       String.format("You have added %s seals to transport equipment %s", numberOfItems, transportEquipmentNumber)
-    case _                                            =>
+    case _ =>
       throw InvalidTitleArgsException("Unexpected Shape")
   }
+
 }

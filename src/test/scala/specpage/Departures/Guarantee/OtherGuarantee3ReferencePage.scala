@@ -15,6 +15,7 @@
  */
 
 package specpage.Departures.Guarantee
+
 import specpage.CommonPages.*
 
 object OtherGuarantee3ReferencePage extends StringPage {

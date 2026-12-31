@@ -88,7 +88,7 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?click the 'More details' link for house consignment (.+) on the 'Enter the discrepancies between the transit movement and unloading permission' page$
   def givenIclickTheMoreDetailsLinkForHouseConsignmentOnTheEnterTheDiscrepanciesBetweenTheTransitMovementAndUnloadingPermissionPage(
-    index: String
+      index: String
   ): Unit =
     UnloadingFEConsignmentCrossCheckPage
       .loadPage()
@@ -102,7 +102,7 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?choose radio option (.*) on the 'Were there any discrepancies between the transit movement and unloading permission\?' page$
   def andIchooseRadioOptionXOnTheWereThereAnyDiscrepanciesBetweenTheTransitMovementAndUnloadingPermissionPage(
-    answer: String
+      answer: String
   ): Unit =
     UnloadingFEDifferencesPage
       .loadPage()
@@ -179,7 +179,7 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?click the 'Documents' link for Documents (.+) on the 'Cross-check the transit with this declaration summary' page$
   def givenIclickTheDocumentsLinkForDocumentsOnTheCrosscheckTheTransitWithThisDeclarationSummaryPage(
-    index: String
+      index: String
   ): Unit =
     UnloadingFEConsignmentCrossCheckPage
       .loadPage()
@@ -220,10 +220,10 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?click the Change (.+) link for sub-section (.+) of section (.+) (.+)$
   def andIclickTheChangeLinkForSubsectionOfSection(
-    changeLinkText: String,
-    subSection: String,
-    section: String,
-    index: String
+      changeLinkText: String,
+      subSection: String,
+      section: String,
+      index: String
   ): Unit =
     UnloadingFEConsignmentCrossCheckPage
       .loadPage()
@@ -234,10 +234,10 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?click the (.+) link in House consignment (.+) sub-section (.+) of section (.+)$
   def andIclickTheLinkInHouseConsignmentSubsectionOfSection(
-    changeLinkText: String,
-    index: String,
-    subSection: String,
-    section: String
+      changeLinkText: String,
+      index: String,
+      subSection: String,
+      section: String
   ): Unit =
     UnloadingFEHouseConsignmentPage
       .loadPage(index)
@@ -270,7 +270,7 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?enter additional reference (.+) on the 'What is the new additional reference number for item 1 in house consignment 1\?' page$
   def andIenterAdditionalReferenceOnTheWhatIsTheNewAdditionalReferenceNumberForItem1InHouseConsignment1Page(
-    answer: String
+      answer: String
   ): Unit =
     UnloadingFENewItemLevelAdditionalReferenceNumberPage
       .loadPage()
@@ -314,7 +314,7 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?choose radio option (.*) on the 'Which identification do you want to use for the new departure means of transport\?' page$
   def andIchooseRadioOptionXOnTheWhichIdentificationDoYouWantToUseForTheNewDepartureMeansOfTransportPage(
-    answer: String
+      answer: String
   ): Unit =
     UnloadingFEIdentificationForNewDepartureMeansOfTransportPage
       .loadPage()
@@ -323,7 +323,7 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?enter identification number (.+) on the 'What is the identification number for the new departure means of transport\?' page$
   def andIenterIdentificationNumberOnTheWhatIsTheIdentificationNumberForTheNewDepartureMeansOfTransportPage(
-    answer: String
+      answer: String
   ): Unit =
     UnloadingFEIdentificationNumberForNewDepartureMeansOfTransportPage
       .loadPage()
@@ -353,8 +353,8 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?Add (.+) on the 'What type of document do you want to add for item (.*) in house consignment 1\?' page$
   def andIAddOnTheWhatTypeOfDocumentDoYouWantToAddForItemXInHouseConsignment1Page(
-    answer: String,
-    itemIndex: String
+      answer: String,
+      itemIndex: String
   ): Unit =
     UnloadingFEHouseConsignmentItemAddDocumentTypePage
       .loadPage(itemIndex)
@@ -363,8 +363,8 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?select (.+) on the 'What type of document do you want to add for house consignment (.*)\?' page$
   def andIselectOnTheWhatTypeOfDocumentDoYouWantToAddForHouseConsignmentXPage(
-    answer: String,
-    houseConsignmentIndex: String
+      answer: String,
+      houseConsignmentIndex: String
   ): Unit =
     UnloadingFEAddDocumentTypeForHouseConsignmentPage
       .loadPage(houseConsignmentIndex)
@@ -373,8 +373,8 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?enter reference number (.+) on 'What is the document’s reference number for item (.*) in house consignment 1\?' page$
   def andIenterReferenceNumberOnWhatIsTheDocumentsReferenceNumberForItemXInHouseConsignment1Page(
-    answer: String,
-    itemIndex: String
+      answer: String,
+      itemIndex: String
   ): Unit =
     UnloadingFEHouseConsignmentItemDocsReferenceNumberPage
       .loadPage(itemIndex)
@@ -390,7 +390,7 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?choose radio option (.*) on the documents 'Do you want to add any additional information for this document\?' page$
   def andIchooseRadioOptionXOnTheDocumentsDoYouWantToAddAnyAdditionalInformationForThisDocumentPage(
-    answer: String
+      answer: String
   ): Unit =
     UnloadingFEAddAdditionalInformationForDocumentPage
       .loadPage()
@@ -406,8 +406,8 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?enter additional information (.+) on documents 'Enter the additional information for item (.*) in house consignment 1' page$
   def andIenterAdditionalInformationOnDocumentsEnterTheAdditionalInformationForItemXInHouseConsignment1Page(
-    answer: String,
-    itemIndex: String
+      answer: String,
+      itemIndex: String
   ): Unit =
     UnloadingFEHouseConsignmentItemAdditionalInformationPage
       .loadPage(itemIndex)
@@ -416,8 +416,8 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?add additional information (.+) on documents 'Enter the additional information in house consignment (.*)' page$
   def andIaddAdditionalInformationOnDocumentsEnterTheAdditionalInformationInHouseConsignmentXPage(
-    answer: String,
-    houseConsignmentIndex: String
+      answer: String,
+      houseConsignmentIndex: String
   ): Unit =
     UnloadingFEHouseConsignmentAdditionalInformationPage
       .loadPage(houseConsignmentIndex)
@@ -433,8 +433,8 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?choose to click on the (.*) link on the 'You have added (.*) documen(?:t |ts )to all items' page$
   def andIchooseToClickOnTheXLinkOnTheYouHaveAddedXDocumentstoAllItemsPage(
-    sectionLink: String,
-    numberOfDocumentsAdded: String
+      sectionLink: String,
+      numberOfDocumentsAdded: String
   ): Unit =
     UnloadingFEDocumentsAddAnotherDocumentsPage
       .loadPage(numberOfDocumentsAdded)
@@ -449,7 +449,7 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?choose radio option (.*) on the documents 'Do you want to add the type of identification for the departure means of transport\?' page$
   def andIchooseRadioOptionXOnTheDocumentsDoYouWantToAddTheTypeOfIdentificationForTheDepartureMeansOfTransportPage(
-    answer: String
+      answer: String
   ): Unit =
     UnloadingFEDepMeansAddIdentificationTypeForDepartureMeansOfTransportPage
       .loadPage()
@@ -458,7 +458,7 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?choose radio option (.*) on the 'Which identification do you want to use for the departure means of transport\?' page$
   def andIchooseRadioOptionXOnTheWhichIdentificationDoYouWantToUseForTheDepartureMeansOfTransportPage(
-    answer: String
+      answer: String
   ): Unit =
     UnloadingFEDepMeansIdentificationForDepartureMeansOfTransportPage
       .loadPage()
@@ -467,8 +467,8 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?choose radio option (.*) on the 'Which identification do you want to use for the departure means of transport in house consignment (.*)\?' page$
   def andIchooseRadioOptionXOnTheWhichIdentificationDoYouWantToUseForTheDepartureMeansOfTransportInHouseConsignmentXPage(
-    answer: String,
-    houseConsignmentIndex: String
+      answer: String,
+      houseConsignmentIndex: String
   ): Unit =
     UnloadingFEDepMeansHouseConsignmentIdentificationForDepartureMeansOfTransportPage
       .loadPage(houseConsignmentIndex)
@@ -477,8 +477,8 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?select (.+) on the 'What type of additional reference do you want to add for item (.*) in house consignment 1\?' page$
   def andIselectOnTheWhatTypeOfAdditionalReferenceDoYouWantToAddForItemXInHouseConsignment1Page(
-    answer: String,
-    itemIndex: String
+      answer: String,
+      itemIndex: String
   ): Unit =
     UnloadingFEAdditionalReferenceHouseConsignmentItemTypePage
       .loadPage(itemIndex)
@@ -487,8 +487,8 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?choose (.+) on the 'What type of additional reference do you want to add for house consignment (.*)\?' page$
   def andIchooseOnTheWhatTypeOfAdditionalReferenceDoYouWantToAddForHouseConsignmentXPage(
-    answer: String,
-    itemIndex: String
+      answer: String,
+      itemIndex: String
   ): Unit =
     UnloadingFEAdditionalReferenceHouseConsignmentTypePage
       .loadPage(itemIndex)
@@ -497,8 +497,8 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?enter additional reference (.*) on the 'What is the additional reference number for item (.*) in house consignment 1\?' page$
   def andIenterAdditionalReferenceXOnTheWhatIsTheAdditionalReferenceNumberForItemXInHouseConsignment1Page(
-    answer: String,
-    itemIndex: String
+      answer: String,
+      itemIndex: String
   ): Unit =
     UnloadingFEHouseConsignmentItemAddAdditionalReferenceNumberPage
       .loadPage(itemIndex)
@@ -507,8 +507,8 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?select (.+) on the 'What type of package are you using for item (.*) in house consignment 1\?' page$
   def andIselectOnTheWhatTypeOfPackageAreYouUsingForItemXInHouseConsignment1Page(
-    answer: String,
-    itemIndex: String
+      answer: String,
+      itemIndex: String
   ): Unit =
     UnloadingFEHouseConsignmentItemPackageTypePage
       .loadPage(itemIndex)
@@ -552,8 +552,8 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?choose to click on the (.*) link on the 'You have added (.*) departure means of transport' page$
   def andIchooseToClickOnTheXLinkOnTheYouHaveAddedXDepartureMeansOfTransportPage(
-    sectionLink: String,
-    numberOfDeparturesAdded: String
+      sectionLink: String,
+      numberOfDeparturesAdded: String
   ): Unit =
     UnloadingFEDepMeansAddAnotherDepartureMeansOfTransportPage
       .loadPage(numberOfDeparturesAdded)
@@ -561,8 +561,8 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?choose radio option (.*) on the documents 'Are you sure you want to remove departure means of transport (.+)\?' page$
   def andIchooseRadioOptionXOnTheDocumentsAreYouSureYouWantToRemoveDepartureMeansOfTransportPage(
-    answer: String,
-    removeCount: String
+      answer: String,
+      removeCount: String
   ): Unit =
     UnloadingFEDepMeansRemoveDepartureMeansOfTransportPage
       .loadPage(removeCount)
@@ -571,8 +571,8 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?choose radio option (.*) on the 'You have added (.*) departure means of transport' page$
   def andIchooseRadioOptionXOnTheYouHaveAddedXDepartureMeansOfTransportPage(
-    answer: String,
-    numberOfDocuments: String
+      answer: String,
+      numberOfDocuments: String
   ): Unit =
     UnloadingFEDepMeansAddAnotherDepartureMeansOfTransportPage
       .loadPage(numberOfDocuments)
@@ -602,8 +602,8 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?click continue 'You have applied (.*) item to transport equipment (.*)' page$
   def andIclickContinueYouHaveAppliedXItemToTransportEquipmentXPage(
-    numberOfTransportEquipmentItemsInTitle: String,
-    numberOfTransportEquipmentIncrementsInTitle: String
+      numberOfTransportEquipmentItemsInTitle: String,
+      numberOfTransportEquipmentIncrementsInTitle: String
   ): Unit =
     PresentationNotificationTransportEquipmentIncrementPage
       .loadPage(numberOfTransportEquipmentItemsInTitle, numberOfTransportEquipmentIncrementsInTitle)
@@ -611,8 +611,8 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?choose radio option (.*) on the cross check 'You have added (.*) transport equipment' page$
   def andIchooseRadioOptionXOnTheCrossCheckYouHaveAddedXTransportEquipmentPage(
-    answer: String,
-    numberOfTransportEquipment: String
+      answer: String,
+      numberOfTransportEquipment: String
   ): Unit =
     UnloadingFEAddAnotherForTransportEquipmentPage
       .loadPage(numberOfTransportEquipment)
@@ -621,7 +621,7 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?choose radio option (.*) on the cross check 'Do you want to add a container identification number for the transport equipment\?' page$
   def andIchooseRadioOptionXOnTheCrossCheckDoYouWantToAddAContainerIdentificationNumberForTheTransportEquipmentPage(
-    answer: String
+      answer: String
   ): Unit =
     UnloadingFEOptionToAddContainerIdentificationNumberPage
       .loadPage()
@@ -651,9 +651,9 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?click (.*) on 'You have added (.*) sea(?: l|ls )to transport equipment (.*)' page$
   def andIclickXOnYouHaveAddedXSealstoTransportEquipmentXPage(
-    answer: String,
-    numberOfTransportEquipmentSealInTitle: String,
-    numberOfTransportEquipmentIncrementsInTitle: String
+      answer: String,
+      numberOfTransportEquipmentSealInTitle: String,
+      numberOfTransportEquipmentIncrementsInTitle: String
   ): Unit =
     UnloadingFESealsIncrementPage
       .loadPage(numberOfTransportEquipmentSealInTitle, numberOfTransportEquipmentIncrementsInTitle)
@@ -661,8 +661,8 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?choose radio option (.*) on 'Are you sure you want to remove this seal from transport equipment (.*)\?' page$
   def andIchooseRadioOptionXOnAreYouSureYouWantToRemoveThisSealFromTransportEquipmentXPage(
-    answer: String,
-    numberOfTransportEquipmentIncrementsInTitle: String
+      answer: String,
+      numberOfTransportEquipmentIncrementsInTitle: String
   ): Unit =
     UnloadingFERemoveSealFromTransportEquipmentPage
       .loadPage(numberOfTransportEquipmentIncrementsInTitle)
@@ -671,9 +671,9 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?click radio option (.*) on the 'You have added (.*) sea(?: l|ls )to transport equipment (.*)' page$
   def andIclickRadioOptionXOnTheYouHaveAddedXSealstoTransportEquipmentXPage(
-    answer: String,
-    numberOfTransportEquipmentSealInTitle: String,
-    numberOfTransportEquipmentIncrementsInTitle: String
+      answer: String,
+      numberOfTransportEquipmentSealInTitle: String,
+      numberOfTransportEquipmentIncrementsInTitle: String
   ): Unit =
     UnloadingFESealsIncrementPage
       .loadPage(numberOfTransportEquipmentSealInTitle, numberOfTransportEquipmentIncrementsInTitle)
@@ -689,9 +689,9 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?click (.*) on 'You have applied (.*) item to transport equipment (.*)' page$
   def andIclickXOnYouHaveAppliedXItemToTransportEquipmentXPage(
-    answer: String,
-    numberOfTransportEquipmentSealInTitle: String,
-    numberOfTransportEquipmentIncrementsInTitle: String
+      answer: String,
+      numberOfTransportEquipmentSealInTitle: String,
+      numberOfTransportEquipmentIncrementsInTitle: String
   ): Unit =
     PresentationNotificationTransportEquipmentIncrementPage
       .loadPage(numberOfTransportEquipmentSealInTitle, numberOfTransportEquipmentIncrementsInTitle)
@@ -699,8 +699,8 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?choose radio option (.*) on the 'Are you sure you want to remove this item from transport equipment (.+)\?' page$
   def andIchooseRadioOptionXOnTheAreYouSureYouWantToRemoveThisItemFromTransportEquipmentPage(
-    answer: String,
-    removeCount: String
+      answer: String,
+      removeCount: String
   ): Unit =
     UnloadingFERemoveItemFromTransportEquipmentPage
       .loadPage(removeCount)
@@ -709,8 +709,8 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?choose to click on the (.*) link on the 'You have added (.*) transport equipment' page$
   def andIchooseToClickOnTheXLinkOnTheYouHaveAddedXTransportEquipmentPage(
-    sectionLink: String,
-    numberOfTransportEquipAdded: String
+      sectionLink: String,
+      numberOfTransportEquipAdded: String
   ): Unit =
     UnloadingFEAddAnotherForTransportEquipmentPage
       .loadPage(numberOfTransportEquipAdded)
@@ -718,8 +718,8 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?choose radio option (.*) on the documents 'Are you sure you want to remove transport equipment (.+)\?' page$
   def andIchooseRadioOptionXOnTheDocumentsAreYouSureYouWantToRemoveTransportEquipmentPage(
-    answer: String,
-    removeCount: String
+      answer: String,
+      removeCount: String
   ): Unit =
     UnloadingFERemoveTransportEquipmentFromCorssCheckPage
       .loadPage(removeCount)
@@ -728,9 +728,9 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?click radio option (.*) on the 'You have applied (.*) ite(?: m|ms )to transport equipment (.*)' page$
   def andIclickRadioOptionXOnTheYouHaveAppliedXItemstoTransportEquipmentXPage(
-    answer: String,
-    numberOfTransportEquipmentItemInTitle: String,
-    numberOfTransportEquipmentIncrementsInTitle: String
+      answer: String,
+      numberOfTransportEquipmentItemInTitle: String,
+      numberOfTransportEquipmentIncrementsInTitle: String
   ): Unit =
     PresentationNotificationTransportEquipmentIncrementPage
       .loadPage(numberOfTransportEquipmentItemInTitle, numberOfTransportEquipmentIncrementsInTitle)
@@ -753,7 +753,7 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?choose radio option (.*) on the 'Are you sure you want to remove the gross weight from item 1 in house consignment 1\?' page$
   def andIchooseRadioOptionXOnTheAreYouSureYouWantToRemoveTheGrossWeightFromItem1InHouseConsignment1Page(
-    answer: String
+      answer: String
   ): Unit =
     UnloadingFERemoveGrossWeightsPage
       .loadPage()
@@ -776,7 +776,7 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?choose radio option (.*) on the 'Are you sure you want to remove the net weight from item 1 in house consignment 1\?' page$
   def andIchooseRadioOptionXOnTheAreYouSureYouWantToRemoveTheNetWeightFromItem1InHouseConsignment1Page(
-    answer: String
+      answer: String
   ): Unit =
     UnloadingFERemoveNetWeightsPage
       .loadPage()
@@ -785,8 +785,8 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?enter number (.+) on 'What is the new Customs Union and Statistics CUS code for item (.+) in house consignment 1\?' page$
   def andIenterNumberOnWhatIsTheNewCustomsUnionAndStatisticsCUSCodeForItemInHouseConsignment1Page(
-    answer: String,
-    index: String
+      answer: String,
+      index: String
   ): Unit =
     UnloadingFEChangeCUSCodePage
       .loadPage(index)
@@ -795,9 +795,9 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?enter number (.+) on 'What is the Customs Union and Statistics code for item (.+) in house consignment (.+)\?' page$
   def andIenterNumberOnWhatIsTheCustomsUnionAndStatisticsCodeForItemInHouseConsignmentPage(
-    answer: String,
-    itemIndex: String,
-    hcIndex: String
+      answer: String,
+      itemIndex: String,
+      hcIndex: String
   ): Unit =
     UnloadingFEEnterCUSCodePage
       .loadPage(itemIndex, hcIndex)
@@ -820,7 +820,7 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?choose radio option (.*) on the 'Are you sure you want to remove the commodity code from item 1 in house consignment 1\?' page$
   def andIchooseRadioOptionXOnTheAreYouSureYouWantToRemoveTheCommodityCodeFromItem1InHouseConsignment1Page(
-    answer: String
+      answer: String
   ): Unit =
     UnloadingFERemoveCommodityCodePage
       .loadPage()
@@ -829,8 +829,8 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?enter number (.+) on 'What is the new combined nomenclature code for item (.+) in house consignment 1\?' page$
   def andIenterNumberOnWhatIsTheNewCombinedNomenclatureCodeForItemInHouseConsignment1Page(
-    answer: String,
-    index: String
+      answer: String,
+      index: String
   ): Unit =
     UnloadingFEChangeNomenclatureCodePage
       .loadPage(index)
@@ -839,8 +839,8 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?enter number (.+) on 'What is the combined nomenclature code for item (.+) in house consignment 1\?' page$
   def andIenterNumberOnWhatIsTheCombinedNomenclatureCodeForItemInHouseConsignment1Page(
-    answer: String,
-    index: String
+      answer: String,
+      index: String
   ): Unit =
     UnloadingFEEnterNomenclatureCodePage
       .loadPage(index)
@@ -849,7 +849,7 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?choose radio option (.*) on the 'Are you sure you want to remove the combined nomenclature code from item 1 in house consignment 1\?' page$
   def andIchooseRadioOptionXOnTheAreYouSureYouWantToRemoveTheCombinedNomenclatureCodeFromItem1InHouseConsignment1Page(
-    answer: String
+      answer: String
   ): Unit =
     UnloadingFERemoveNomenclatureCodePage
       .loadPage()
@@ -865,9 +865,9 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?click radio option (.*) on the 'You have added (.*) ite(?:m |ms )for house consignment (.*)' page$
   def andIclickRadioOptionXOnTheYouHaveAddedXItemsforHouseConsignmentXPage(
-    answer: String,
-    numberOfItemInTitle: String,
-    numberOfHouseConsignmentsInTitle: String
+      answer: String,
+      numberOfItemInTitle: String,
+      numberOfHouseConsignmentsInTitle: String
   ): Unit =
     UnloadingFEHouseConsignmentIncrementPage
       .loadPage(numberOfItemInTitle, numberOfHouseConsignmentsInTitle)
@@ -876,9 +876,9 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?enter (.*) on the 'Enter the description of ite(?:m |ms )(.+) in house consignment (.*)' page$
   def andIenterXOnTheEnterTheDescriptionOfItemsInHouseConsignmentXPage(
-    answer: String,
-    numberOfItemInTitle: String,
-    numberOfHouseConsignmentsInTitle: String
+      answer: String,
+      numberOfItemInTitle: String,
+      numberOfHouseConsignmentsInTitle: String
   ): Unit =
     UnloadingFEEnterItemDescriptionPage
       .loadPage(numberOfItemInTitle, numberOfHouseConsignmentsInTitle)
@@ -936,9 +936,9 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?click (.*) on 'You have added (.*) documen(?: t|ts )to item (.+) in house consignment 1' page$
   def andIclickXOnYouHaveAddedXDocumentstoItemInHouseConsignment1Page(
-    answer: String,
-    numberOfDocumentsTitle: String,
-    numberOfItemsInTitle: String
+      answer: String,
+      numberOfDocumentsTitle: String,
+      numberOfItemsInTitle: String
   ): Unit =
     UnloadingFEHouseConsignmentDocumentIncrementPage
       .loadPage(numberOfDocumentsTitle, numberOfItemsInTitle)
@@ -946,8 +946,8 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?click radio option (.*) on the 'Are you sure you want to remove this document from item (.+) in house consignment 1\?' page$
   def andIclickRadioOptionXOnTheAreYouSureYouWantToRemoveThisDocumentFromItemInHouseConsignment1Page(
-    answer: String,
-    numberOfItems: String
+      answer: String,
+      numberOfItems: String
   ): Unit =
     UnloadingFEHouseConsignmentDocumentRemoveIncrementPage
       .loadPage(numberOfItems)
@@ -956,9 +956,9 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?click (.*) on house consignment document 'You have added (.*) documen(?:t |ts )to item (.+) in house consignment 1' page$
   def andIclickXOnHouseConsignmentDocumentYouHaveAddedXDocumentstoItemInHouseConsignment1Page(
-    answer: String,
-    numberOfDocumentsTitle: String,
-    numberOfItemsInTitle: String
+      answer: String,
+      numberOfDocumentsTitle: String,
+      numberOfItemsInTitle: String
   ): Unit =
     UnloadingFEHouseConsignmentDocumentIncrementPage
       .loadPage(numberOfDocumentsTitle, numberOfItemsInTitle)
@@ -967,9 +967,9 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?click (.*) on additional reference 'You have added (.+) additional referenc(?:e |es)for item (.+) in house consignment 1' page$
   def andIclickXOnAdditionalReferenceYouHaveAddedAdditionalReferencesforItemInHouseConsignment1Page(
-    answer: String,
-    numberOfAdditionalRefTitle: String,
-    numberOfItemsInTitle: String
+      answer: String,
+      numberOfAdditionalRefTitle: String,
+      numberOfItemsInTitle: String
   ): Unit =
     UnloadingFEHouseConsignmentAdditionalRefIncrementPage
       .loadPage(numberOfAdditionalRefTitle, numberOfItemsInTitle)
@@ -978,9 +978,9 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?click (.*) on the 'You have added (.+) additional referenc(?:e |es )for item (.+) in house consignment 1' page$
   def andIclickXOnTheYouHaveAddedAdditionalReferencesforItemInHouseConsignment1Page(
-    answer: String,
-    numberOfAdditionalRefTitle: String,
-    numberOfItemsInTitle: String
+      answer: String,
+      numberOfAdditionalRefTitle: String,
+      numberOfItemsInTitle: String
   ): Unit =
     UnloadingFEHouseConsignmentAdditionalRefIncrementPage
       .loadPage(numberOfAdditionalRefTitle, numberOfItemsInTitle)
@@ -1009,8 +1009,8 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?enter (.*) on the 'How many of this package are you using for item (.*) in house consignment 1\?' page$
   def andIenterXOnTheHowManyOfThisPackageAreYouUsingForItemXInHouseConsignment1Page(
-    answer: String,
-    itemIndex: String
+      answer: String,
+      itemIndex: String
   ): Unit =
     UnloadingFEHouseConsignmentItemPackagesTypeQuantityPage
       .loadPage(itemIndex)
@@ -1019,9 +1019,9 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?click (.*) on house consignment package 'You have added (.*) typ(?:e |es )of packag(?:e |es )for item (.+) in house consignment 1' page$
   def andIclickXOnHouseConsignmentPackageYouHaveAddedXTypesofPackagesforItemInHouseConsignment1Page(
-    answer: String,
-    numberOfTypesInTitle: String,
-    numberOfPackagesInTitle: String
+      answer: String,
+      numberOfTypesInTitle: String,
+      numberOfPackagesInTitle: String
   ): Unit =
     UnloadingFEHouseConsignmentPackageIncrementPage
       .loadPage(numberOfTypesInTitle, numberOfPackagesInTitle)
@@ -1030,9 +1030,9 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?click (.*) on the house consignment package 'You have added (.*) typ(?:e |es )of packag(?:e |es )for item (.+) in house consignment 1' page$
   def andIclickXOnTheHouseConsignmentPackageYouHaveAddedXTypesofPackagesforItemInHouseConsignment1Page(
-    answer: String,
-    numberOfTypesInTitle: String,
-    numberOfPackagesInTitle: String
+      answer: String,
+      numberOfTypesInTitle: String,
+      numberOfPackagesInTitle: String
   ): Unit =
     UnloadingFEHouseConsignmentPackageIncrementPage
       .loadPage(numberOfTypesInTitle, numberOfPackagesInTitle)
@@ -1040,8 +1040,8 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?click radio option (.*) on the 'Are you sure you want to remove this package from item (.+) in house consignment 1\?' page$
   def andIclickRadioOptionXOnTheAreYouSureYouWantToRemoveThisPackageFromItemInHouseConsignment1Page(
-    answer: String,
-    numberOfItems: String
+      answer: String,
+      numberOfItems: String
   ): Unit =
     UnloadingFEHouseConsignmentPackageRemoveIncrementPage
       .loadPage(numberOfItems)
@@ -1050,9 +1050,9 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?click option (.*) on the 'You have added (.*) ite(?:m |ms )for house consignment (.*)' page$
   def andIclickOptionXOnTheYouHaveAddedXItemsforHouseConsignmentXPage(
-    answer: String,
-    numberOfItemInTitle: String,
-    numberOfHouseConsignmentsInTitle: String
+      answer: String,
+      numberOfItemInTitle: String,
+      numberOfHouseConsignmentsInTitle: String
   ): Unit =
     UnloadingFEHouseConsignmentIncrementPage
       .loadPage(numberOfItemInTitle, numberOfHouseConsignmentsInTitle)
@@ -1060,8 +1060,8 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?click radio option (.*) on item 'Are you sure you want to remove item (.+) from house consignment 1\?' page$
   def andIclickRadioOptionXOnItemAreYouSureYouWantToRemoveItemFromHouseConsignment1Page(
-    answer: String,
-    numberOfItems: String
+      answer: String,
+      numberOfItems: String
   ): Unit =
     UnloadingFEHouseConsignmentRemoveItemPage
       .loadPage(numberOfItems)
@@ -1119,8 +1119,8 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?choose radio option (.*) on the 'Do you want to add a departure means of transport for house consignment (.*)\?' page$
   def andIchooseRadioOptionXOnTheDoYouWantToAddADepartureMeansOfTransportForHouseConsignmentXPage(
-    answer: String,
-    HCNumber: String
+      answer: String,
+      HCNumber: String
   ): Unit =
     UnloadingFEHouseConsignmentAddDepartureTransportMeansPage
       .loadPage(HCNumber)
@@ -1129,8 +1129,8 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?choose radio option (.*) on the 'You have added (.*) departure means of transport for house consignment 2' page$
   def andIchooseRadioOptionXOnTheYouHaveAddedXDepartureMeansOfTransportForHouseConsignment2Page(
-    answer: String,
-    numberOfDepartureMeans: String
+      answer: String,
+      numberOfDepartureMeans: String
   ): Unit =
     UnloadingFEAddAnotherDepartureMeansOfTransportHCPage
       .loadPage(numberOfDepartureMeans)
@@ -1139,8 +1139,8 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?choose radio option (.*) on the 'Do you want to add any documents for house consignment (.*)\?' page$
   def andIchooseRadioOptionXOnTheDoYouWantToAddAnyDocumentsForHouseConsignmentXPage(
-    answer: String,
-    HCNumber: String
+      answer: String,
+      HCNumber: String
   ): Unit =
     UnloadingFEHouseConsignmentAddDocumentsPage
       .loadPage(HCNumber)
@@ -1149,8 +1149,8 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?choose radio option (.*) on the 'You have added (.*) documen(?:t |ts )to all items in house consignment 2' page$
   def andIchooseRadioOptionXOnTheYouHaveAddedXDocumentstoAllItemsInHouseConsignment2Page(
-    answer: String,
-    numberOfDocuments: String
+      answer: String,
+      numberOfDocuments: String
   ): Unit =
     UnloadingFEDocumentsAddAnotherDocumentsHCPage
       .loadPage(numberOfDocuments)
@@ -1159,8 +1159,8 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?choose radio option (.*) on the 'Do you want to add an additional reference for house consignment (.*)\?' page$
   def andIchooseRadioOptionXOnTheDoYouWantToAddAnAdditionalReferenceForHouseConsignmentXPage(
-    answer: String,
-    HCNumber: String
+      answer: String,
+      HCNumber: String
   ): Unit =
     UnloadingFEHouseConsignmentAddAdditionalReferencePage
       .loadPage(HCNumber)
@@ -1169,8 +1169,8 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?click radio option (.*) on the 'You have added (.*) additional reference for house consignment 2' page$
   def andIclickRadioOptionXOnTheYouHaveAddedXAdditionalReferenceForHouseConsignment2Page(
-    answer: String,
-    numberOfReferences: String
+      answer: String,
+      numberOfReferences: String
   ): Unit =
     UnloadingFEAdditionalReferenceAddAnotherHCPage
       .loadPage(numberOfReferences)
@@ -1199,8 +1199,8 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?select radio option (.*) on the 'You have added (.*) countr(?:y |ies )to the transit route' page$
   def andIselectRadioOptionXOnTheYouHaveAddedXCountriestoTheTransitRoutePage(
-    answer: String,
-    numberOfCountries: String
+      answer: String,
+      numberOfCountries: String
   ): Unit =
     UnloadingFECountryOfRoutingAddAnotherPage
       .loadPage(numberOfCountries)
@@ -1209,8 +1209,8 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?click on the (.*) link on the 'You have added (.*) countr(?:y |ies )to the transit route' page$
   def andIclickOnTheXLinkOnTheYouHaveAddedXCountriestoTheTransitRoutePage(
-    sectionLink: String,
-    numberOfCountries: String
+      sectionLink: String,
+      numberOfCountries: String
   ): Unit =
     UnloadingFECountryOfRoutingAddAnotherPage
       .loadPage(numberOfCountries)
@@ -1232,7 +1232,7 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?choose radio option (.*) on the 'Do you want to add a Unique Consignment Reference for this house consignment\?' page$
   def andIchooseRadioOptionXOnTheDoYouWantToAddAUniqueConsignmentReferenceForThisHouseConsignmentPage(
-    answer: String
+      answer: String
   ): Unit =
     UnloadingFEUCRForNewHouseConsignmentYesNoPage
       .loadPage()
@@ -1241,8 +1241,8 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?enter (.+) on the 'What is the Unique Consignment Reference for house consignment (.+)\?' page$
   def andIenterOnTheWhatIsTheUniqueConsignmentReferenceForHouseConsignmentPage(
-    answer: String,
-    houseConsignmentIndex: String
+      answer: String,
+      houseConsignmentIndex: String
   ): Unit =
     UnloadingFEUCRForNewHouseConsignmentPage
       .loadPage(houseConsignmentIndex)
@@ -1258,8 +1258,8 @@ object UnloadingStepDefSteps {
 
   // ^(?:I )?enter reference (.+) on the 'What is the Unique Consignment Reference for item (.+) in house consignment 1\?' page$
   def andIenterReferenceOnTheWhatIsTheUniqueConsignmentReferenceForItemInHouseConsignment1Page(
-    answer: String,
-    index: String
+      answer: String,
+      index: String
   ): Unit =
     UnloadingFEUCRForNewItemInHouseConsignmentPage
       .loadPage(index)

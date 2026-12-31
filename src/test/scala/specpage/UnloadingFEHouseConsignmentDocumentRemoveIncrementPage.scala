@@ -15,6 +15,7 @@
  */
 
 package specpage
+
 import specpage.CommonPages.*
 
 object UnloadingFEHouseConsignmentDocumentRemoveIncrementPage extends YesNoPage {
@@ -22,7 +23,8 @@ object UnloadingFEHouseConsignmentDocumentRemoveIncrementPage extends YesNoPage 
   override def title(args: String*): String = args match {
     case Seq(numberOfItems) =>
       String.format("Are you sure you want to remove this document from item %s in house consignment 1?", numberOfItems)
-    case _                  =>
+    case _ =>
       throw InvalidTitleArgsException("Unexpected Shape")
   }
+
 }

@@ -15,6 +15,7 @@
  */
 
 package specpage.Departures.Documents.Previous
+
 import specpage.CommonPages.*
 
 object AddGoodsMetricPage extends YesNoPage {

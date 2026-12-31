@@ -15,16 +15,18 @@
  */
 
 package specpage
+
 import specpage.CommonPages.*
 
 object UnloadingFEDocumentsAddAnotherDocumentsHCPage extends YesNoPage {
 
   override def title(args: String*): String = args match {
     case Seq("1") => "You have added 1 document to all items in house consignment 2"
-    case _        =>
+    case _ =>
       String.format(
         "You have added %s documents to all items in house consignment 2",
         args: _*
       )
   }
+
 }

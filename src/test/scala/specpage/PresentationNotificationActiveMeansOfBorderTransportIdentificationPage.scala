@@ -15,6 +15,7 @@
  */
 
 package specpage
+
 import specpage.CommonPages.*
 
 object PresentationNotificationActiveMeansOfBorderTransportIdentificationPage extends RadioPage {
@@ -37,4 +38,5 @@ object PresentationNotificationActiveMeansOfBorderTransportIdentificationPage ex
     clickRadioBtn(vehicleIdentifyCSSValue)
     this
   }
+
 }

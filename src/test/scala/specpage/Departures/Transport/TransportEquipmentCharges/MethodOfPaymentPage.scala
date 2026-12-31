@@ -35,4 +35,5 @@ object MethodOfPaymentPage extends RadioPage {
     clickRadioBtn(methodOfPayment)
     this
   }
+
 }

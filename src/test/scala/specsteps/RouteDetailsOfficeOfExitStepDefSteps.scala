@@ -59,8 +59,8 @@ object RouteDetailsOfficeOfExitStepDefSteps {
 
   // ^(?:I )?choose to click on the (.*) link on the 'You have added (.*) offices? of exit for transit' page$
   def andIchooseToClickOnTheXLinkOnTheYouHaveAddedXOfficesOfExitForTransitPage(
-    sectionLink: String,
-    officesOfExitInTitle: String
+      sectionLink: String,
+      officesOfExitInTitle: String
   ): Unit =
     AddAnotherOfficeOfExitPage
       .loadPage(officesOfExitInTitle)

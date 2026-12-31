@@ -15,6 +15,7 @@
  */
 
 package specpage
+
 import specpage.CommonPages.*
 
 object UnloadingFEDepMeansRemoveDepartureMeansOfTransportPage extends YesNoPage {
@@ -22,7 +23,7 @@ object UnloadingFEDepMeansRemoveDepartureMeansOfTransportPage extends YesNoPage 
   override def title(args: String*): String = args match {
     case Seq(departureMeansNo) =>
       String.format("Are you sure you want to remove departure means of transport %s?", departureMeansNo)
-    case _                     => throw InvalidTitleArgsException(s"Expected a departure means  number but got: $args")
+    case _ => throw InvalidTitleArgsException(s"Expected a departure means  number but got: $args")
   }
 
 }

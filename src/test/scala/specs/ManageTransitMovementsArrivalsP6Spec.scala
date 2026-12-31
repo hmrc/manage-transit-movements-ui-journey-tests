@@ -127,4 +127,5 @@ class ManageTransitMovementsArrivalsP6Spec extends BaseSpec with GivenWhenThen {
 
     }
   }
+
 }

@@ -24,4 +24,5 @@ object AddAnotherDepartureMeansOfTransportPage extends YesNoPage {
     case Seq("1") => "You have added 1 departure means of transport"
     case _        => String.format("You have added %s departure means of transport", args: _*)
   }
+
 }

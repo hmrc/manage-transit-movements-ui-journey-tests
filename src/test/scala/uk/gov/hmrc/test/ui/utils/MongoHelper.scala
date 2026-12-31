@@ -41,4 +41,5 @@ trait MongoHelper extends AsyncHelper {
     dropCollection("auth", "session")
     dropCollection("transit-movements", "movements")
   }
+
 }

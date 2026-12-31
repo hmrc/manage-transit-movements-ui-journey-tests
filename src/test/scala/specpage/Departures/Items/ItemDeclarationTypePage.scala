@@ -26,4 +26,5 @@ object ItemDeclarationTypePage extends RadioPage {
     clickRadioBtn(answer)
     this
   }
+
 }

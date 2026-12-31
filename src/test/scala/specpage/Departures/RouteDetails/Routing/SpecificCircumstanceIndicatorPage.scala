@@ -30,4 +30,5 @@ object SpecificCircumstanceIndicatorPage extends RadioPage {
     clickRadioBtn(value)
     this
   }
+
 }

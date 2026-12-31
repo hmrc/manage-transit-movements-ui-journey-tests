@@ -174,4 +174,5 @@ class ArrivalsEndToEndSpec extends BaseSpec with GivenWhenThen with BeforeAndAft
     }
 
   }
+
 }

@@ -710,4 +710,5 @@ class DepartureAmendDeclarationSpec extends BaseSpec with GivenWhenThen {
 
     }
   }
+
 }

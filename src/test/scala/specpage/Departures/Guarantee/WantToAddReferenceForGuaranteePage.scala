@@ -15,6 +15,7 @@
  */
 
 package specpage.Departures.Guarantee
+
 import specpage.CommonPages.*
 
 object WantToAddReferenceForGuaranteePage extends YesNoPage {

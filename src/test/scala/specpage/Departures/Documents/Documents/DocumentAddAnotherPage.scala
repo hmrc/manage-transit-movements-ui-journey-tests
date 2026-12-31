@@ -15,6 +15,7 @@
  */
 
 package specpage.Departures.Documents.Documents
+
 import specpage.CommonPages.*
 
 object DocumentAddAnotherPage extends YesNoPage {
@@ -23,4 +24,5 @@ object DocumentAddAnotherPage extends YesNoPage {
     case Seq("1") => "You have added 1 document"
     case _        => String.format("You have added %s documents", args: _*)
   }
+
 }

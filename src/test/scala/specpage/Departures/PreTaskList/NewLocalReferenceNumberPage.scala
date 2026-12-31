@@ -15,6 +15,7 @@
  */
 
 package specpage.Departures.PreTaskList
+
 import specpage.CommonPages.*
 
 object NewLocalReferenceNumberPage extends StringPage {
@@ -34,4 +35,5 @@ object NewLocalReferenceNumberPage extends StringPage {
     println("LRN:::::::::::::::::::::::::::::::" + randomLRN)
     this
   }
+
 }

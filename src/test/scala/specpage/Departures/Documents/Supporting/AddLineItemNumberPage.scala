@@ -15,6 +15,7 @@
  */
 
 package specpage.Departures.Documents.Supporting
+
 import specpage.CommonPages.*
 
 object AddLineItemNumberPage extends YesNoPage {

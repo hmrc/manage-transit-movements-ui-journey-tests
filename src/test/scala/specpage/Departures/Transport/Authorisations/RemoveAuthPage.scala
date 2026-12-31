@@ -15,6 +15,7 @@
  */
 
 package specpage.Departures.Transport.Authorisations
+
 import specpage.CommonPages.*
 
 object RemoveAuthPage extends YesNoPage {

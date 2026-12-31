@@ -15,6 +15,7 @@
  */
 
 package specpage.Departures.Transport.BorderMeansOfTransport
+
 import specpage.CommonPages.*
 
 object BorderMeansOftransportIdentificationPage extends RadioPage {
@@ -37,4 +38,5 @@ object BorderMeansOftransportIdentificationPage extends RadioPage {
     clickRadioBtn(vehicleIdentyCSSValue)
     this
   }
+
 }

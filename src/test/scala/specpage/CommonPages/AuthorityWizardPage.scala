@@ -38,4 +38,5 @@ object AuthorityWizardPage extends Page {
     findById("input-0-0-value").sendKeys(eoriNumber)
     this
   }
+
 }

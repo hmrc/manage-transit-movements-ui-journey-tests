@@ -15,6 +15,7 @@
  */
 
 package specpage
+
 import specpage.CommonPages.*
 
 object PresentationNotificationLocationOfGoodsTypePage extends RadioPage {
@@ -30,4 +31,5 @@ object PresentationNotificationLocationOfGoodsTypePage extends RadioPage {
     clickRadioBtn(value)
     this
   }
+
 }

@@ -146,8 +146,8 @@ object ItemDetailsStepDefSteps {
 
   // ^(?:I )?click radio option (.*) on the 'You have added (.*) UN numbe(?:r |rs )for dangerous goods' page$
   def andIclickRadioOptionXOnTheYouHaveAddedXUNNumbesforDangerousGoodsPage(
-    answer: String,
-    numberOfUnNumber: String
+      answer: String,
+      numberOfUnNumber: String
   ): Unit =
     DangerousGoodsUnNumberAddAnotherPage
       .loadPage(numberOfUnNumber)
@@ -156,8 +156,8 @@ object ItemDetailsStepDefSteps {
 
   // ^(?:I )?click the (.*) link on the 'You have added (.*) UN numbe(?:r |rs )for dangerous goods' page$
   def andIclickTheXLinkOnTheYouHaveAddedXUNNumbersforDangerousGoodsPage(
-    sectionLink: String,
-    numberOfUnNumber: String
+      sectionLink: String,
+      numberOfUnNumber: String
   ): Unit =
     DangerousGoodsUnNumberAddAnotherPage
       .loadPage(numberOfUnNumber)
@@ -281,8 +281,8 @@ object ItemDetailsStepDefSteps {
 
   // ^(?:I )?enter (.*) on the 'What is the EORI number or Trader Identification Number TIN for the (.*)\?' item page$
   def andIenterXOnTheWhatIsTheEORINumberOrTraderIdentificationNumberTINForTheXItemPage(
-    answer: String,
-    typeVal: String
+      answer: String,
+      typeVal: String
   ): Unit =
     SupplyChainActorEoriTinItemPage
       .loadPage(typeVal)
@@ -291,8 +291,8 @@ object ItemDetailsStepDefSteps {
 
   // ^(?:I )?click radio option (.*) on the 'You have added (.*) supply chain actors? for this item' item page$
   def andIclickRadioOptionXOnTheYouHaveAddedXSupplyChainActorsForThisItemItemPage(
-    answer: String,
-    numberOfSCAs: String
+      answer: String,
+      numberOfSCAs: String
   ): Unit =
     SupplyChainActorItemAddAnotherPage
       .loadPage(numberOfSCAs)
@@ -301,8 +301,8 @@ object ItemDetailsStepDefSteps {
 
   // ^(?:I )?click the (.*) link on the 'You have added (.*) supply chain actors? for this item' item page$
   def andIclickTheXLinkOnTheYouHaveAddedXSupplyChainActorsForThisItemItemPage(
-    sectionLink: String,
-    numberOfSCAs: String
+      sectionLink: String,
+      numberOfSCAs: String
   ): Unit =
     SupplyChainActorItemAddAnotherPage
       .loadPage(numberOfSCAs)
@@ -331,8 +331,8 @@ object ItemDetailsStepDefSteps {
 
   // ^(?:I )?click radio option (.*) on the 'You have attached (.*) documents? to this item' page$
   def andIclickRadioOptionXOnTheYouHaveAttachedXDocumentsToThisItemPage(
-    answer: String,
-    numberOfDocuments: String
+      answer: String,
+      numberOfDocuments: String
   ): Unit =
     DocumentsAddAnotherPage
       .loadPage(numberOfDocuments)
@@ -341,8 +341,8 @@ object ItemDetailsStepDefSteps {
 
   // ^(?:I )?click the (.*) link on the 'You have attached (.*) documents? to this item' page$
   def andIclickTheXLinkOnTheYouHaveAttachedXDocumentsToThisItemPage(
-    sectionLink: String,
-    numberOfDocuments: String
+      sectionLink: String,
+      numberOfDocuments: String
   ): Unit =
     DocumentsAddAnotherPage
       .loadPage(numberOfDocuments)
@@ -392,8 +392,8 @@ object ItemDetailsStepDefSteps {
 
   // ^(?:I )?click radio option (.*) on the 'You have added (.*) additional references?' page$
   def andIclickRadioOptionXOnTheYouHaveAddedXAdditionalReferencesPage(
-    answer: String,
-    numberOfReferences: String
+      answer: String,
+      numberOfReferences: String
   ): Unit =
     AdditionalReferenceAddAnotherPage
       .loadPage(numberOfReferences)
@@ -402,8 +402,8 @@ object ItemDetailsStepDefSteps {
 
   // ^(?:I )?click the (.*) link on the 'You have added (.*) additional references?' page$
   def andIclickTheXLinkOnTheYouHaveAddedXAdditionalReferencesPage(
-    sectionLink: String,
-    numberOfReferences: String
+      sectionLink: String,
+      numberOfReferences: String
   ): Unit =
     AdditionalReferenceAddAnotherPage
       .loadPage(numberOfReferences)
@@ -446,8 +446,8 @@ object ItemDetailsStepDefSteps {
 
   // ^(?:I )?click the (.*) link on the 'You have added (.*) additional information' page$
   def andIclickTheXLinkOnTheYouHaveAddedXAdditionalInformationPage(
-    sectionLink: String,
-    numberOfDocuments: String
+      sectionLink: String,
+      numberOfDocuments: String
   ): Unit =
     AdditionalInformationAddAnotherPage
       .loadPage(numberOfDocuments)
@@ -524,8 +524,8 @@ object ItemDetailsStepDefSteps {
 
   // ^(?:I )?click radio option (.*) on the 'You have added (.*) additional reference for all items' page$
   def andIclickRadioOptionXOnTheYouHaveAddedXAdditionalReferenceForAllItemsPage(
-    answer: String,
-    numberOfReferences: String
+      answer: String,
+      numberOfReferences: String
   ): Unit =
     AddAnotherPageAdditionalReference
       .loadPage(numberOfReferences)
@@ -555,8 +555,8 @@ object ItemDetailsStepDefSteps {
 
   // ^(?:I )?choose to click on the (.*) link on the 'You have added (.*) additional information for all items' page$
   def andIchooseToClickOnTheXLinkOnTheYouHaveAddedXAdditionalInformationForAllItemsPage(
-    sectionLink: String,
-    numberOfAdditionalInfoInTitle: String
+      sectionLink: String,
+      numberOfAdditionalInfoInTitle: String
   ): Unit =
     AddAnotherPageAdditionalInformation
       .loadPage(numberOfAdditionalInfoInTitle)
@@ -564,8 +564,8 @@ object ItemDetailsStepDefSteps {
 
   // ^(?:I )?click radio option (.*) on the 'You have added (.*) additional information for all items' page$
   def andIclickRadioOptionXOnTheYouHaveAddedXAdditionalInformationForAllItemsPage(
-    answer: String,
-    numberOfReferences: String
+      answer: String,
+      numberOfReferences: String
   ): Unit =
     AddAnotherPageAdditionalInformation
       .loadPage(numberOfReferences)
@@ -574,7 +574,7 @@ object ItemDetailsStepDefSteps {
 
   // ^(?:I )?click radio option (.*) on the 'Are you sure you want to remove this additional information from all items\?' page$
   def andIclickRadioOptionXOnTheAreYouSureYouWantToRemoveThisAdditionalInformationFromAllItemsPage(
-    answer: String
+      answer: String
   ): Unit =
     RemovePageAdditionalInformation
       .loadPage()
@@ -583,8 +583,8 @@ object ItemDetailsStepDefSteps {
 
   // ^(?:I )?choose radio option (.*) on the 'You have added (.*) additional reference for all items' page$
   def andIchooseRadioOptionXOnTheYouHaveAddedXAdditionalReferenceForAllItemsPage(
-    answer: String,
-    numberOfContainers: String
+      answer: String,
+      numberOfContainers: String
   ): Unit =
     AdditionalReferenceAllItemsAddAnotherPage
       .loadPage(numberOfContainers)
@@ -593,8 +593,8 @@ object ItemDetailsStepDefSteps {
 
   // ^(?:I )?click the (.*) link on the 'You have added (.*) additional references for all items\?' page$
   def andIclickTheXLinkOnTheYouHaveAddedXAdditionalReferencesForAllItemsPage(
-    sectionLink: String,
-    numberOfReferences: String
+      sectionLink: String,
+      numberOfReferences: String
   ): Unit =
     AdditionalReferenceAllItemsAddAnotherPage
       .loadPage(numberOfReferences)
@@ -615,7 +615,7 @@ object ItemDetailsStepDefSteps {
 
   // ^(?:I )?click the Go to your Documents section to add another document link on the 'You do not have any previous documents to attach' page$
   def andIclickTheGoToYourDocumentsSectionToAddAnotherDocumentLinkOnTheYouDoNotHaveAnyPreviousDocumentsToAttachPage()
-    : Unit =
+      : Unit =
     YouDoNotHavePreviousDocumentsToAttachPage
       .loadPage()
       .clickById("documents")

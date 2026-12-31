@@ -15,6 +15,7 @@
  */
 
 package specpage
+
 import specpage.CommonPages.*
 
 object UnloadingFEIdentificationForNewDepartureMeansOfTransportPage extends RadioPage {
@@ -38,4 +39,5 @@ object UnloadingFEIdentificationForNewDepartureMeansOfTransportPage extends Radi
     clickRadioBtn(vehicleIdentifyCSSValue)
     this
   }
+
 }

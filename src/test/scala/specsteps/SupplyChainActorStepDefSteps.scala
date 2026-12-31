@@ -52,8 +52,8 @@ object SupplyChainActorStepDefSteps {
 
   // ^(?:I )?enter (.+) on the 'What is the EORI number or Third Country Unique Identification Number TCUIN for the (.*)\?' page$
   def andIenterOnTheWhatIsTheEORINumberOrThirdCountryUniqueIdentificationNumberTCUINForTheXPage(
-    answer: String,
-    typeVal: String
+      answer: String,
+      typeVal: String
   ): Unit =
     EoriTinSupplyChainActorPage
       .loadPage(typeVal)
@@ -69,8 +69,8 @@ object SupplyChainActorStepDefSteps {
 
   // ^(?:I )?choose to click on (.*) link on the 'You have added (.+) supply chain actors' page$
   def whenIchooseToClickOnXLinkOnTheYouHaveAddedSupplyChainActorsPage(
-    sectionLink: String,
-    numberOfActors: String
+      sectionLink: String,
+      numberOfActors: String
   ): Unit =
     AddAnotherSupplyChainActorPage
       .loadPage(numberOfActors)

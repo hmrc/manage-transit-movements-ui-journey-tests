@@ -28,4 +28,5 @@ trait AddressPage extends StringPage {
     fillInputById("postalCode", postalCode)
     this
   }
+
 }

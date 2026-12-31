@@ -99,8 +99,8 @@ object BorderMeansOfTransportStepDefSteps {
 
   // ^(?:I )?select radio option (.*) on the 'Are you sure you want to remove border means of transport (.*)\?' page$
   def andIselectRadioOptionXOnTheAreYouSureYouWantToRemoveBorderMeansOfTransportXPage(
-    answer: String,
-    borderMeansOfTransportNumber: String
+      answer: String,
+      borderMeansOfTransportNumber: String
   ): Unit =
     RemoveBorderMeansOfTransportPage
       .loadPage(borderMeansOfTransportNumber)
@@ -109,8 +109,8 @@ object BorderMeansOfTransportStepDefSteps {
 
   // ^(?:I )?choose radio option (.*) on the 'You have added (.*) border means of transport' page$
   def whenIchooseRadioOptionXOnTheYouHaveAddedXBorderMeansOfTransportPage(
-    answer: String,
-    numberOfBorderMeansInTitle: String
+      answer: String,
+      numberOfBorderMeansInTitle: String
   ): Unit =
     AddAnotherBorderMeansOfTransportPage
       .loadPage(numberOfBorderMeansInTitle)

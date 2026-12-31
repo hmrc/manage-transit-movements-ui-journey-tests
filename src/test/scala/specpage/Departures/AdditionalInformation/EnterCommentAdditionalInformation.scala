@@ -15,6 +15,7 @@
  */
 
 package specpage.Departures.AdditionalInformation
+
 import specpage.CommonPages.*
 
 object EnterCommentAdditionalInformation extends StringPage {

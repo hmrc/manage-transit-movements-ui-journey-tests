@@ -39,8 +39,8 @@ object TransportAuthorisationsStepDefSteps {
 
   // ^(?:I )?enter (.+) reference number on the 'What is the reference number for the (.+) authorisation\?' page$
   def andIenterReferenceNumberOnTheWhatIsTheReferenceNumberForTheAuthorisationPage(
-    answer: String,
-    authorisation: String
+      answer: String,
+      authorisation: String
   ): Unit =
     AuthorisationRefNumberPage
       .loadPage(authorisation)
@@ -54,8 +54,8 @@ object TransportAuthorisationsStepDefSteps {
 
   // ^(?:I )?choose radio option (.*) on the 'You have added (.+) transport authorisations?' page$
   def whenIchooseRadioOptionXOnTheYouHaveAddedTransportAuthorisationsPage(
-    answer: String,
-    numberOfActors: String
+      answer: String,
+      numberOfActors: String
   ): Unit =
     AuthorisationAddAnotherPage
       .loadPage(numberOfActors)
@@ -76,8 +76,8 @@ object TransportAuthorisationsStepDefSteps {
 
   // ^(?:I )?choose to click on (.*) link on the 'You have added (.*) authorisations?' page$
   def whenIchooseToClickOnXLinkOnTheYouHaveAddedXAuthorisationsPage(
-    sectionLink: String,
-    numberOfAuthsInTitle: String
+      sectionLink: String,
+      numberOfAuthsInTitle: String
   ): Unit =
     AuthorisationAddAnotherPage
       .loadPage(numberOfAuthsInTitle)
@@ -85,8 +85,8 @@ object TransportAuthorisationsStepDefSteps {
 
   // ^(?:I )?choose radio option (.*) for the 'Are you sure you want to remove this (.+) authorisation\?' page$
   def andIchooseRadioOptionXForTheAreYouSureYouWantToRemoveThisAuthorisationPage(
-    answer: String,
-    authorisationType: String
+      answer: String,
+      authorisationType: String
   ): Unit =
     RemoveAuthPage
       .loadPage(authorisationType)

@@ -32,7 +32,11 @@ package specs
  * limitations under the License.
  */
 
-import specsteps.ArrivalNotificationsStepDefSteps.{andIClickOnTheXLinkForMRNXOnTheArrivalNotificationsPage, thenIShouldBeOnTheArrivalNotificationsPage, thenIShouldBeOnTheReviewNotificationErrorsPage}
+import specsteps.ArrivalNotificationsStepDefSteps.{
+  andIClickOnTheXLinkForMRNXOnTheArrivalNotificationsPage,
+  thenIShouldBeOnTheArrivalNotificationsPage,
+  thenIShouldBeOnTheReviewNotificationErrorsPage
+}
 import specsteps.CYAStepDefSteps.andIsubmitOnTheCheckYourAnswersSectionXPage
 import specsteps.CommonStepDefSteps.andISignOut
 import specsteps.ConfirmationStepDefSteps.thenIshouldbeOnTheArrivalNotificationSentPage
@@ -79,4 +83,5 @@ class ArrivalsAmendNotificationP6Spec extends BaseSpec with GivenWhenThen {
 
     }
   }
+
 }

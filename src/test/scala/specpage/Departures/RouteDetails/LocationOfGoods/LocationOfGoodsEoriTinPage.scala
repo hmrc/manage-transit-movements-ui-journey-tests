@@ -22,4 +22,5 @@ object LocationOfGoodsEoriTinPage extends StringPage {
 
   override def title(args: String*): String =
     "What is the EORI number or Trader Identification Number (TIN) for the location of goods?"
+
 }

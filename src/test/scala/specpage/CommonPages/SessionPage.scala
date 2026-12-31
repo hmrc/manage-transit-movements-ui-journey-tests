@@ -36,4 +36,5 @@ object SessionPage extends Page {
   def navigate(): Unit =
     ManageTransitMovementsPage
       .loadPage()
+
 }

@@ -15,6 +15,7 @@
  */
 
 package specpage.Departures.Items
+
 import specpage.CommonPages.*
 
 object SupplyChainActorTypeItemPage extends RadioPage {
@@ -31,4 +32,5 @@ object SupplyChainActorTypeItemPage extends RadioPage {
     clickRadioBtn(typeSupplyChainActor)
     this
   }
+
 }

@@ -15,6 +15,7 @@
  */
 
 package specpage.Departures.Items
+
 import specpage.CommonPages.*
 
 object SupplyChainActorItemAddAnotherPage extends YesNoPage {
@@ -23,4 +24,5 @@ object SupplyChainActorItemAddAnotherPage extends YesNoPage {
     case Seq("1") => "You have added 1 supply chain actor for this item"
     case _        => String.format("You have added %s supply chain actors for this item", args: _*)
   }
+
 }

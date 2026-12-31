@@ -15,6 +15,7 @@
  */
 
 package specpage.Departures.Transport.TransportEquipmentCharges
+
 import specpage.CommonPages.*
 
 object AddContainerIdentificationNumberPage extends YesNoPage {

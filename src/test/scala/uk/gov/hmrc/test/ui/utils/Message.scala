@@ -48,6 +48,7 @@ object Message {
     case "IE170" => IE170(World.departureId)
     case _       => throw new RuntimeException(s"$value not recognised")
   }
+
 }
 
 sealed trait OutboundMessage extends Message with JsonHelper
@@ -67,6 +68,7 @@ case object IE007 extends OutboundMessage {
 
   override def updateIds(response: StandaloneWSResponse): Unit =
     World.arrivalId = response.pick(__ \ "arrivalId")
+
 }
 
 case object IE015 extends OutboundMessage {
@@ -74,6 +76,7 @@ case object IE015 extends OutboundMessage {
 
   override def updateIds(response: StandaloneWSResponse): Unit =
     World.departureId = response.pick(__ \ "departureId")
+
 }
 
 case class IE014(departureId: String) extends Message {

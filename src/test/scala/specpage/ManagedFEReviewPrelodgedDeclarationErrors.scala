@@ -15,6 +15,7 @@
  */
 
 package specpage
+
 import specpage.CommonPages.*
 
 object ManagedFEReviewPrelodgedDeclarationErrors extends Page {
@@ -23,4 +24,5 @@ object ManagedFEReviewPrelodgedDeclarationErrors extends Page {
 
   def selectPrelodgeDepartureDeclarationLink(declarationLink: String): Unit =
     clickByPartialLinkText(declarationLink)
+
 }

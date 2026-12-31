@@ -972,4 +972,5 @@ class DepartureEndToEndGBP6Spec extends BaseSpec with GivenWhenThen {
       andIclickTheLinkOnTheDepartureDeclarationSentPage("Sign out")
     }
   }
+
 }

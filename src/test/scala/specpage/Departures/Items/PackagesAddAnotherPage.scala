@@ -24,4 +24,5 @@ object PackagesAddAnotherPage extends YesNoPage {
     case Seq("1") => "You have added 1 type of package"
     case _        => String.format("You have added %s types of packages", args: _*)
   }
+
 }

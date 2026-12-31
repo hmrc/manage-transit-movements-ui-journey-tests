@@ -15,6 +15,7 @@
  */
 
 package specpage.Departures.Transport.Authorisations
+
 import specpage.CommonPages.*
 
 object AuthorisationAddAnotherPage extends YesNoPage {
@@ -23,4 +24,5 @@ object AuthorisationAddAnotherPage extends YesNoPage {
     case Seq("1") => "You have added 1 authorisation"
     case _        => String.format("You have added %s authorisations", args: _*)
   }
+
 }

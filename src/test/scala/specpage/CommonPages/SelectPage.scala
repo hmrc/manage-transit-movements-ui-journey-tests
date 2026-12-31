@@ -47,4 +47,5 @@ trait SelectPage extends StringPage {
 
   private def selectFirstValue(id: String): Unit =
     clickById(s"${id}__option--0")
+
 }

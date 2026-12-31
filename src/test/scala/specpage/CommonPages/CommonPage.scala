@@ -31,4 +31,5 @@ object CommonPage extends BasePage {
     val time = t * 1000
     eventually(Thread.sleep(time))
   }
+
 }

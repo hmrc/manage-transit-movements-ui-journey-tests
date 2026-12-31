@@ -15,10 +15,12 @@
  */
 
 package specpage.Departures.Items
+
 import specpage.CommonPages.*
 
 object RemovePackagePage extends YesNoPage {
 
   override def title(args: String*): String =
     "Are you sure you want to remove this package from the item?"
+
 }

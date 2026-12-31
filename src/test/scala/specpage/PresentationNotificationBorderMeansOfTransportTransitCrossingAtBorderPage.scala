@@ -15,6 +15,7 @@
  */
 
 package specpage
+
 import specpage.CommonPages.*
 
 object PresentationNotificationBorderMeansOfTransportTransitCrossingAtBorderPage extends RadioPage {
@@ -33,4 +34,5 @@ object PresentationNotificationBorderMeansOfTransportTransitCrossingAtBorderPage
     clickRadioBtn(transitCrossingCSSValue)
     this
   }
+
 }

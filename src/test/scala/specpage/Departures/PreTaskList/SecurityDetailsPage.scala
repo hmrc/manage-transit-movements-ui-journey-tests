@@ -15,6 +15,7 @@
  */
 
 package specpage.Departures.PreTaskList
+
 import specpage.CommonPages.*
 
 object SecurityDetailsPage extends RadioPage {

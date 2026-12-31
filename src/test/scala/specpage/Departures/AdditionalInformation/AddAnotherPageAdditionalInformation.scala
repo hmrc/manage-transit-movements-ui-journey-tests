@@ -24,4 +24,5 @@ object AddAnotherPageAdditionalInformation extends YesNoPage {
     case Seq("1") => "You have added 1 additional information for all items"
     case _        => String.format("You have added %s additional information for all items", args: _*)
   }
+
 }

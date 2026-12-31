@@ -42,7 +42,10 @@ import specsteps.DraftDepartureDeclarationsStepDefSteps.*
 import specsteps.LoginStepDefSteps.andILoginWithIDX
 import specsteps.ManageStepDefSteps.*
 import specsteps.PreTaskListStepDefSteps.*
-import specsteps.PresentationNotificationStepDefSteps.{andIclickTheContinueButtonOnThePresentationConfirmationNeededToCompletePrelodgedDeclarationPage, andIshouldBeOnTheMoreInformationNeededToCompletePrelodgedDeclarationPage}
+import specsteps.PresentationNotificationStepDefSteps.{
+  andIclickTheContinueButtonOnThePresentationConfirmationNeededToCompletePrelodgedDeclarationPage,
+  andIshouldBeOnTheMoreInformationNeededToCompletePrelodgedDeclarationPage
+}
 import specsteps.TaskListStepDefSteps.*
 
 class ManageTransitMovementsDeparturesP6Spec extends BaseSpec with GivenWhenThen {
@@ -571,4 +574,5 @@ class ManageTransitMovementsDeparturesP6Spec extends BaseSpec with GivenWhenThen
       andISignOut()
     }
   }
+
 }

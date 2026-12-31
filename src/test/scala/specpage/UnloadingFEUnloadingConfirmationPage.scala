@@ -15,6 +15,7 @@
  */
 
 package specpage
+
 import specpage.CommonPages.*
 
 object UnloadingFEUnloadingConfirmationPage extends Page {
@@ -23,4 +24,5 @@ object UnloadingFEUnloadingConfirmationPage extends Page {
 
   def selectArrivalNotificationLink(notificationLink: String): Unit =
     clickByPartialLinkText(notificationLink)
+
 }

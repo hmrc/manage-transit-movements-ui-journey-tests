@@ -26,4 +26,5 @@ trait YesNoPage extends RadioPage {
     }
     this
   }
+
 }
