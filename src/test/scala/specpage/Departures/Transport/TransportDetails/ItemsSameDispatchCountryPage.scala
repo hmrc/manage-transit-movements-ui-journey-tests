@@ -22,4 +22,5 @@ object ItemsSameDispatchCountryPage extends YesNoPage {
 
   override def title(args: String*): String =
     "Are all the items being dispatched from the same country?"
+
 }

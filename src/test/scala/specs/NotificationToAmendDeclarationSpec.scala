@@ -283,4 +283,5 @@ class NotificationToAmendDeclarationSpec extends BaseSpec with GivenWhenThen {
     }
 
   }
+
 }

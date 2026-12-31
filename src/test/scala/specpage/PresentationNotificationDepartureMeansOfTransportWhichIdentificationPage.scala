@@ -42,4 +42,5 @@ object PresentationNotificationDepartureMeansOfTransportWhichIdentificationPage 
     clickRadioBtn(vehicleIdentyCSSValue)
     this
   }
+
 }

@@ -30,30 +30,30 @@ object CYAPage extends Page {
 
   def clickChangeLink(answer: String): this.type = {
     answer match {
-      case "Do you want to use the same Unique Consignment Reference?"                  => clickLinkById("using-same-ucr")
-      case "Are all the items being dispatched from the same country?"                  =>
+      case "Do you want to use the same Unique Consignment Reference?" => clickLinkById("using-same-ucr")
+      case "Are all the items being dispatched from the same country?" =>
         clickLinkById("using-same-country-of-dispatch")
-      case "Are all the items being transported to the same country?"                   => clickLinkById("transported-to-same-country")
+      case "Are all the items being transported to the same country?" => clickLinkById("transported-to-same-country")
       case "Were there any discrepancies between the transit and unloading permission?" =>
         clickLinkById("add-discrepancies")
-      case "Do you want to add a contact?"                                              => clickLinkById("has-transit-holder-contact")
-      case "Do you want to add a contact for the consignor?"                            => clickLinkById("has-consignor-contact")
-      case "Do you want to add a contact for the location of goods?"                    => clickLinkById("location-of-goods-add-contact")
-      case "Do you want to add a method of payment for transport charges?"              => clickLinkById("add-payment-method")
-      case "Do you want to add any additional information for this document?"           =>
+      case "Do you want to add a contact?"                           => clickLinkById("has-transit-holder-contact")
+      case "Do you want to add a contact for the consignor?"         => clickLinkById("has-consignor-contact")
+      case "Do you want to add a contact for the location of goods?" => clickLinkById("location-of-goods-add-contact")
+      case "Do you want to add a method of payment for transport charges?" => clickLinkById("add-payment-method")
+      case "Do you want to add any additional information for this document?" =>
         clickLinkById("add-additional-information")
-      case "Do you want to add supplementary units?"                                    => clickLinkById("add-supplementary-units")
-      case "Liability amount"                                                           => clickLinkById("liability-amount")
-      case "Other"                                                                      => clickById("value_3")
-      case "Do you want to use the revised unloading procedure?"                        => clickLinkById("new-auth-yes-no")
-      case "Are the goods too large to fit into a container?"                           => clickLinkById("goods-too-large-yes-no")
-      case "Has the external seal been replaced by a customs authority?"                =>
+      case "Do you want to add supplementary units?"             => clickLinkById("add-supplementary-units")
+      case "Liability amount"                                    => clickLinkById("liability-amount")
+      case "Other"                                               => clickById("value_3")
+      case "Do you want to use the revised unloading procedure?" => clickLinkById("new-auth-yes-no")
+      case "Are the goods too large to fit into a container?"    => clickLinkById("goods-too-large-yes-no")
+      case "Has the external seal been replaced by a customs authority?" =>
         clickLinkById("seals-replaced-customs-yes-no")
-      case "What do you want to report?"                                                => clickLinkById("report")
-      case "Are the goods too large to fit into a container"                            =>
+      case "What do you want to report?" => clickLinkById("report")
+      case "Are the goods too large to fit into a container" =>
         clickByPartialLinkText("Are the goods too large to fit into a container?")
-      case "Are you acting as a representative?"                                        => clickLinkById("acting-as-representative")
-      case "Do you want to add an inland mode of transport?"                            => clickLinkById("transport-inland-mode")
+      case "Are you acting as a representative?"             => clickLinkById("acting-as-representative")
+      case "Do you want to add an inland mode of transport?" => clickLinkById("transport-inland-mode")
     }
     this
   }

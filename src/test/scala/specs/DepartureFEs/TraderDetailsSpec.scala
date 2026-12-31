@@ -357,4 +357,5 @@ class TraderDetailsSpec extends BaseSpec with GivenWhenThen {
     }
 
   }
+
 }

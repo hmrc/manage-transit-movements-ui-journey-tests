@@ -15,6 +15,7 @@
  */
 
 package specpage.Departures.Transport.InlandModeOfTransport
+
 import specpage.CommonPages.*
 
 object InlandModeOfTransportPage extends RadioPage {

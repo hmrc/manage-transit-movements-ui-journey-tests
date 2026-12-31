@@ -15,10 +15,12 @@
  */
 
 package specpage
+
 import specpage.CommonPages.*
 
 object UnloadingFEContainerIdentificationNumberforTransportEquipmentPage extends StringPage {
 
   override def title(args: String*): String =
     String.format("What is the container identification number?")
+
 }

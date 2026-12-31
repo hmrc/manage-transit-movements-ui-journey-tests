@@ -50,6 +50,7 @@ trait JsonHelper {
       json.transform(path.json.pick[JsString]).map(_.value).getOrElse {
         throw new RuntimeException(s"Response body did not contain string at path $path")
       }
+
   }
 
   implicit class RichStandaloneWSResponse(response: StandaloneWSResponse) {

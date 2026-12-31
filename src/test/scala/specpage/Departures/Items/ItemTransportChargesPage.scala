@@ -35,4 +35,5 @@ object ItemTransportChargesPage extends RadioPage {
     clickRadioBtn(value)
     this
   }
+
 }

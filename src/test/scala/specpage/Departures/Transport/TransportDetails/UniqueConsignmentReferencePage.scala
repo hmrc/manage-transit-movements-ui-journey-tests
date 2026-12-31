@@ -15,6 +15,7 @@
  */
 
 package specpage.Departures.Transport.TransportDetails
+
 import specpage.CommonPages.*
 
 object UniqueConsignmentReferencePage extends StringPage {

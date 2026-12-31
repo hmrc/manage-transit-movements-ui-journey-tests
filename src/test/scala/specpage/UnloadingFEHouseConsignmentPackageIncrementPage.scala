@@ -15,12 +15,13 @@
  */
 
 package specpage
+
 import specpage.CommonPages.*
 
 object UnloadingFEHouseConsignmentPackageIncrementPage extends YesNoPage {
 
   override def title(args: String*): String = args match {
-    case Seq("1", numberOfItems)              =>
+    case Seq("1", numberOfItems) =>
       String.format("You have added 1 type of package for item %s in house consignment 1", numberOfItems)
     case Seq(numberOfTypes, numberOfPackages) =>
       String.format(
@@ -28,7 +29,8 @@ object UnloadingFEHouseConsignmentPackageIncrementPage extends YesNoPage {
         numberOfTypes,
         numberOfPackages
       )
-    case _                                    =>
+    case _ =>
       throw InvalidTitleArgsException("Unexpected Shape")
   }
+
 }

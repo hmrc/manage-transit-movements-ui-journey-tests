@@ -435,4 +435,5 @@ class ItemDetailsSpec extends BaseSpec with GivenWhenThen {
 
     }
   }
+
 }

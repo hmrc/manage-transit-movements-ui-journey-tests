@@ -127,4 +127,5 @@ class GetGuaranteeBalanceSpec extends BaseSpec with GivenWhenThen {
 
     }
   }
+
 }

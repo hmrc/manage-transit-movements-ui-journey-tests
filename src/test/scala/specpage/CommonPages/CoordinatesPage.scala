@@ -23,4 +23,5 @@ trait CoordinatesPage extends StringPage {
     fillInputById("longitude", longitudeNo)
     this
   }
+
 }

@@ -15,6 +15,7 @@
  */
 
 package specpage
+
 import specpage.CommonPages.*
 
 object ManagedFEDeclarationErrorsPage extends Page {
@@ -23,4 +24,5 @@ object ManagedFEDeclarationErrorsPage extends Page {
 
   def selectDepartureDeclarationLink(declarationLink: String): Unit =
     clickByPartialLinkText(declarationLink)
+
 }

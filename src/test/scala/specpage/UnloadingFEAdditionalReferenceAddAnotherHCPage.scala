@@ -15,6 +15,7 @@
  */
 
 package specpage
+
 import specpage.CommonPages.*
 
 object UnloadingFEAdditionalReferenceAddAnotherHCPage extends YesNoPage {
@@ -23,4 +24,5 @@ object UnloadingFEAdditionalReferenceAddAnotherHCPage extends YesNoPage {
     case Seq("1") => "You have added 1 additional reference for house consignment 2"
     case _        => String.format("You have added %s additional references for house consignment 2", args: _*)
   }
+
 }

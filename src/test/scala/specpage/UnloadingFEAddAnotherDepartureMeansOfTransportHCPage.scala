@@ -15,16 +15,18 @@
  */
 
 package specpage
+
 import specpage.CommonPages.*
 
 object UnloadingFEAddAnotherDepartureMeansOfTransportHCPage extends YesNoPage {
 
   override def title(args: String*): String = args match {
     case Seq("1") => "You have added 1 departure means of transport for house consignment 2"
-    case _        =>
+    case _ =>
       String.format(
         "You have added %s departure means of transport for house consignment 2",
         args: _*
       )
   }
+
 }

@@ -15,6 +15,7 @@
  */
 
 package specpage
+
 import specpage.CommonPages.*
 
 object UnloadingFEDepMeansHouseConsignmentIdentificationForDepartureMeansOfTransportPage extends RadioPage {
@@ -41,4 +42,5 @@ object UnloadingFEDepMeansHouseConsignmentIdentificationForDepartureMeansOfTrans
     clickRadioBtn(vehicleIdentifyCSSValue)
     this
   }
+
 }

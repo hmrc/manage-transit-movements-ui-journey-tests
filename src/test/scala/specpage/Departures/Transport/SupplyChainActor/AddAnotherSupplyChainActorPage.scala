@@ -24,4 +24,5 @@ object AddAnotherSupplyChainActorPage extends YesNoPage {
     case Seq("1") => "You have added 1 supply chain actor"
     case _        => String.format("You have added %s supply chain actors", args: _*)
   }
+
 }

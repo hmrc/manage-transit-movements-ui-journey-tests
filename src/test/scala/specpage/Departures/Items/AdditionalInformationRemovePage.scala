@@ -15,6 +15,7 @@
  */
 
 package specpage.Departures.Items
+
 import specpage.CommonPages.*
 
 object AdditionalInformationRemovePage extends YesNoPage {

@@ -15,16 +15,17 @@
  */
 
 package specpage
+
 import specpage.CommonPages.*
 
 object PresentationNotificationAddAnotherTransportEquipmentPage extends YesNoPage {
 
   override def title(args: String*): String = args match {
-    case Seq("1")                        =>
+    case Seq("1") =>
       "You have added 1 transport equipment"
     case Seq(numberOfTransportEquipment) =>
       String.format("You have added %s transport equipment", numberOfTransportEquipment)
-    case _                               =>
+    case _ =>
       throw InvalidTitleArgsException("Expected one argument")
   }
 

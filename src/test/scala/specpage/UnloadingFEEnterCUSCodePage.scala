@@ -15,6 +15,7 @@
  */
 
 package specpage
+
 import specpage.CommonPages.*
 
 object UnloadingFEEnterCUSCodePage extends StringPage {
@@ -27,7 +28,8 @@ object UnloadingFEEnterCUSCodePage extends StringPage {
         itemIndex,
         hcIndex
       )
-    case _                       =>
+    case _ =>
       throw InvalidTitleArgsException("Unexpected Shape")
   }
+
 }

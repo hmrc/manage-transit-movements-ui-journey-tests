@@ -781,4 +781,5 @@ class TransportDetailsSpec extends BaseSpec with GivenWhenThen {
     }
 
   }
+
 }

@@ -27,7 +27,8 @@ object OfficeOfTransitEtaPage extends DateTimePage {
         office,
         country
       )
-    case _                    =>
+    case _ =>
       throw InvalidTitleArgsException(s"Expected a country and office but got: $args")
   }
+
 }
